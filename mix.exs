@@ -7,17 +7,16 @@ defmodule Braintree.Mixfile do
     [
       app: :braintree,
       version: @version,
-      elixir: "~> 1.13",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
-      test_coverage: [tool: ExCoveralls],
       description: description(),
       package: package(),
       name: "Braintree",
       deps: deps(),
       docs: docs(),
       dialyzer: [
-        flags: [:unmatched_returns, :error_handling, :race_conditions]
+        flags: [:unmatched_returns, :error_handling]
       ]
     ]
   end

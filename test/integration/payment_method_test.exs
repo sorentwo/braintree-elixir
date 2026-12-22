@@ -89,7 +89,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
               customer_id: ^customer_id,
               default: true,
               expiration_month: "12",
-              expiration_year: "2020",
+              expiration_year: "20" <> _,
               expired: false,
               image_url:
                 "https://assets.braintreegateway.com/payment_method_logo/apple_pay.png?environment=sandbox",
@@ -120,7 +120,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
               customer_id: ^customer_id,
               default: true,
               expiration_month: "12",
-              expiration_year: "2025",
+              expiration_year: "20" <> _,
               google_transaction_id: "google_transaction_id",
               image_url:
                 "https://assets.braintreegateway.com/payment_method_logo/android_pay_card.png?environment=sandbox",

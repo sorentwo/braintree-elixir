@@ -1,43 +1,57 @@
 name: ci
 
-on: push
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
+    name: Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }}
+
     env:
       MIX_ENV: test
-      BRAINTREE_MERCHANT_ID: ${{ secrets.BRAINTREE_MERCHANT_ID }}
-      BRAINTREE_PUBLIC_KEY: ${{ secrets.BRAINTREE_PUBLIC_KEY }}
-      BRAINTREE_PRIVATE_KEY: ${{ secrets.BRAINTREE_PRIVATE_KEY }}
-      BRAINTREE_MASTER_MERCHANT_ID: ${{ secrets.BRAINTREE_MASTER_MERCHANT_ID }}
+
     strategy:
       fail-fast: false
       matrix:
         include:
-          - pair:
-              elixir: '1.16'
-              otp: '26.1'
-            lint: lint
-            exclude_tags: 'nothing'
+          - elixir: '1.17'
+            otp: '27'
+          - elixir: '1.19'
+            otp: '28'
+          - elixir: '1.20'
+            otp: '29'
+            lint: true
 
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: erlef/setup-beam@v1
+        id: beam
         with:
-          otp-version: ${{matrix.pair.otp}}
-          elixir-version: ${{matrix.pair.elixir}}
+          otp-version: ${{ matrix.otp }}
+          elixir-version: ${{ matrix.elixir }}
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: |
             deps
             _build
-          key: ${{ runner.os }}-mix-${{matrix.pair.elixir}}-${{matrix.pair.otp}}-${{ hashFiles('**/mix.lock') }}
+          key: ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-${{ hashFiles('**/mix.lock') }}
           restore-keys: |
-            ${{ runner.os }}-mix-${{matrix.pair.elixir}}-${{matrix.pair.otp}}-
+            ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-
 
       - name: Run mix deps.get
         run: mix deps.get --only test
@@ -61,9 +75,51 @@ jobs:
         run: mix credo --strict
         if: ${{ matrix.lint }}
 
-      - name: Run mix test
-        run: mix test --exclude ${{ matrix.exclude_tags }}
+      - name: Run unit tests
+        run: mix test --exclude integration
 
       - name: Run dialyzer
         run: mix dialyzer
         if: ${{ matrix.lint }}
+
+  integration:
+    name: Integration
+
+    env:
+      MIX_ENV: test
+      # These are empty for pull requests from forks and Dependabot
+      BRAINTREE_MERCHANT_ID: ${{ secrets.BRAINTREE_MERCHANT_ID }}
+      BRAINTREE_PUBLIC_KEY: ${{ secrets.BRAINTREE_PUBLIC_KEY }}
+      BRAINTREE_PRIVATE_KEY: ${{ secrets.BRAINTREE_PRIVATE_KEY }}
+      BRAINTREE_MASTER_MERCHANT_ID: ${{ secrets.BRAINTREE_MASTER_MERCHANT_ID }}
+
+    # All runs share a single sandbox account
+    concurrency:
+      group: braintree-sandbox
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: erlef/setup-beam@v1
+        id: beam
+        with:
+          otp-version: '29'
+          elixir-version: '1.20'
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            deps
+            _build
+          key: ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-${{ hashFiles('**/mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-
+
+      - name: Run mix deps.get
+        run: mix deps.get --only test
+
+      - name: Run integration tests
+        run: mix test --only integration
+        if: ${{ env.BRAINTREE_MERCHANT_ID != '' }}

@@ -1,6 +1,6 @@
 # Braintree
 
-[![Build Status](https://travis-ci.org/sorentwo/braintree-elixir.svg?branch=master)](https://travis-ci.org/sorentwo/braintree-elixir)
+[![Build Status](https://github.com/sorentwo/braintree-elixir/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sorentwo/braintree-elixir/actions/workflows/ci.yml)
 [![Hex version](https://img.shields.io/hexpm/v/braintree.svg "Hex version")](https://hex.pm/packages/braintree)
 [![Hex downloads](https://img.shields.io/hexpm/dt/braintree.svg "Hex downloads")](https://hex.pm/packages/braintree)
 [![Inline docs](https://inch-ci.org/github/sorentwo/braintree-elixir.svg)](https://inch-ci.org/github/sorentwo/braintree-elixir)
