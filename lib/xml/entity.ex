@@ -1,7 +1,5 @@
 defmodule Braintree.XML.Entity do
-  @moduledoc """
-  XML entity conversion for known entities.
-  """
+  @moduledoc false
 
   @external_resource entities = Path.join([__DIR__, "../../priv/entities.txt"])
 

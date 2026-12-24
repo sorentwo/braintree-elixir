@@ -94,115 +94,15 @@ end
 Failed validations return an `ErrorResponse`, while other failures return a reason such as
 `:not_found`, `:unauthorized`, or `:timeout`.
 
-### Searching
-
-Search params are constructed with a fairly complex structure of maps. There
-isn't a DSL provided, so queries must be constructed by hand. For example, to
-search for a customer:
-
-```elixir
-search_params = %{
-  first_name: %{is: "Jenna"},
-  last_name: %{
-    starts_with: "Smith",
-    contains: "ith",
-    is_not: "Smithsonian"
-  },
-  email: %{ends_with: "gmail.com"}
-}
-
-{:ok, customers} = Braintree.Customer.search(search_params)
-```
-
-Or, to search for pending credit card verifications within a particular dollar
-amount:
-
-```elixir
-search_params = %{
-  amount: %{
-    min: "10.0",
-    max: "15.0"
-  },
-  status: ["approved", "pending"]
-}
-
-{:ok, verifications} = Braintree.CreditCardVerification.search(search_params)
-```
-
 [doc]: https://developers.braintreepayments.com/
 
-### Telemetry
+## Guides
 
-The library emits [telemetry][tel] events for each request.
+- [Searching](guides/searching.md) - Construct queries to search for customers, verifications, and more
+- [Telemetry](guides/telemetry.md) - Handle the events emitted for each request
+- [Testing](guides/testing.md) - Stub responses in your application's tests
 
-[tel]: https://hexdocs.pm/telemetry
-
-Immediately before the HTTP request is fired, a start event will be fired with the following shape:
-
-```
- event name:    [:braintree, :request, :start]
- measurements:  %{system_time: System.system_time()}
- meta data:     %{method: method, path: path}
-```
-
-Once the HTTP call completes, a stop event will be fired with the following shape:
-
-```
- event name:    [:braintree, :request, :stop]
- measurements:  %{duration: duration}
- meta data:     %{method: method, path: path, http_status: status}
-```
-
-If the HTTP client returns an error, an error event will be fired with the following shape:
-
-```
- event name:    [:braintree, :request, :error]
- measurements:  %{duration: duration}
- meta data:     %{method: method, path: path, error: error_reason}
-```
-
-If an exception is raised during the HTTP call, an exception event will be fired with the following shape:
-
-```
- event name:    [:braintree, :request, :exception]
- measurements:  %{duration: duration}
- meta data:     %{method: method, path: path, error: %{kind: kind, reason: reason, stacktrace: stacktrace}}
-```
-
-## Testing
-
-Requests are made with [Req][req], so you can use [`Req.Test`][rqt] to stub responses in your own
-application's tests, without a sandbox account or a local server. Route requests to a stub in your
-`test.exs`:
-
-```elixir
-config :braintree, http_options: [plug: {Req.Test, MyApp.Braintree}]
-```
-
-Then define the XML response within a test:
-
-```elixir
-test "finding a customer" do
-  Req.Test.stub(MyApp.Braintree, fn conn ->
-    xml = "<customer><id>123</id><company>Soren</company></customer>"
-
-    Plug.Conn.send_resp(conn, 200, xml)
-  end)
-
-  assert {:ok, %{company: "Soren"}} = Braintree.Customer.find("123")
-end
-```
-
-Stubs belong to the test process, so they're safe to use in `async` tests. Use
-`Req.Test.transport_error/2` to simulate failures such as timeouts.
-
-To use a local server instead, point the sandbox endpoint at it:
-
-```elixir
-config :braintree, :sandbox_endpoint, "http://localhost:4001/"
-```
-
-### Contributing
+## Contributing
 
 Run the tests with `mix test`. A Braintree account isn't needed, because the tests in
 `test/integration` replay responses from `test/fixtures`. Most were recorded from the Braintree
@@ -217,8 +117,6 @@ responses in order:
 <<< 200
 <customer><id>123</id></customer>
 ```
-
-[rqt]: https://hexdocs.pm/req/Req.Test.html
 
 ## License
 

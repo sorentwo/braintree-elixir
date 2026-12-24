@@ -1,7 +1,5 @@
 defmodule Braintree.XML.Decoder do
-  @moduledoc """
-  XML decoding tailored to the responses sent by Braintree.
-  """
+  @moduledoc false
 
   @type xml :: binary()
 

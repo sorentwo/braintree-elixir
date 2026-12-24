@@ -1,7 +1,5 @@
 defmodule Braintree.XML.Encoder do
-  @moduledoc """
-  XML encoding tailored to dumping Braintree compatible params.
-  """
+  @moduledoc false
 
   @type xml :: binary()
 

@@ -1,7 +1,5 @@
 defmodule Braintree.Construction do
-  @moduledoc """
-  Provides a `use` macro to help convert raw HTTP responses into structs.
-  """
+  @moduledoc false
 
   import Braintree.Util, only: [atomize: 1]
 
@@ -17,9 +15,6 @@ defmodule Braintree.Construction do
     end
   end
 
-  @doc """
-  Convert a response into one or more typed structs.
-  """
   @spec new(module(), [map()]) :: [struct()]
   @spec new(module(), map()) :: struct()
   def new(module, params) when is_list(params) do

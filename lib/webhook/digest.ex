@@ -1,11 +1,6 @@
 defmodule Braintree.Webhook.Digest do
-  @moduledoc """
-  Compute and compare the digests used to sign webhooks.
-  """
+  @moduledoc false
 
-  @doc """
-  Compare two strings in constant time, to prevent timing attacks.
-  """
   @spec secure_compare(String.t(), String.t()) :: boolean()
   def secure_compare(left, right) when is_binary(left) and is_binary(right) do
     Plug.Crypto.secure_compare(left, right)
@@ -13,9 +8,6 @@ defmodule Braintree.Webhook.Digest do
 
   def secure_compare(_, _), do: false
 
-  @doc """
-  Compute a hex-encoded digest of a message, for comparison with the signature of a webhook.
-  """
   @spec hexdigest(String.t() | nil, String.t() | nil) :: String.t()
   def hexdigest(nil, _), do: ""
   def hexdigest(_, nil), do: ""

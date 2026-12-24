@@ -68,12 +68,60 @@ defmodule Braintree.Mixfile do
       main: "readme",
       source_ref: "v#{@version}",
       source_url: @source_url,
-      formatters: ["html"],
+      formatters: ["html", "markdown"],
       extras: [
-        "CHANGELOG.md",
         "README.md",
+        "guides/searching.md",
+        "guides/telemetry.md",
+        "guides/testing.md",
+        "CHANGELOG.md",
         "LICENSE.txt"
-      ]
+      ],
+      groups_for_extras: [
+        Guides: ~r/^guides\//
+      ],
+      groups_for_modules: groups_for_modules()
+    ]
+  end
+
+  defp groups_for_modules do
+    [
+      Customers: [
+        Braintree.Address,
+        Braintree.Customer
+      ],
+      "Payment Methods": [
+        Braintree.AndroidPayCard,
+        Braintree.ApplePayCard,
+        Braintree.ClientToken,
+        Braintree.CreditCard,
+        Braintree.CreditCardVerification,
+        Braintree.PaymentMethod,
+        Braintree.PaymentMethodNonce,
+        Braintree.PaypalAccount,
+        Braintree.UsBankAccount,
+        Braintree.VenmoAccount
+      ],
+      Transactions: [
+        Braintree.SettlementBatchSummary,
+        Braintree.SettlementBatchSummary.Record,
+        Braintree.Transaction,
+        Braintree.TransactionLineItem
+      ],
+      "Recurring Billing": [
+        Braintree.AddOn,
+        Braintree.Discount,
+        Braintree.Plan,
+        Braintree.Subscription
+      ],
+      "Merchant Accounts": [~r/^Braintree\.Merchant\./],
+      Requests: [
+        Braintree.ErrorResponse,
+        Braintree.HTTP,
+        Braintree.Search
+      ],
+      Webhooks: [Braintree.Webhook],
+      Testing: [~r/^Braintree\.Testing\./]
     ]
   end
 

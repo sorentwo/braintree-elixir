@@ -1,7 +1,5 @@
 defmodule Braintree.Util do
-  @moduledoc """
-  General purpose utility functions.
-  """
+  @moduledoc false
 
   @doc """
   Converts hyphenated values to underscore delimited strings.
