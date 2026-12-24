@@ -65,11 +65,6 @@ defmodule Braintree.Testing.Nonces do
     "fake-abstract-transactable-nonce"
   end
 
-  @spec coinbase() :: String.t()
-  def coinbase do
-    "fake-coinbase-nonce"
-  end
-
   @spec venmo_account() :: String.t()
   def venmo_account do
     "fake-venmo-account-nonce"

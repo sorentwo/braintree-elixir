@@ -36,7 +36,6 @@ defmodule Braintree.Customer do
           apple_pay_cards: [ApplePayCard.t()],
           credit_cards: [CreditCard.t()],
           paypal_accounts: [PaypalAccount.t()],
-          coinbase_accounts: [map()],
           us_bank_accounts: [UsBankAccount.t()]
         }
 
@@ -55,7 +54,6 @@ defmodule Braintree.Customer do
             android_pay_cards: [],
             apple_pay_cards: [],
             credit_cards: [],
-            coinbase_accounts: [],
             paypal_accounts: [],
             us_bank_accounts: []
 

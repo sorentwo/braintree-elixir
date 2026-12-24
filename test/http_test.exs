@@ -13,7 +13,8 @@ defmodule Braintree.HTTPTest do
         [
           [:braintree, :request, :start],
           [:braintree, :request, :stop],
-          [:braintree, :request, :error]
+          [:braintree, :request, :error],
+          [:braintree, :request, :exception]
         ],
         &__MODULE__.echo_event/4,
         %{caller: self()}
@@ -89,15 +90,6 @@ defmodule Braintree.HTTPTest do
 
   test "build_options/1 uses application config without options" do
     assert HTTP.build_options([])[:plug] == {Req.Test, Braintree.HTTP}
-  end
-
-  test "build_options/1 supports the legacy timeout names" do
-    options = HTTP.build_options(http_options: [recv_timeout: 15_000, connect_timeout: 5_000])
-
-    assert options[:receive_timeout] == 15_000
-    assert options[:connect_options][:timeout] == 5_000
-    refute Keyword.has_key?(options, :recv_timeout)
-    refute Keyword.has_key?(options, :connect_timeout)
   end
 
   test "build_options/1 merges custom options with defaults" do
@@ -270,7 +262,7 @@ defmodule Braintree.HTTPTest do
       end
     end
 
-    test "emits an error event on exception" do
+    test "emits an error event when the request fails" do
       Req.Test.stub(HTTP, &Req.Test.transport_error(&1, :econnrefused))
 
       HTTP.request(:post, "foo", %{})
@@ -281,9 +273,30 @@ defmodule Braintree.HTTPTest do
       assert_received {:event, [:braintree, :request, :error], %{duration: _},
                        %{method: :post, path: "foo", error: :econnrefused}}
     end
+
+    test "emits an exception event when the request raises" do
+      Req.Test.stub(HTTP, fn _conn -> raise "oops" end)
+
+      assert_raise RuntimeError, "oops", fn -> HTTP.request(:post, "foo", %{}) end
+
+      assert_received {:event, [:braintree, :request, :exception], %{duration: _},
+                       %{
+                         method: :post,
+                         path: "foo",
+                         kind: :error,
+                         reason: %RuntimeError{message: "oops"},
+                         stacktrace: [_ | _]
+                       }}
+    end
   end
 
   describe "build_headers/1" do
+    test "including the library version in the user agent" do
+      {_, user_agent} = List.keyfind(HTTP.build_headers([]), "User-Agent", 0)
+
+      assert user_agent == "Braintree Elixir/#{Application.spec(:braintree, :vsn)}"
+    end
+
     test "building an auth header from application config" do
       {_, auth_header} = List.keyfind(HTTP.build_headers([]), "Authorization", 0)
 
@@ -326,7 +339,7 @@ defmodule Braintree.HTTPTest do
             {501, :not_implemented},
             {502, :bad_gateway},
             {503, :service_unavailable},
-            {504, :connect_timeout}
+            {504, :gateway_timeout}
           ] do
         assert HTTP.code_to_reason(status) == reason
       end

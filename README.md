@@ -65,8 +65,7 @@ Available timeout options:
 - `connect_options: [timeout: _]` - Maximum time to wait when establishing a connection (default:
   10,000ms)
 
-The older `recv_timeout` and `connect_timeout` names are still supported. Requests aren't retried
-by default because repeating a request may repeat a payment.
+Requests aren't retried by default because repeating a request may repeat a payment.
 
 [opts]: https://hexdocs.pm/req/Req.html#new/1
 

@@ -33,5 +33,5 @@ If an exception is raised during the HTTP call, an exception event will be fired
 ```
  event name:    [:braintree, :request, :exception]
  measurements:  %{duration: duration}
- meta data:     %{method: method, path: path, error: %{kind: kind, reason: reason, stacktrace: stacktrace}}
+ meta data:     %{method: method, path: path, kind: kind, reason: reason, stacktrace: stacktrace}
 ```

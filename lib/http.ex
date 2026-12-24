@@ -33,9 +33,11 @@ defmodule Braintree.HTTP do
   @cacertfile "/certs/api_braintreegateway_com.ca.crt"
   @sandbox_endpoint "https://api.sandbox.braintreegateway.com/"
 
+  @version Mix.Project.config()[:version]
+
   @headers [
     {"Accept", "application/xml"},
-    {"User-Agent", "Braintree Elixir/0.1"},
+    {"User-Agent", "Braintree Elixir/#{@version}"},
     {"Accept-Encoding", "gzip"},
     {"X-ApiVersion", "4"},
     {"Content-Type", "application/xml"}
@@ -55,7 +57,7 @@ defmodule Braintree.HTTP do
     501 => :not_implemented,
     502 => :bad_gateway,
     503 => :service_unavailable,
-    504 => :connect_timeout
+    504 => :gateway_timeout
   }
 
   @doc ~S"""
@@ -224,16 +226,13 @@ defmodule Braintree.HTTP do
   @doc false
   @spec build_options(Keyword.t()) :: Keyword.t()
   def build_options(opts) do
-    # The hackney names for timeouts are still supported for backward compatibility
-    {timeouts, http_options} =
+    {connect_options, http_options} =
       opts
       |> get_lazy_env(:http_options, [])
-      |> Keyword.split([:recv_timeout, :connect_timeout])
-
-    {connect_options, http_options} = Keyword.pop(http_options, :connect_options, [])
+      |> Keyword.pop(:connect_options, [])
 
     connect_options =
-      [timeout: Keyword.get(timeouts, :connect_timeout, 10_000), transport_opts: ssl_opts(opts)]
+      [timeout: 10_000, transport_opts: ssl_opts(opts)]
       |> Keyword.merge(connect_options, fn
         :transport_opts, default, custom -> Keyword.merge(default, custom)
         _key, _default, custom -> custom
@@ -241,7 +240,7 @@ defmodule Braintree.HTTP do
 
     # Retrying is disabled because repeating a request may repeat a payment. Bodies are kept raw
     # because `decode_body/1` handles decompression.
-    [receive_timeout: Keyword.get(timeouts, :recv_timeout, 30_000), redirect: false, retry: false]
+    [receive_timeout: 30_000, redirect: false, retry: false]
     |> Keyword.merge(http_options)
     |> Keyword.merge(connect_options: connect_options, raw: true)
   end
@@ -299,11 +298,11 @@ defmodule Braintree.HTTP do
     )
   end
 
-  defp emit_exception(duration, method, path, error_data) do
+  defp emit_exception(duration, method, path, exception) do
     :telemetry.execute(
       [:braintree, :request, :exception],
       %{duration: duration},
-      %{method: method, path: path, error: error_data}
+      Map.merge(%{method: method, path: path}, exception)
     )
   end
 

@@ -1,8 +1,9 @@
 defmodule Braintree do
   @moduledoc """
-  A native Braintree client library for Elixir. Only a subset of the API is
-  supported and this is a work in progress. That said, it is already used in
-  production, and any modules that have been implemented can be used.
+  A native Braintree client library for Elixir.
+
+  Only a subset of the Braintree API is supported. Use `Braintree.HTTP` directly to make requests
+  to endpoints that don't have a module.
 
   For additional reference see:
   https://developers.braintreepayments.com/reference/overview
