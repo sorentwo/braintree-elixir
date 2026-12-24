@@ -1,7 +1,7 @@
 defmodule Braintree.HTTPTest do
   use ExUnit.Case
 
-  import Braintree.Test.Support.ConfigHelper
+  import Braintree.Test.Support.{ConfigHelper, ServerHelper}
   import ExUnit.CaptureLog
 
   alias Braintree.{ConfigError, HTTP}
@@ -149,21 +149,19 @@ defmodule Braintree.HTTPTest do
 
   describe "request/4 against a local server" do
     setup do
-      bypass = Bypass.open()
-
-      {:ok,
-       bypass: bypass, opts: [merchant_id: "merchant", public_key: "pub", private_key: "key"]}
+      {:ok, opts: [merchant_id: "merchant", public_key: "pub", private_key: "key"]}
     end
 
-    test "encodes invalid path characters", %{bypass: bypass, opts: opts} do
+    test "encodes invalid path characters", %{opts: opts} do
       caller = self()
 
-      Bypass.expect(bypass, fn conn ->
-        send(caller, {:path, conn.request_path})
-        Plug.Conn.resp(conn, 200, compress(""))
-      end)
+      port =
+        start_server(fn conn ->
+          send(caller, {:path, conn.request_path})
+          Plug.Conn.send_resp(conn, 200, compress(""))
+        end)
 
-      with_applicaton_config(:sandbox_endpoint, "localhost:#{bypass.port}/", fn ->
+      with_applicaton_config(:sandbox_endpoint, "localhost:#{port}/", fn ->
         for {path, expected} <- [{"a b", "a%20b"}, {"é", "%C3%A9"}, {"a%20b", "a%20b"}] do
           assert {:ok, _} = HTTP.request(:get, "customers/#{path}", %{}, opts)
 
@@ -173,17 +171,25 @@ defmodule Braintree.HTTPTest do
       end)
     end
 
-    test "never retries or follows redirects", %{bypass: bypass, opts: opts} do
-      with_applicaton_config(:sandbox_endpoint, "http://localhost:#{bypass.port}/", fn ->
-        for {status, expected} <- [{302, {:ok, ""}}, {503, {:error, :service_unavailable}}] do
-          # Bypass fails the test when this is called more than once
-          Bypass.expect_once(bypass, "GET", "/merchant/status/#{status}", fn conn ->
-            conn
-            |> Plug.Conn.put_resp_header("location", "/elsewhere")
-            |> Plug.Conn.resp(status, "")
-          end)
+    test "never retries or follows redirects", %{opts: opts} do
+      caller = self()
 
+      port =
+        start_server(fn conn ->
+          send(caller, {:request, conn.method, conn.request_path})
+
+          conn
+          |> Plug.Conn.put_resp_header("location", "/elsewhere")
+          |> Plug.Conn.send_resp(String.to_integer(Path.basename(conn.request_path)), "")
+        end)
+
+      with_applicaton_config(:sandbox_endpoint, "http://localhost:#{port}/", fn ->
+        for {status, expected} <- [{302, {:ok, ""}}, {503, {:error, :service_unavailable}}] do
           assert expected == HTTP.request(:get, "status/#{status}", %{}, opts)
+
+          path = "/merchant/status/#{status}"
+          assert_received {:request, "GET", ^path}
+          refute_received {:request, _, _}
         end
       end)
     end
@@ -192,29 +198,30 @@ defmodule Braintree.HTTPTest do
   describe "telemetry events from request" do
     setup do
       on_exit(fn -> :telemetry.detach("braintree-testing") end)
-
-      {:ok, bypass: Bypass.open()}
     end
 
-    test "emits a start and stop message on a successful request", %{bypass: bypass} do
+    test "emits a start and stop message on a successful request" do
       Enum.each([200, 422, 500], fn code ->
-        with_applicaton_config(:sandbox_endpoint, "localhost:#{bypass.port}/", fn ->
+        path = "foo#{code}"
+
+        body =
+          case code do
+            200 ->
+              ~s|<?xml version="1.0" encoding="UTF-8" ?>\n<company><name>Soren</name></company>|
+
+            _ ->
+              ~s|<?xml version="1.0" encoding="UTF-8" ?>\n<api_error_response><message>Test Error</message></api_error_response>|
+          end
+
+        request_path = "/junkmerchantid/#{path}"
+
+        port =
+          start_server(fn %{method: "POST", request_path: ^request_path} = conn ->
+            Plug.Conn.send_resp(conn, code, compress(body))
+          end)
+
+        with_applicaton_config(:sandbox_endpoint, "localhost:#{port}/", fn ->
           with_applicaton_config(:merchant_id, "junkmerchantid", fn ->
-            path = "foo#{code}"
-
-            body =
-              case code do
-                200 ->
-                  ~s|<?xml version="1.0" encoding="UTF-8" ?>\n<company><name>Soren</name></company>|
-
-                _ ->
-                  ~s|<?xml version="1.0" encoding="UTF-8" ?>\n<api_error_response><message>Test Error</message></api_error_response>|
-              end
-
-            Bypass.stub(bypass, "POST", "/junkmerchantid/foo#{code}", fn conn ->
-              Plug.Conn.resp(conn, code, compress(body))
-            end)
-
             Handler.attach()
 
             HTTP.request(:post, path, %{})
@@ -223,17 +230,15 @@ defmodule Braintree.HTTPTest do
                             %{method: :post, path: _}}
 
             assert_receive {:event, [:braintree, :request, :stop], %{duration: _},
-                            %{method: :post, path: _, http_status: _}}
+                            %{method: :post, path: _, http_status: ^code}}
           end)
         end)
       end)
     end
 
-    test "emits an error event on exception", %{bypass: bypass} do
-      with_applicaton_config(:sandbox_endpoint, "localhost:#{bypass.port}/", fn ->
+    test "emits an error event on exception" do
+      with_applicaton_config(:sandbox_endpoint, "localhost:#{closed_port()}/", fn ->
         with_applicaton_config(:merchant_id, "junkmerchantid", fn ->
-          Bypass.down(bypass)
-
           Handler.attach()
 
           HTTP.request(:post, "/junkmerchant/foo", %{})

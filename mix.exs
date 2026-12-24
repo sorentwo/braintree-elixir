@@ -16,7 +16,8 @@ defmodule Braintree.Mixfile do
       deps: deps(),
       docs: docs(),
       dialyzer: [
-        flags: [:unmatched_returns, :error_handling]
+        flags: [:unmatched_returns, :error_handling],
+        plt_add_apps: [:ex_unit]
       ]
     ]
   end
@@ -57,7 +58,7 @@ defmodule Braintree.Mixfile do
       {:ex_doc, "~> 0.40", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      {:bypass, "~> 2.1", only: :test}
+      {:bandit, "~> 1.16", only: :test}
     ]
   end
 
