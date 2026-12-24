@@ -10,6 +10,17 @@ defmodule Braintree.XML.DecoderTest do
       assert load("") == %{}
     end
 
+    test "with a single nested child" do
+      assert load("<customer><address><region>IL</region></address></customer>") ==
+               %{"customer" => %{"address" => %{"region" => "IL"}}}
+
+      assert load("<a><b><c><d type='integer'>1</d></c></b></a>") ==
+               %{"a" => %{"b" => %{"c" => %{"d" => 1}}}}
+
+      assert load("<a><b><c type='array'><d><e>1</e></d></c></b></a>") ==
+               %{"a" => %{"b" => %{"c" => [%{"e" => "1"}]}}}
+    end
+
     test "with simple values" do
       assert load("<customer><company>Soren</company><name>Parker</name></customer>") ==
                %{"customer" => %{"company" => "Soren", "name" => "Parker"}}

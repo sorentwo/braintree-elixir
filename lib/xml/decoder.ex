@@ -84,7 +84,7 @@ defmodule Braintree.XML.Decoder do
 
   defp transform({name, [nil: "true"], []}), do: {name, nil}
 
-  defp transform({name, _, [value]}), do: {name, value}
+  defp transform({name, _, [value]}) when is_binary(value), do: {name, value}
 
   defp transform({name, _, []}), do: {name, ""}
 
