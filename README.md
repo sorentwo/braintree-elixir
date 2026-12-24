@@ -187,19 +187,41 @@ testing][plp].
 [dtc]: https://articles.braintreepayments.com/control-panel/transactions/duplicate-checking
 [plp]: https://developers.braintreepayments.com/guides/paypal/testing-go-live/php#linked-paypal-testing
 
-### Testing Using Only `localhost`
+### Testing Without a Sandbox
 
-You can optionally configure the sandbox endpoint url to point towards a local url and
-port for testing which does not need to call out to the Braintree sandbox API.
-For example, in your `config.exs`
+Requests are made with [Req][req], so you can use [`Req.Test`][rqt] to stub responses in your own
+application's tests, without a sandbox account or a local server. Route requests to a stub in your
+`test.exs`:
+
+```elixir
+config :braintree, http_options: [plug: {Req.Test, MyApp.Braintree}]
+```
+
+Then define the response within a test. Braintree responses are gzipped XML, so stubs must be as well:
+
+```elixir
+test "finding a customer" do
+  Req.Test.stub(MyApp.Braintree, fn conn ->
+    xml = "<customer><id>123</id><company>Soren</company></customer>"
+
+    Plug.Conn.send_resp(conn, 200, :zlib.gzip(xml))
+  end)
+
+  assert {:ok, %{company: "Soren"}} = Braintree.Customer.find("123")
+end
+```
+
+Stubs belong to the test process, so they're safe to use in `async` tests. Use
+`Req.Test.transport_error/2` to simulate failures such as timeouts.
+
+To use a local server instead, point the sandbox endpoint at it:
 
 ```elixir
 config :braintree, :sandbox_endpoint, "http://localhost:4001/"
 ```
 
-In conjuction with a libary such as [`Bypass`](https://github.com/PSPDFKit-labs/bypass)
-you can use this config to define test-specific returns from `Braintree` calls without
-hitting the Braintree sandbox API.
+[req]: https://hexdocs.pm/req
+[rqt]: https://hexdocs.pm/req/Req.Test.html
 
 ## License
 
