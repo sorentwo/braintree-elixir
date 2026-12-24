@@ -1,7 +1,8 @@
 defmodule Braintree.TransactionLineItem do
   @moduledoc """
-  For fetching line items for a given transaction.
+  Find the line items for a transaction.
 
+  For additional reference see:
   https://developers.braintreepayments.com/reference/response/transaction-line-item/ruby
   """
 
@@ -40,11 +41,11 @@ defmodule Braintree.TransactionLineItem do
             url: nil
 
   @doc """
-  Find transaction line items for the given transaction id.
+  Find all of the line items for a transaction using its ID.
 
   ## Example
 
-      {:ok, transaction_line_items} = TransactionLineItem.find("123")
+      {:ok, line_items} = Braintree.TransactionLineItem.find_all("transaction_id")
   """
   @spec find_all(String.t(), Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def find_all(transaction_id, opts \\ []) do
@@ -56,15 +57,16 @@ defmodule Braintree.TransactionLineItem do
   end
 
   @doc """
-  Converts a list of transaction line item maps into a list of transaction line items.
+  Convert a response containing line items into a list of `TransactionLineItem` structs.
 
   ## Example
 
-  transaction_line_items =
-    Braintree.TransactionLineItem.new(%{
-      "name" => "item name",
-      "total_amount" => "100.00"
-  })
+      [line_item] =
+        Braintree.TransactionLineItem.new(%{
+          "line_items" => [%{"name" => "item name", "total_amount" => "100.00"}]
+        })
+
+      line_item.name # "item name"
   """
   @spec new(%{String.t() => [map()]}) :: [t()]
   def new(%{"line_items" => line_item_maps}) do

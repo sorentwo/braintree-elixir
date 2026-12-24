@@ -1,6 +1,6 @@
 defmodule Braintree.XML.Decoder do
   @moduledoc """
-  XML dumping tailored to encoding params sent by Braintree.
+  XML decoding tailored to the responses sent by Braintree.
   """
 
   @type xml :: binary()

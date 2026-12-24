@@ -2,7 +2,7 @@ defmodule Braintree.Merchant.Individual do
   @moduledoc """
   Represents the individual section of a merchant account.
 
-  For additional reference, see:
+  For additional reference see:
   https://developers.braintreepayments.com/reference/response/merchant-account/ruby
   """
 

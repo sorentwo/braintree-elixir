@@ -1,10 +1,11 @@
 defmodule Braintree.Transaction do
   @moduledoc """
-  Create a new sale.
+  Create and manage transactions.
 
   To create a transaction, you must include an amount and either a
-  payment_method_nonce or a payment_method_token.
+  `payment_method_nonce` or a `payment_method_token`.
 
+  For additional reference see:
   https://developers.braintreepayments.com/reference/response/transaction/ruby
   """
 
@@ -120,18 +121,17 @@ defmodule Braintree.Transaction do
             voice_referral_number: nil
 
   @doc """
-  Use a `payment_method_nonce` or `payment_method_token` to make a one time
-  charge against a payment method.
+  Charge a payment method using a `payment_method_nonce` or `payment_method_token`.
 
   ## Example
 
-      {:ok, transaction} = Transaction.sale(%{
+      {:ok, transaction} = Braintree.Transaction.sale(%{
         amount: "100.00",
-        payment_method_nonce: @payment_method_nonce,
+        payment_method_nonce: Braintree.Testing.Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
 
-      transaction.status # "settling"
+      transaction.status # "submitted_for_settlement"
   """
   @spec sale(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def sale(params, opts \\ []) do
@@ -143,13 +143,21 @@ defmodule Braintree.Transaction do
   end
 
   @doc """
-  Use a `transaction_id` and optional `amount` to settle the transaction.
-  Use this if `submit_for_settlement` was false while creating the charge using sale.
+  Submit an authorized transaction for settlement using its ID.
+
+  Use this when `submit_for_settlement` wasn't set while creating the sale. The full amount
+  is settled unless a smaller `amount` is provided.
 
   ## Example
 
-      {:ok, transaction} = Transaction.submit_for_settlement("123", %{amount: "100"})
-      transaction.status # "settling"
+      {:ok, transaction} = Braintree.Transaction.submit_for_settlement("transaction_id", %{})
+
+      transaction.status # "submitted_for_settlement"
+
+  Settle part of the authorized amount:
+
+      {:ok, transaction} =
+        Braintree.Transaction.submit_for_settlement("transaction_id", %{amount: "50.00"})
   """
   @spec submit_for_settlement(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def submit_for_settlement(transaction_id, params, opts \\ []) do
@@ -161,14 +169,17 @@ defmodule Braintree.Transaction do
   end
 
   @doc """
-  Use a `transaction_id` and optional `amount` to issue a refund
-  for that transaction
+  Refund a settled transaction using its ID.
+
+  The full amount is refunded unless a smaller `amount` is provided. The transaction that's
+  returned is a new one for the refund, rather than the original.
 
   ## Example
 
-      {:ok, transaction} = Transaction.refund("123", %{amount: "100.00"})
+      {:ok, refund} = Braintree.Transaction.refund("transaction_id", %{amount: "100.00"})
 
-      transaction.status # "refunded"
+      refund.type # "credit"
+      refund.refunded_transaction_id # "transaction_id"
   """
   @spec refund(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def refund(transaction_id, params, opts \\ []) do
@@ -180,11 +191,11 @@ defmodule Braintree.Transaction do
   end
 
   @doc """
-  Use a `transaction_id` to issue a void for that transaction
+  Void a transaction using its ID.
 
   ## Example
 
-      {:ok, transaction} = Transaction.void("123")
+      {:ok, transaction} = Braintree.Transaction.void("transaction_id")
 
       transaction.status # "voided"
   """
@@ -198,11 +209,11 @@ defmodule Braintree.Transaction do
   end
 
   @doc """
-  Find an existing transaction by `transaction_id`
+  Find a transaction using its ID.
 
   ## Example
 
-      {:ok, transaction} = Transaction.find("123")
+      {:ok, transaction} = Braintree.Transaction.find("transaction_id")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(transaction_id, opts \\ []) do
@@ -214,17 +225,19 @@ defmodule Braintree.Transaction do
   end
 
   @doc """
-  Convert a map into a Transaction struct.
+  Convert a map, or list of maps, into `Transaction` structs.
 
-  Add_ons are converted to a list of structs as well.
+  Nested add-ons are converted to structs as well.
 
   ## Example
 
-  transaction =
-    Braintree.Transaction.new(%{
-      "subscription_id" => "subxid",
-      "status" => "submitted_for_settlement"
-    })
+      transaction =
+        Braintree.Transaction.new(%{
+          "subscription_id" => "subxid",
+          "status" => "submitted_for_settlement"
+        })
+
+      transaction.status # "submitted_for_settlement"
   """
   @spec new([map()]) :: [t()]
   @spec new(map()) :: t()

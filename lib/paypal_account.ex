@@ -1,6 +1,6 @@
 defmodule Braintree.PaypalAccount do
   @moduledoc """
-  Find, update and delete Paypal Accounts using PaymentMethod token
+  Find, update and delete PayPal accounts using a payment method token.
   """
 
   use Braintree.Construction
@@ -34,12 +34,11 @@ defmodule Braintree.PaypalAccount do
             updated_at: nil
 
   @doc """
-  Find a paypal account record using `token` or return an error
-  response if the token is invalid.
+  Find a PayPal account using its token, or return an error if the token is invalid.
 
   ## Example
 
-      {:ok, paypal_account} = Braintree.PaypalAccount.find(token)
+      {:ok, paypal_account} = Braintree.PaypalAccount.find("token")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(token, opts \\ []) do
@@ -51,15 +50,15 @@ defmodule Braintree.PaypalAccount do
   end
 
   @doc """
-  Update a paypal account record using `token` or return an error
-  response if the token is invalid.
+  Update a PayPal account using its token, or return an error if the token is invalid.
 
   ## Example
 
-      {:ok, paypal_account} = Braintree.PaypalAccount.update(
-        token,
-        %{options: %{make_default: true}
-      )
+      {:ok, paypal_account} = Braintree.PaypalAccount.update("token", %{
+        options: %{make_default: true}
+      })
+
+      paypal_account.default # true
   """
   @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(token, params, opts \\ []) do
@@ -71,12 +70,11 @@ defmodule Braintree.PaypalAccount do
   end
 
   @doc """
-  Delete a paypal account record using `token` or return an error
-  response if the token is invalid.
+  Delete a PayPal account using its token, or return an error if the token is invalid.
 
   ## Example
 
-      :ok = Braintree.PaypalAccount.delete(token)
+      :ok = Braintree.PaypalAccount.delete("token")
   """
   @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(token, opts \\ []) do

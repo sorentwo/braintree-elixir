@@ -1,8 +1,8 @@
 defmodule Braintree.Merchant.Account do
   @moduledoc """
-  Represents a merchant account in a marketplace.
+  Manage merchant accounts in a marketplace.
 
-  For additional reference, see:
+  For additional reference see:
   https://developers.braintreepayments.com/reference/response/merchant-account/ruby
   """
 
@@ -32,12 +32,30 @@ defmodule Braintree.Merchant.Account do
             default: false
 
   @doc """
-  Create a merchant account or return an error response after failed validation
+  Create a merchant account, or return an error response after failed validation.
 
   ## Example
 
       {:ok, merchant} = Braintree.Merchant.Account.create(%{
+        individual: %{
+          first_name: "Jane",
+          last_name: "Doe",
+          email: "jane@example.com",
+          date_of_birth: "1981-11-19",
+          address: %{
+            street_address: "111 Main St",
+            locality: "Chicago",
+            region: "IL",
+            postal_code: "60622"
+          }
+        },
+        funding: %{
+          destination: "bank",
+          account_number: "1123581321",
+          routing_number: "071101307"
+        },
         tos_accepted: true,
+        master_merchant_account_id: "master_merchant_id"
       })
   """
   @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
@@ -49,17 +67,18 @@ defmodule Braintree.Merchant.Account do
   end
 
   @doc """
-  To update a merchant, use its ID along with new attributes.
-  The same validations apply as when creating a merchant.
-  Any attribute not passed will remain unchanged.
+  Update a merchant account using its ID along with new attributes.
+
+  The same validations apply as when creating a merchant account. Any attribute not passed
+  will remain unchanged.
 
   ## Example
 
-      {:ok, merchant} = Braintree.Merchant.update("merchant_id", %{
-        funding_details: %{account_number: "1234567890"}
+      {:ok, merchant} = Braintree.Merchant.Account.update("merchant_id", %{
+        funding: %{account_number: "1234567890"}
       })
 
-      merchant.funding_details.account_number # "1234567890"
+      merchant.funding.account_number_last_4 # "7890"
   """
   @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) do
@@ -70,11 +89,11 @@ defmodule Braintree.Merchant.Account do
   end
 
   @doc """
-  If you want to look up a single merchant using ID, use the find method.
+  Find a merchant account using its ID.
 
   ## Example
 
-    merchant = Braintree.Merchant.find("merchant_id")
+      {:ok, merchant} = Braintree.Merchant.Account.find("merchant_id")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
@@ -84,7 +103,13 @@ defmodule Braintree.Merchant.Account do
   end
 
   @doc """
-  Convert a map into a `Braintree.Merchant.Account` struct.
+  Convert a response containing a merchant account into an `Account` struct.
+
+  ## Example
+
+      merchant = Braintree.Merchant.Account.new(%{"merchant_account" => %{"status" => "active"}})
+
+      merchant.status # "active"
   """
   @spec new(map()) :: t()
   def new(%{"merchant_account" => map}), do: super(map)

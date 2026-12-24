@@ -1,20 +1,22 @@
 defmodule Braintree.Testing.TestTransaction do
   @moduledoc """
-  Create transactions for testing purposes only.
+  Transition sandbox transactions between states, for testing purposes only.
 
-  Transition to settled, settlement_confirmed, or settlement_declined states.
+  Transactions can be moved to the settled, settlement_confirmed, or settlement_declined
+  states without waiting for them to settle.
   """
 
   alias Braintree.HTTP
   alias Braintree.Transaction
 
   @doc """
-  Use a `transaction_id` to transition to settled status. This
-  allows for testing of refunds.
+  Transition a transaction to the `settled` status.
+
+  This allows for testing of refunds.
 
   ## Example
 
-      {:ok, transaction} = TestTransaction.settle(transaction_id: "123")
+      {:ok, transaction} = Braintree.Testing.TestTransaction.settle("transaction_id")
 
       transaction.status # "settled"
   """
@@ -26,12 +28,11 @@ defmodule Braintree.Testing.TestTransaction do
   end
 
   @doc """
-  Use a `transaction_id` to transition to settled_confirmed status
+  Transition a transaction to the `settlement_confirmed` status.
 
   ## Example
 
-      {:ok, transaction} = TestTransaction.settlement_confirm(
-        transaction_id: "123")
+      {:ok, transaction} = Braintree.Testing.TestTransaction.settlement_confirm("transaction_id")
 
       transaction.status # "settlement_confirmed"
   """
@@ -43,12 +44,11 @@ defmodule Braintree.Testing.TestTransaction do
   end
 
   @doc """
-  Use a `transaction_id` to transition to settlement_declined status
+  Transition a transaction to the `settlement_declined` status.
 
   ## Example
 
-      {:ok, transaction} = TestTransaction.settlement_decline(
-        transaction_id: "123")
+      {:ok, transaction} = Braintree.Testing.TestTransaction.settlement_decline("transaction_id")
 
       transaction.status # "settlement_declined"
   """

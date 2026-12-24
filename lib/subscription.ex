@@ -75,13 +75,12 @@ defmodule Braintree.Subscription do
             status_history: []
 
   @doc """
-  Create a subscription, or return an error response with after failed
-  validation.
+  Create a subscription, or return an error response after failed validation.
 
   ## Example
 
-      {:ok, sub} = Braintree.Subscription.create(%{
-        payment_method_token: card.token,
+      {:ok, subscription} = Braintree.Subscription.create(%{
+        payment_method_token: "token",
         plan_id: "starter"
       })
   """
@@ -93,11 +92,11 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  Find an existing subscription by `subscription_id`
+  Find a subscription using its ID.
 
   ## Example
 
-      {:ok, subscription} = Subscription.find("123")
+      {:ok, subscription} = Braintree.Subscription.find("subscription_id")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(subscription_id, opts \\ []) do
@@ -107,12 +106,15 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  Cancel an existing subscription by `subscription_id`. A cancelled subscription
-  cannot be reactivated, you would need to create a new one.
+  Cancel a subscription using its ID.
+
+  A canceled subscription cannot be reactivated, you would need to create a new one.
 
   ## Example
 
-      {:ok, subscription} = Subscription.cancel("123")
+      {:ok, subscription} = Braintree.Subscription.cancel("subscription_id")
+
+      subscription.status # "Canceled"
   """
   @spec cancel(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def cancel(subscription_id, opts \\ []) do
@@ -122,20 +124,21 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  You can manually retry charging past due subscriptions.
+  Manually retry charging a past due subscription.
 
-  By default, we will use the subscription balance when retrying the
-  transaction. If you would like to use a different amount you can optionally
-  specify the amount for the transaction.
+  The subscription balance is used by default. To charge a different amount, you can
+  optionally specify the amount for the transaction.
 
-  A successful manual retry of a past due subscription will **always** reduce
-  the balance of that subscription to $0, regardless of the amount of the
-  retry.
+  A successful manual retry of a past due subscription will **always** reduce the balance
+  of that subscription to $0, regardless of the amount of the retry.
 
   ## Example
 
-      {:ok, transaction} = Braintree.Subscription.retry_charge(sub_id)
-      {:ok, transaction} = Braintree.Subscription.retry_charge(sub_id, "24.00")
+      {:ok, transaction} = Braintree.Subscription.retry_charge("subscription_id")
+
+  Charge a specific amount:
+
+      {:ok, transaction} = Braintree.Subscription.retry_charge("subscription_id", "24.00")
   """
   @spec retry_charge(String.t(), String.t() | nil, Keyword.t()) ::
           {:ok, Transaction.t()} | HTTP.error()
@@ -144,8 +147,9 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  To update a subscription, use its ID along with new attributes. The same
-  validations apply as when creating a subscription. Any attribute not passed will
+  Update a subscription using its ID along with new attributes.
+
+  The same validations apply as when creating a subscription. Any attribute not passed will
   remain unchanged.
 
   ## Example
@@ -153,6 +157,7 @@ defmodule Braintree.Subscription do
       {:ok, subscription} = Braintree.Subscription.update("subscription_id", %{
         plan_id: "new_plan_id"
       })
+
       subscription.plan_id # "new_plan_id"
   """
   @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
@@ -163,9 +168,11 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  To search for subscriptions, pass a map of search parameters.
+  Search for subscriptions using a map of search parameters.
 
-  ## Example:
+  Returns `{:error, :not_found}` when nothing matches.
+
+  ## Example
 
       {:ok, subscriptions} = Braintree.Subscription.search(%{plan_id: %{is: "starter"}})
   """
@@ -175,13 +182,19 @@ defmodule Braintree.Subscription do
   end
 
   @doc """
-  Convert a map into a Subscription struct. Add_ons and transactions
-  are converted to a list of structs as well.
+  Convert a map, or list of maps, into `Subscription` structs.
+
+  Nested add-ons and transactions are converted to structs as well.
 
   ## Example
 
-      subscripton = Braintree.Subscription.new(%{"plan_id" => "business",
-                                                 "status" => "Active"})
+      subscription =
+        Braintree.Subscription.new(%{
+          "plan_id" => "business",
+          "status" => "Active"
+        })
+
+      subscription.status # "Active"
   """
   @spec new([map()]) :: [t()]
   @spec new(map()) :: t()

@@ -1,7 +1,8 @@
 defmodule Braintree.Address do
   @moduledoc """
-  You can create an address for a customer only although the structure
-  is also used for a merchant account.
+  Manage the addresses that belong to a customer.
+
+  The address struct is also used within merchant accounts.
 
   For additional reference see:
   https://developers.braintreepayments.com/reference/request/address/create/ruby
@@ -48,15 +49,16 @@ defmodule Braintree.Address do
             extended_address: nil
 
   @doc """
-  Create an address record, or return an error response after failed validation.
+  Create an address for a customer, or return an error response after failed validation.
 
   ## Example
 
       {:ok, address} = Braintree.Address.create("customer_id", %{
-        first_name: "Jenna"
+        first_name: "Jenna",
+        company: "Braintree"
       })
 
-      address.company # Braintree
+      address.company # "Braintree"
   """
   @spec create(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(customer_id, params \\ %{}, opts \\ []) when is_binary(customer_id) do
@@ -67,7 +69,7 @@ defmodule Braintree.Address do
   end
 
   @doc """
-  You can delete an address using its customer ID and address ID.
+  Delete an address using its customer ID and address ID.
 
   ## Example
 
@@ -81,9 +83,10 @@ defmodule Braintree.Address do
   end
 
   @doc """
-  To update an address, use a customer's ID with an address's ID along with
-  new attributes. The same validations apply as when creating an address.
-  Any attribute not passed will remain unchanged.
+  Update an address using its customer ID and address ID, along with new attributes.
+
+  The same validations apply as when creating an address. Any attribute not passed will
+  remain unchanged.
 
   ## Example
 
@@ -102,12 +105,11 @@ defmodule Braintree.Address do
   end
 
   @doc """
-  If you want to look up a single address for a customer using the customer ID and
-  the address ID, use the find method.
+  Find an address using its customer ID and address ID.
 
   ## Example
 
-    address = Braintree.Address.find("customer_id", "address_id")
+      {:ok, address} = Braintree.Address.find("customer_id", "address_id")
   """
   @spec find(String.t(), String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(customer_id, id, opts \\ []) when is_binary(customer_id) and is_binary(id) do
@@ -117,11 +119,13 @@ defmodule Braintree.Address do
   end
 
   @doc """
-  Convert a map into a Address struct.
+  Convert a response containing an address into an `Address` struct.
 
   ## Example
 
-      address = Braintree.Address.new(%{"company" => "Braintree"})
+      address = Braintree.Address.new(%{"address" => %{"company" => "Braintree"}})
+
+      address.company # "Braintree"
   """
   @spec new(map()) :: t()
   def new(%{"address" => map}), do: super(map)

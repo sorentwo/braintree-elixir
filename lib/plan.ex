@@ -1,7 +1,6 @@
 defmodule Braintree.Plan do
   @moduledoc """
-  Plans represent recurring billing plans in a Braintree merchant account.
-  The API for plans is read only.
+  Manage the recurring billing plans in a merchant account.
 
   For additional reference see:
   https://developers.braintreepayments.com/reference/request/plan/all/ruby
@@ -48,8 +47,9 @@ defmodule Braintree.Plan do
             updated_at: nil
 
   @doc """
-  Get a list of all the plans defined in the merchant account. If there are
-  no plans an empty list is returned.
+  Get a list of all the plans in the merchant account.
+
+  If there are no plans an empty list is returned.
 
   ## Example
 
@@ -63,7 +63,7 @@ defmodule Braintree.Plan do
   end
 
   @doc """
-  Create a new plan under a merchant account.
+  Create a plan in the merchant account.
 
   ## Example
 
@@ -82,14 +82,13 @@ defmodule Braintree.Plan do
   end
 
   @doc """
-  Get a specific plan defined in the merchant account by the plan id. If there is
-  no plan with the specified id, `{:error, :not_found}` is returned.
+  Find a plan using its ID.
+
+  If there is no plan with the specified ID, `{:error, :not_found}` is returned.
 
   ## Example
 
-      {:ok, plan} = Braintree.Plan.find("existing plan_id")
-
-      {:error, :not_found} = Braintree.Plan.find("non-existing plan_id")
+      {:ok, plan} = Braintree.Plan.find("plan_id")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
@@ -99,14 +98,15 @@ defmodule Braintree.Plan do
   end
 
   @doc """
-  Updates a specific plan defined in the merchant account by the plan id. If there is
-  no plan with the specified id, `{:error, :not_found}` is returned.
+  Update a plan using its ID along with new attributes.
+
+  If there is no plan with the specified ID, `{:error, :not_found}` is returned.
 
   ## Example
 
-      {:ok, updated_plan} = Braintree.Plan.find("existing plan_id", %{name: "new_name"})
+      {:ok, plan} = Braintree.Plan.update("plan_id", %{name: "new name"})
 
-      {:error, :not_found} = Braintree.Plan.find("non-existing plan_id")
+      plan.name # "new name"
   """
   @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) and is_map(params) do
@@ -116,9 +116,14 @@ defmodule Braintree.Plan do
   end
 
   @doc """
-  Delete a plan defined in the merchant account by the plan id.
+  Delete a plan using its ID.
+
   A plan can't be deleted if it has any former or current subscriptions associated with it.
-  If there is no plan with the specified id, `{:error, :not_found}` is returned.
+  If there is no plan with the specified ID, `{:error, :not_found}` is returned.
+
+  ## Example
+
+      :ok = Braintree.Plan.delete("plan_id")
   """
   @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(id, opts \\ []) when is_binary(id) do

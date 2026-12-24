@@ -1,7 +1,6 @@
 defmodule Braintree.Construction do
   @moduledoc """
-  This module provides a `use` macro to help convert raw HTTP responses into
-  structs.
+  Provides a `use` macro to help convert raw HTTP responses into structs.
   """
 
   import Braintree.Util, only: [atomize: 1]

@@ -2,7 +2,7 @@ defmodule Braintree.Merchant.Funding do
   @moduledoc """
   Represents the funding section of a merchant account.
 
-  For additional reference, see:
+  For additional reference see:
   https://developers.braintreepayments.com/reference/response/merchant-account/ruby
   """
 

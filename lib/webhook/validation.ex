@@ -1,12 +1,14 @@
 defmodule Braintree.Webhook.Validation do
   @moduledoc """
-  This module provides convenience methods to help validate Braintree signatures and associated payloads for webhooks.
+  Validate the signatures of Braintree webhooks.
   """
 
   alias Braintree.Webhook.Digest
 
   @doc """
-  Validate the webhook signature and payload from braintree.
+  Validate that a webhook's signature matches its payload.
+
+  Accepts the same options as `Braintree.Webhook.parse/3`.
   """
   @spec validate_signature(String.t() | nil, String.t() | nil, Keyword.t()) ::
           :ok | {:error, String.t()}

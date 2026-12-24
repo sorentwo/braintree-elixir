@@ -4,6 +4,7 @@ defmodule Braintree.SettlementBatchSummary do
   batch for a particular date. The transactions can be grouped by a single
   custom field's values.
 
+  For additional reference see:
   https://developers.braintreepayments.com/reference/request/settlement-batch-summary/generate/ruby
   """
 
@@ -15,7 +16,7 @@ defmodule Braintree.SettlementBatchSummary do
 
   defmodule Record do
     @moduledoc """
-    A record contains details for a transaction in a summary.
+    A record contains the totals for a group of transactions in a summary.
     """
 
     @type t :: %__MODULE__{
@@ -33,8 +34,10 @@ defmodule Braintree.SettlementBatchSummary do
               amount_settled: nil
 
     @doc """
-    Convert a list of records into structs, including any custom fields that
-    were used as the grouping value.
+    Convert a map, or list of maps, into `Record` structs.
+
+    When a custom field was used for grouping it is included in the record, under the
+    name of the field.
     """
     @spec new([map()]) :: [t()]
     @spec new(map()) :: t()
@@ -58,13 +61,18 @@ defmodule Braintree.SettlementBatchSummary do
   defstruct records: []
 
   @doc """
-  Generate a report of all settlements for a particular date. The
-  field used for custom grouping will always be set as
-  `custom_field`, regardless of its name.
+  Generate a report of all settlements for a particular date.
+
+  Results may be grouped by a custom field, in which case each record includes the value
+  under the name of the field.
 
   ## Example
 
-      Braintree.SettlementBatchSummary("2016-9-5", "custom_field_1")
+      {:ok, summary} = Braintree.SettlementBatchSummary.generate("2016-09-05")
+
+  Group by a custom field:
+
+      {:ok, summary} = Braintree.SettlementBatchSummary.generate("2016-09-05", "custom_field_1")
   """
   @spec generate(String.t(), String.t() | nil, Keyword.t()) :: {:ok, t()} | HTTP.error()
   def generate(settlement_date, custom_field \\ nil, opts \\ []) do
@@ -87,8 +95,12 @@ defmodule Braintree.SettlementBatchSummary do
   end
 
   @doc """
-  Convert a map including records into a summary struct with a list
-  of record structs.
+  Convert a map containing records into a `SettlementBatchSummary` struct with a list of
+  `Record` structs.
+
+  ## Example
+
+      summary = Braintree.SettlementBatchSummary.new(%{"records" => [%{"kind" => "sale"}]})
   """
   @spec new(map()) :: t()
   def new(%{"records" => records}) do

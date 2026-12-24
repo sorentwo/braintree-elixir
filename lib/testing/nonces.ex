@@ -4,7 +4,7 @@ defmodule Braintree.Testing.Nonces do
   side code.
 
   Nonces are preferred over credit card numbers when testing payment methods.
-  Only a subset of nonces are defined here, for the full list see the sandbox
+  Only a subset of nonces are defined here. For the full list see the sandbox
   documentation about [payment method nonces][pmn].
 
   [pmn]: https://developers.braintreepayments.com/reference/general/testing/ruby#payment-method-nonces

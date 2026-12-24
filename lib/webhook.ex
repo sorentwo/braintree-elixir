@@ -1,12 +1,29 @@
 defmodule Braintree.Webhook do
   @moduledoc """
-  This module provides convenience methods for parsing Braintree webhook payloads.
+  Verify and parse Braintree webhook notifications.
   """
 
   alias Braintree.Webhook.Validation
 
   @doc """
-  Return a map containing the payload and signature from the braintree webhook event.
+  Verify a webhook's signature and decode its payload.
+
+  Braintree sends the `bt_signature` and `bt_payload` as form params. The decoded payload is an
+  XML document, and is returned as a string.
+
+  ## Options
+
+  * `:public_key` - Overrides the configured `public_key`
+  * `:private_key` - Overrides the configured `private_key`
+
+  ## Example
+
+      def webhook(conn, %{"bt_signature" => signature, "bt_payload" => payload}) do
+        case Braintree.Webhook.parse(signature, payload) do
+          {:ok, %{"payload" => xml}} -> handle_notification(conn, xml)
+          {:error, reason} -> send_resp(conn, 400, reason)
+        end
+      end
   """
   @spec parse(String.t() | nil, String.t() | nil, Keyword.t()) ::
           {:ok, map()} | {:error, String.t()}

@@ -11,13 +11,12 @@ defmodule Braintree.ClientToken do
   @version 2
 
   @doc """
-  Create a client token, or return an error response.
+  Generate a client token, or return an error response.
 
-  ## Options
+  ## Params
 
-  * `:version` - The default value is 2. Current supported versions are 1, 2,
-    and 3. Please check your client-side SDKs in use before changing this
-    value.
+  * `:version` - The token version, either 1, 2, or 3. Defaults to 2. Check which client-side
+    SDKs you're using before changing this value.
 
   ## Example
 

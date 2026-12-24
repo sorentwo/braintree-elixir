@@ -4,7 +4,8 @@ defmodule Braintree.Testing.CreditCardNumbers do
   should be used when working in the sandbox environment. The sandbox will not
   accept any credit card numbers other than the ones listed below.
 
-  See http://www.braintreepayments.com/docs/ruby/reference/sandbox
+  For additional reference see:
+  https://developers.braintreepayments.com/reference/general/testing/ruby
   """
 
   @spec all() :: [String.t()]

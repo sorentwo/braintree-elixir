@@ -1,7 +1,9 @@
 defmodule Braintree.PaymentMethod do
   @moduledoc """
-  Create, update, find and delete payment methods. Payment methods
-  may be a `CreditCard` or a `PaypalAccount`.
+  Create, update, find and delete payment methods.
+
+  Functions return a struct for the type of payment method, such as `Braintree.CreditCard` or
+  `Braintree.PaypalAccount`. See `t:t/0` for all of the possible types.
   """
 
   alias Braintree.{
@@ -23,8 +25,7 @@ defmodule Braintree.PaymentMethod do
           | VenmoAccount.t()
 
   @doc """
-  Create a payment method record, or return an error response with after failed
-  validation.
+  Create a payment method, or return an error response after failed validation.
 
   ## Example
 
@@ -35,10 +36,10 @@ defmodule Braintree.PaymentMethod do
 
       {:ok, credit_card} = Braintree.PaymentMethod.create(%{
         customer_id: customer.id,
-        payment_method_nonce: Braintree.Testing.Nonces.transactable
+        payment_method_nonce: Braintree.Testing.Nonces.transactable()
       })
 
-      credit_card.type # "Visa"
+      credit_card.card_type # "Visa"
   """
   @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
@@ -48,8 +49,7 @@ defmodule Braintree.PaymentMethod do
   end
 
   @doc """
-  Update a payment method record, or return an error response with after failed
-  validation.
+  Update a payment method using its token, or return an error response after failed validation.
 
   ## Example
 
@@ -61,7 +61,7 @@ defmodule Braintree.PaymentMethod do
       {:ok, credit_card} = Braintree.PaymentMethod.create(%{
         customer_id: customer.id,
         cardholder_name: "CH Name",
-        payment_method_nonce: Braintree.Testing.Nonces.transactable
+        payment_method_nonce: Braintree.Testing.Nonces.transactable()
       })
 
       {:ok, payment_method} = Braintree.PaymentMethod.update(
@@ -81,11 +81,11 @@ defmodule Braintree.PaymentMethod do
   end
 
   @doc """
-  Delete a payment method record, or return an error response if token invalid
+  Delete a payment method using its token, or return an error if the token is invalid.
 
   ## Example
 
-      :ok = Braintree.PaymentMethod.delete(token)
+      :ok = Braintree.PaymentMethod.delete("token")
   """
   @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(token, opts \\ []) do
@@ -97,13 +97,13 @@ defmodule Braintree.PaymentMethod do
   end
 
   @doc """
-  Find a payment method record, or return an error response if token invalid
+  Find a payment method using its token, or return an error if the token is invalid.
 
   ## Example
 
-      {:ok, payment_method} = Braintree.PaymentMethod.find(token)
+      {:ok, payment_method} = Braintree.PaymentMethod.find("token")
 
-      payment_method.type # CreditCard
+      payment_method.card_type # "Visa"
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(token, opts \\ []) do

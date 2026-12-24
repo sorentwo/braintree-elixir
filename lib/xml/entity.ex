@@ -6,7 +6,7 @@ defmodule Braintree.XML.Entity do
   @external_resource entities = Path.join([__DIR__, "../../priv/entities.txt"])
 
   @doc """
-  Replace all escaped HTML entities, except those that would produce invalid XML
+  Replace all escaped HTML entities, except those that would produce invalid XML.
 
   ## Examples
 

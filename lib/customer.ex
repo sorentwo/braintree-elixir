@@ -60,8 +60,7 @@ defmodule Braintree.Customer do
             us_bank_accounts: []
 
   @doc """
-  Create a customer record, or return an error response with after failed
-  validation.
+  Create a customer, or return an error response after failed validation.
 
   ## Example
 
@@ -75,7 +74,7 @@ defmodule Braintree.Customer do
         website: "www.example.com"
       })
 
-      customer.company # Braintree
+      customer.company # "Braintree"
   """
   @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
@@ -85,9 +84,10 @@ defmodule Braintree.Customer do
   end
 
   @doc """
-  You can delete a customer using its ID. When a customer is deleted, all
-  associated payment methods are also deleted, and all associated recurring
-  billing subscriptions are canceled.
+  Delete a customer using its ID.
+
+  When a customer is deleted, all associated payment methods are also deleted, and all
+  associated recurring billing subscriptions are canceled.
 
   ## Example
 
@@ -101,11 +101,11 @@ defmodule Braintree.Customer do
   end
 
   @doc """
-  If you want to look up a single customer using its ID, use the find method.
+  Find a customer using its ID.
 
   ## Example
 
-      customer = Braintree.Customer.find("customer_id")
+      {:ok, customer} = Braintree.Customer.find("customer_id")
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
@@ -115,8 +115,9 @@ defmodule Braintree.Customer do
   end
 
   @doc """
-  To update a customer, use its ID along with new attributes. The same
-  validations apply as when creating a customer. Any attribute not passed will
+  Update a customer using its ID along with new attributes.
+
+  The same validations apply as when creating a customer. Any attribute not passed will
   remain unchanged.
 
   ## Example
@@ -135,10 +136,11 @@ defmodule Braintree.Customer do
   end
 
   @doc """
-  To search for customers, pass a map of search parameters.
+  Search for customers using a map of search parameters.
 
+  Returns `{:error, :not_found}` when nothing matches.
 
-  ## Example:
+  ## Example
 
       {:ok, customers} = Braintree.Customer.search(%{first_name: %{is: "Jenna"}})
   """
@@ -148,13 +150,20 @@ defmodule Braintree.Customer do
   end
 
   @doc """
-  Convert a map into a Company struct along with nested payment options. Credit
-  cards and paypal accounts are converted to a list of structs as well.
+  Convert a map, or list of maps, into `Customer` structs.
+
+  Nested payment methods, such as credit cards and PayPal accounts, are converted to
+  structs as well.
 
   ## Example
 
-      customer = Braintree.Customer.new(%{"company" => "Soren",
-                                          "email" => "parker@example.com"})
+      customer =
+        Braintree.Customer.new(%{
+          "company" => "Soren",
+          "email" => "parker@example.com"
+        })
+
+      customer.company # "Soren"
   """
   @spec new([map()]) :: [t()]
   @spec new(map()) :: t()

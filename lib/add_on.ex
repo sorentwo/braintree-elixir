@@ -37,11 +37,11 @@ defmodule Braintree.AddOn do
             quantity: 0
 
   @doc """
-  Returns a list of Braintree::AddOn structs.
+  Get a list of all add-ons.
 
   ## Example
 
-      {:ok, addons} = Braintree.AddOns.all()
+      {:ok, add_ons} = Braintree.AddOn.all()
   """
   @spec all(Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def all(opts \\ []) do

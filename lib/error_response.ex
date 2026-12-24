@@ -1,7 +1,7 @@
 defmodule Braintree.ErrorResponse do
   @moduledoc """
-  A general purpose response wrapper that is built for any failed API
-  response.
+  A general purpose struct for failed requests, containing a message along with any
+  validation errors.
 
   See the following pages for details about the various processor responses:
 

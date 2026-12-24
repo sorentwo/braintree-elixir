@@ -1,7 +1,7 @@
 defmodule Braintree.ApplePayCard do
   @moduledoc """
   ApplePayCard structs are not created directly, but are built within
-  responsees from other endpoints, such as `Braintree.Customer`.
+  responses from other endpoints, such as `Braintree.Customer`.
   """
 
   use Braintree.Construction

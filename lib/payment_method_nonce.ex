@@ -1,6 +1,6 @@
 defmodule Braintree.PaymentMethodNonce do
   @moduledoc """
-  Create a payment method nonce from an existing payment method token
+  Create and find payment method nonces for existing payment methods.
   """
 
   use Braintree.Construction
@@ -30,13 +30,13 @@ defmodule Braintree.PaymentMethodNonce do
             security_questions: nil
 
   @doc """
-  Create a payment method nonce from `token`
+  Create a payment method nonce from a payment method token.
 
   ## Example
 
-      {:ok, payment_method_nonce} = Braintree.PaymentMethodNonce.create(token)
+      {:ok, payment_method_nonce} = Braintree.PaymentMethodNonce.create("token")
 
-      payment_method_nonce.nonce
+      payment_method_nonce.type # "CreditCard"
   """
   @spec create(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(payment_method_token, opts \\ []) do
@@ -48,13 +48,13 @@ defmodule Braintree.PaymentMethodNonce do
   end
 
   @doc """
-  Find a payment method nonce, or return an error response if token invalid
+  Find a payment method nonce, or return an error if the nonce is invalid.
 
   ## Example
 
-      {:ok, payment_method} = Braintree.PaymentMethodNonce.find(token)
+      {:ok, payment_method_nonce} = Braintree.PaymentMethodNonce.find("nonce")
 
-      payment_method.type #CreditCard
+      payment_method_nonce.type # "CreditCard"
   """
   @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(nonce, opts \\ []) do

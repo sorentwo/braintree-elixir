@@ -15,7 +15,7 @@ Add braintree to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
-  [{:braintree, "~> 0.13"}]
+  [{:braintree, "~> 0.17"}]
 end
 ```
 
@@ -36,7 +36,7 @@ config :braintree,
   environment: :sandbox,
   master_merchant_id: System.fetch_env!("BRAINTREE_MASTER_MERCHANT_ID"),
   merchant_id: System.fetch_env!("BRAINTREE_MERCHANT_ID"),
-  public_key:  System.fetch_env!("BRAINTREE_PUBLIC_KEY"),
+  public_key: System.fetch_env!("BRAINTREE_PUBLIC_KEY"),
   private_key: System.fetch_env!("BRAINTREE_PRIVATE_KEY")
 ```
 
@@ -48,9 +48,12 @@ request. This library includes them and will use them by default, but if you
 need to override them, you may provide the configuration `:cacertfile` and
 `:sandbox_cacertfile`.
 
-You may optionally pass directly those configuration keys to all functions
-performing an API call. In that case, those keys will be used to perform the
-call.
+You may also pass any of these configuration keys as options to functions that
+perform an API call, in which case they take precedence for that call:
+
+```elixir
+Braintree.Customer.find("customer_id", merchant_id: "other_merchant_id")
+```
 
 You can optionally configure HTTP request timeouts. The library sets reasonable defaults, but you
 can override them with any [Req options][opts]:
@@ -83,9 +86,13 @@ alias Braintree.ErrorResponse, as: Error
 
 case Customer.create(%{company: "Whale Corp"}) do
   {:ok, %Customer{} = customer} -> do_stuff_with_customer(customer)
-  {:error, %Error{} = error}    -> do_stuff_with_error(error)
+  {:error, %Error{} = error} -> do_stuff_with_error(error)
+  {:error, reason} -> do_stuff_with_reason(reason)
 end
 ```
+
+Failed validations return an `ErrorResponse`, while other failures return a reason such as
+`:not_found`, `:unauthorized`, or `:timeout`.
 
 ### Searching
 
@@ -124,10 +131,11 @@ search_params = %{
 
 [doc]: https://developers.braintreepayments.com/
 
-
 ### Telemetry
 
-If the `telemetry` application is running, the library will emit telemetry events.
+The library emits [telemetry][tel] events for each request.
+
+[tel]: https://hexdocs.pm/telemetry
 
 Immediately before the HTTP request is fired, a start event will be fired with the following shape:
 
@@ -158,7 +166,7 @@ If an exception is raised during the HTTP call, an exception event will be fired
 ```
  event name:    [:braintree, :request, :exception]
  measurements:  %{duration: duration}
- meta data:     %{method: method, path: path, kind: error_type, reason: error_message, stacktrace: stacktrace}
+ meta data:     %{method: method, path: path, error: %{kind: kind, reason: reason, stacktrace: stacktrace}}
 ```
 
 ## Testing

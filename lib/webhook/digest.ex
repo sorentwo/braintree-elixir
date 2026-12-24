@@ -1,10 +1,10 @@
 defmodule Braintree.Webhook.Digest do
   @moduledoc """
-  This module provides convenience methods to help validate Braintree signatures and associated payloads for webhooks.
+  Compute and compare the digests used to sign webhooks.
   """
 
   @doc """
-  A wrapper function that does a secure comparision accounting for timing attacks.
+  Compare two strings in constant time, to prevent timing attacks.
   """
   @spec secure_compare(String.t(), String.t()) :: boolean()
   def secure_compare(left, right) when is_binary(left) and is_binary(right) do
@@ -14,7 +14,7 @@ defmodule Braintree.Webhook.Digest do
   def secure_compare(_, _), do: false
 
   @doc """
-  Returns the message as a hex-encoded string to validate it matches the signature from the braintree webhook event.
+  Compute a hex-encoded digest of a message, for comparison with the signature of a webhook.
   """
   @spec hexdigest(String.t() | nil, String.t() | nil) :: String.t()
   def hexdigest(nil, _), do: ""

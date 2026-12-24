@@ -36,14 +36,15 @@ defmodule Braintree.Util do
   def hyphenate(value) when is_binary(value), do: String.replace(value, "_", "-")
 
   @doc """
-  Recursively convert a map of string keys into a map with atom keys. Intended
-  to prepare responses for conversion into structs. Note that it converts any
-  string into an atom, whether it existed or not.
+  Recursively convert a map of string keys into a map with atom keys.
+
+  This is intended to prepare responses for conversion into structs. Note that it
+  converts any string into an atom, whether it existed or not.
 
   For unknown maps with unknown keys this is potentially dangerous, but should
   be fine when used with known Braintree endpoints.
 
-  ## Example
+  ## Examples
 
       iex> Braintree.Util.atomize(%{"a" => 1, "b" => %{"c" => 2}})
       %{a: 1, b: %{c: 2}}

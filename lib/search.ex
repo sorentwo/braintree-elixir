@@ -1,6 +1,6 @@
 defmodule Braintree.Search do
   @moduledoc """
-  This module performs advanced search on a resource.
+  Perform advanced searches on a resource.
 
   For additional reference see:
   https://developers.braintreepayments.com/reference/general/searching/search-fields/ruby
@@ -9,13 +9,17 @@ defmodule Braintree.Search do
   alias Braintree.HTTP
 
   @doc """
-  Perform an advanced search on a given resource and create new structs
-  based on the initializer given.
+  Perform an advanced search on a resource, using the initializer to convert the results
+  into structs.
+
+  Returns `{:error, :not_found}` when nothing matches.
 
   ## Example
-    search_params = %{first_name: %{is: "Jenna"}}
-    {:ok, customers} = Braintree.Search.perform(search_params, "customers", &Braintree.Customer.new/1)
 
+      search_params = %{first_name: %{is: "Jenna"}}
+
+      {:ok, customers} =
+        Braintree.Search.perform(search_params, "customers", &Braintree.Customer.new/1)
   """
   @spec perform(map(), String.t(), ([map()] -> [result]), Keyword.t()) ::
           {:ok, [result]} | HTTP.error()

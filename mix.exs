@@ -2,6 +2,7 @@ defmodule Braintree.Mixfile do
   use Mix.Project
 
   @version "0.17.0"
+  @source_url "https://github.com/sorentwo/braintree-elixir"
 
   def project do
     [
@@ -45,7 +46,7 @@ defmodule Braintree.Mixfile do
     [
       maintainers: ["Parker Selbert"],
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/sorentwo/braintree-elixir"},
+      links: %{"GitHub" => @source_url},
       files: ~w(lib priv mix.exs README.md CHANGELOG.md LICENSE.txt)
     ]
   end
@@ -65,7 +66,8 @@ defmodule Braintree.Mixfile do
   defp docs do
     [
       main: "readme",
-      source_ref: @version,
+      source_ref: "v#{@version}",
+      source_url: @source_url,
       formatters: ["html"],
       extras: [
         "CHANGELOG.md",

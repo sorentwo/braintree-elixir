@@ -4,7 +4,7 @@ defmodule Braintree do
   supported and this is a work in progress. That said, it is already used in
   production, and any modules that have been implemented can be used.
 
-  For general reference please see:
+  For additional reference see:
   https://developers.braintreepayments.com/reference/overview
   """
 
@@ -16,7 +16,7 @@ defmodule Braintree do
     defexception [:message]
 
     @doc """
-    Build a new ConfigError exception.
+    Build a new `ConfigError` exception for a missing key.
     """
     @impl true
     def exception(value) do
@@ -27,8 +27,10 @@ defmodule Braintree do
   end
 
   @doc """
-  Convenience function for retrieving braintree specfic environment values, but
-  will raise an exception if values are missing.
+  Get a value from the `braintree` application environment.
+
+  Values configured as `{:system, "VAR_NAME"}` are read from the system environment. A
+  `Braintree.ConfigError` is raised when the value is missing and there isn't a default.
 
   ## Example
 
@@ -66,8 +68,7 @@ defmodule Braintree do
   end
 
   @doc """
-  Convenience function for setting `braintree` application environment
-  variables.
+  Set a value in the `braintree` application environment.
 
   ## Example
 

@@ -13,9 +13,11 @@ defmodule Braintree.HTTP do
   * `public_key` - Braintree public key
 
   All three values must be set or a `Braintree.ConfigError` will be raised at
-  runtime. All those config values support the `{:system, "VAR_NAME"}` as a
-  value - in which case the value will be read from the system environment with
-  `System.get_env("VAR_NAME")`.
+  runtime. The exception is when an `access_token` is configured, which is used
+  in place of the `public_key` and `private_key`.
+
+  Any of these may be `{:system, "VAR_NAME"}`, in which case the value is read
+  from the system environment with `System.get_env("VAR_NAME")`.
   """
 
   require Logger
@@ -56,9 +58,10 @@ defmodule Braintree.HTTP do
     504 => :connect_timeout
   }
 
-  @doc """
-  Centralized request handling function. All convenience structs use this
-  function to interact with the Braintree servers. This function can be used
+  @doc ~S"""
+  Make a request to the Braintree servers.
+
+  All of the endpoint specific modules use this function, and it can be used
   directly to supplement missing functionality.
 
   ## Example
@@ -135,13 +138,14 @@ defmodule Braintree.HTTP do
   end
 
   for method <- ~w(get delete post put)a do
+    @doc "Make a `#{method}` request without a body or options. See `request/4`."
     @spec unquote(method)(String.t()) :: response()
-    @spec unquote(method)(String.t(), map() | Keyword.t()) :: response()
-    @spec unquote(method)(String.t(), map(), Keyword.t()) :: response()
     def unquote(method)(path) do
       request(unquote(method), path, %{}, [])
     end
 
+    @doc "Make a `#{method}` request with either a body or options. See `request/4`."
+    @spec unquote(method)(String.t(), map() | Keyword.t()) :: response()
     def unquote(method)(path, payload) when is_map(payload) do
       request(unquote(method), path, payload, [])
     end
@@ -150,6 +154,8 @@ defmodule Braintree.HTTP do
       request(unquote(method), path, %{}, opts)
     end
 
+    @doc "Make a `#{method}` request with a body and options. See `request/4`."
+    @spec unquote(method)(String.t(), map(), Keyword.t()) :: response()
     def unquote(method)(path, payload, opts) do
       request(unquote(method), path, payload, opts)
     end

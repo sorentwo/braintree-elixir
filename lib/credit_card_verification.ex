@@ -1,6 +1,6 @@
 defmodule Braintree.CreditCardVerification do
   @moduledoc """
-  Manage credit card verifications.
+  Search for credit card verifications.
 
   For additional reference see:
   https://developers.braintreepayments.com/reference/response/credit-card-verification/ruby
@@ -47,12 +47,16 @@ defmodule Braintree.CreditCardVerification do
             status: nil
 
   @doc """
-  To search for credit card verifications, pass a map of search parameters.
+  Search for credit card verifications using a map of search parameters.
 
-  ## Example:
+  Returns `{:error, :not_found}` when nothing matches.
 
-      search_params = %{amount: %{min: "10.0", max: "15.0"},
-                        status: ["approved", "pending"]}
+  ## Example
+
+      search_params = %{
+        amount: %{min: "10.0", max: "15.0"},
+        status: ["approved", "pending"]
+      }
 
       {:ok, verifications} = Braintree.CreditCardVerification.search(search_params)
   """
@@ -62,11 +66,13 @@ defmodule Braintree.CreditCardVerification do
   end
 
   @doc """
-  Convert a map into a CreditCardVerification struct.
+  Convert a map, or list of maps, into `CreditCardVerification` structs.
 
   ## Example
 
-      verification = Braintree.CreditCardVerification.new(%{"credit_card_card_type" => "Visa"})
+      verification = Braintree.CreditCardVerification.new(%{"status" => "verified"})
+
+      verification.status # "verified"
   """
   @spec new([map()]) :: [t()]
   @spec new(map()) :: t()

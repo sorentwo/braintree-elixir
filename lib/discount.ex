@@ -1,13 +1,13 @@
 defmodule Braintree.Discount do
   @moduledoc """
-  Add-ons and discounts are created in the Control Panel. You cannot create or update them through the API.
+  Add-ons and discounts are created in the Control Panel. You cannot create or
+  update them through the API.
 
-  Add-ons and discounts can be applied manually on a case-by-case
-  basis, or you can associate them with certain plans to apply them
-  automatically to new subscriptions. When creating a subscription,
-  it will automatically inherit any add-ons and/or discounts
-  associated with the plan. You can override those details at the
-  time you create or update the subscription.
+  Add-ons and discounts can be applied manually on a case-by-case basis, or you
+  can associate them with certain plans to apply them automatically to new
+  subscriptions. When creating a subscription, it will automatically inherit
+  any add-ons and/or discounts associated with the plan. You can override those
+  details at the time you create or update the subscription.
   """
 
   use Braintree.Construction
@@ -37,7 +37,7 @@ defmodule Braintree.Discount do
             quantity: nil
 
   @doc """
-  Returns a collection of Braintree::Discount objects.
+  Get a list of all discounts.
 
   ## Example
 
