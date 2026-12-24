@@ -4,7 +4,7 @@ defmodule Braintree.VenmoAccount do
   responses from other endpoints, such as `Braintree.Customer`.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "venmo_account"
 
   @type t :: %__MODULE__{
           created_at: String.t() | nil,

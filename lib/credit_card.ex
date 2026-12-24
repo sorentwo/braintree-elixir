@@ -4,7 +4,7 @@ defmodule Braintree.CreditCard do
   responses from other endpoints, such as `Braintree.Customer`.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "credit_card"
 
   @type t :: %__MODULE__{
           bin: String.t() | nil,

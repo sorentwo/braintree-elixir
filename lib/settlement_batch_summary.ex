@@ -10,50 +10,34 @@ defmodule Braintree.SettlementBatchSummary do
 
   use Braintree.Construction
 
-  import Braintree.Util, only: [atomize: 1]
+  import Braintree.Util, only: [underscorize: 1]
 
   alias Braintree.HTTP
 
   defmodule Record do
     @moduledoc """
     A record contains the totals for a group of transactions in a summary.
+
+    The `custom_field` is only present when the summary is grouped by a custom field.
     """
+
+    use Braintree.Construction
 
     @type t :: %__MODULE__{
             card_type: String.t() | nil,
             count: non_neg_integer() | String.t(),
             merchant_account_id: String.t() | nil,
             kind: String.t() | nil,
-            amount_settled: String.t() | nil
+            amount_settled: String.t() | nil,
+            custom_field: String.t() | nil
           }
 
     defstruct card_type: nil,
               count: "0",
               merchant_account_id: nil,
               kind: nil,
-              amount_settled: nil
-
-    @doc """
-    Convert a map, or list of maps, into `Record` structs.
-
-    When a custom field was used for grouping it is included in the record, under the
-    name of the field.
-    """
-    @spec new([map()]) :: [t()]
-    @spec new(map()) :: t()
-    def new(params) when is_map(params) do
-      atomized = atomize(params)
-      summary = Construction.new(__MODULE__, params)
-
-      case Map.keys(atomized) -- Map.keys(summary) do
-        [custom_key] -> Map.put(summary, custom_key, atomized[custom_key])
-        _ -> summary
-      end
-    end
-
-    def new(params) when is_list(params) do
-      Enum.map(params, &new/1)
-    end
+              amount_settled: nil,
+              custom_field: nil
   end
 
   @type t :: %__MODULE__{records: [Record.t()]}
@@ -63,8 +47,8 @@ defmodule Braintree.SettlementBatchSummary do
   @doc """
   Generate a report of all settlements for a particular date.
 
-  Results may be grouped by a custom field, in which case each record includes the value
-  under the name of the field.
+  Results may be grouped by a custom field, in which case each record includes the
+  field's value as `custom_field`.
 
   ## Example
 
@@ -72,7 +56,9 @@ defmodule Braintree.SettlementBatchSummary do
 
   Group by a custom field:
 
-      {:ok, summary} = Braintree.SettlementBatchSummary.generate("2016-09-05", "custom_field_1")
+      {:ok, summary} = Braintree.SettlementBatchSummary.generate("2016-09-05", "store_name")
+
+      Enum.map(summary.records, & &1.custom_field) # ["Boston", "Chicago"]
   """
   @spec generate(String.t(), String.t() | nil, Keyword.t()) :: {:ok, t()} | HTTP.error()
   def generate(settlement_date, custom_field \\ nil, opts \\ []) do
@@ -82,7 +68,7 @@ defmodule Braintree.SettlementBatchSummary do
     with {:ok, payload} <- HTTP.post("settlement_batch_summary", params, opts) do
       %{"settlement_batch_summary" => summary} = payload
 
-      {:ok, new(summary)}
+      {:ok, summary |> rename_custom_field(custom_field) |> new()}
     end
   end
 
@@ -94,6 +80,20 @@ defmodule Braintree.SettlementBatchSummary do
     %{settlement_date: settlement_date, group_by_custom_field: custom_field}
   end
 
+  # Values are returned under the name of the custom field
+  defp rename_custom_field(summary, nil), do: summary
+
+  defp rename_custom_field(%{"records" => records} = summary, custom_field) do
+    records =
+      Enum.map(records, fn record ->
+        {value, record} = Map.pop(record, underscorize(custom_field))
+
+        Map.put(record, "custom_field", value)
+      end)
+
+    %{summary | "records" => records}
+  end
+
   @doc """
   Convert a map containing records into a `SettlementBatchSummary` struct with a list of
   `Record` structs.
@@ -103,6 +103,8 @@ defmodule Braintree.SettlementBatchSummary do
       summary = Braintree.SettlementBatchSummary.new(%{"records" => [%{"kind" => "sale"}]})
   """
   @spec new(map()) :: t()
+  def new(%{"settlement_batch_summary" => summary}), do: new(summary)
+
   def new(%{"records" => records}) do
     struct(__MODULE__, records: Record.new(records))
   end

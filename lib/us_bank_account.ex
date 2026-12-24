@@ -4,7 +4,7 @@ defmodule Braintree.UsBankAccount do
   responses from other endpoints, such as `Braintree.Customer`.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "us_bank_account"
 
   @type t :: %__MODULE__{
           account_number: String.t() | nil,

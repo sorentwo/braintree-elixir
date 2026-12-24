@@ -3,7 +3,7 @@ defmodule Braintree.PaypalAccount do
   Find, update and delete PayPal accounts using a payment method token.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "paypal_account"
 
   alias Braintree.HTTP
 

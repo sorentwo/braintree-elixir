@@ -10,7 +10,7 @@ defmodule Braintree.AddOn do
   details at the time you create or update the subscription.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "add_on"
 
   alias Braintree.HTTP
 

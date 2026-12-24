@@ -6,7 +6,7 @@ defmodule Braintree.Merchant.Account do
   https://developers.braintreepayments.com/reference/response/merchant-account/ruby
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "merchant_account"
 
   alias Braintree.HTTP
   alias Braintree.Merchant.{Business, Funding, Individual}
@@ -103,14 +103,15 @@ defmodule Braintree.Merchant.Account do
   end
 
   @doc """
-  Convert a response containing a merchant account into an `Account` struct.
+  Convert a map, or list of maps, into `Account` structs.
 
   ## Example
 
-      merchant = Braintree.Merchant.Account.new(%{"merchant_account" => %{"status" => "active"}})
+      merchant = Braintree.Merchant.Account.new(%{"status" => "active"})
 
       merchant.status # "active"
   """
+  @spec new([map()]) :: [t()]
   @spec new(map()) :: t()
-  def new(%{"merchant_account" => map}), do: super(map)
+  def new(params), do: super(params)
 end

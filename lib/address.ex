@@ -8,7 +8,7 @@ defmodule Braintree.Address do
   https://developers.braintreepayments.com/reference/request/address/create/ruby
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "address"
 
   alias Braintree.HTTP
 
@@ -119,14 +119,15 @@ defmodule Braintree.Address do
   end
 
   @doc """
-  Convert a response containing an address into an `Address` struct.
+  Convert a map, or list of maps, into `Address` structs.
 
   ## Example
 
-      address = Braintree.Address.new(%{"address" => %{"company" => "Braintree"}})
+      address = Braintree.Address.new(%{"company" => "Braintree"})
 
       address.company # "Braintree"
   """
+  @spec new([map()]) :: [t()]
   @spec new(map()) :: t()
-  def new(%{"address" => map}), do: super(map)
+  def new(params), do: super(params)
 end

@@ -10,7 +10,7 @@ defmodule Braintree.Discount do
   details at the time you create or update the subscription.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "discount"
 
   alias Braintree.HTTP
 

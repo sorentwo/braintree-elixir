@@ -57,19 +57,17 @@ defmodule Braintree.TransactionLineItem do
   end
 
   @doc """
-  Convert a response containing line items into a list of `TransactionLineItem` structs.
+  Convert a map, or list of maps, into `TransactionLineItem` structs.
 
   ## Example
 
-      [line_item] =
-        Braintree.TransactionLineItem.new(%{
-          "line_items" => [%{"name" => "item name", "total_amount" => "100.00"}]
-        })
+      line_item =
+        Braintree.TransactionLineItem.new(%{"name" => "item name", "total_amount" => "100.00"})
 
       line_item.name # "item name"
   """
-  @spec new(%{String.t() => [map()]}) :: [t()]
-  def new(%{"line_items" => line_item_maps}) do
-    Enum.map(line_item_maps, &super/1)
-  end
+  @spec new([map()]) :: [t()]
+  @spec new(map()) :: t() | [t()]
+  def new(%{"line_items" => line_items}), do: super(line_items)
+  def new(params), do: super(params)
 end

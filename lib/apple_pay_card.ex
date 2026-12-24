@@ -4,7 +4,7 @@ defmodule Braintree.ApplePayCard do
   responses from other endpoints, such as `Braintree.Customer`.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "apple_pay_card"
 
   @type t :: %__MODULE__{
           billing_address: map() | nil,

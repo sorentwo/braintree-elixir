@@ -3,7 +3,7 @@ defmodule Braintree.PaymentMethodNonce do
   Create and find payment method nonces for existing payment methods.
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "payment_method_nonce"
 
   alias Braintree.HTTP
 
@@ -63,11 +63,5 @@ defmodule Braintree.PaymentMethodNonce do
     with {:ok, payload} <- HTTP.get(path, opts) do
       {:ok, new(payload)}
     end
-  end
-
-  @doc false
-  @spec new(map()) :: t()
-  def new(%{"payment_method_nonce" => map}) do
-    super(map)
   end
 end

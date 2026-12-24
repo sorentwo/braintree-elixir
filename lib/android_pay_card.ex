@@ -6,7 +6,7 @@ defmodule Braintree.AndroidPayCard do
   For additional reference see:
   https://developers.braintreepayments.com/reference/response/android-pay-card/ruby
   """
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "android_pay_card"
 
   @type t :: %__MODULE__{
           bin: String.t() | nil,

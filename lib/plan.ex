@@ -6,7 +6,7 @@ defmodule Braintree.Plan do
   https://developers.braintreepayments.com/reference/request/plan/all/ruby
   """
 
-  use Braintree.Construction
+  use Braintree.Construction, wrapper: "plan"
 
   alias Braintree.HTTP
 
