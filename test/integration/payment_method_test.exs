@@ -14,11 +14,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 fails when payment_method_nonce not provided" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
+    customer = create_customer()
 
     {:error, error} =
       PaymentMethod.create(%{
@@ -29,11 +25,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can create a payment method from an existing customer and fake nonce" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
+    customer = create_customer()
 
     {:ok, payment_method} =
       PaymentMethod.create(%{
@@ -71,11 +63,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can create an ApplePay payment method" do
-    {:ok, %{id: customer_id}} =
-      Customer.create(%{
-        first_name: "Rick",
-        last_name: "Grimes"
-      })
+    %{id: customer_id} = create_customer(%{first_name: "Rick", last_name: "Grimes"})
 
     assert {:ok,
             %Braintree.ApplePayCard{
@@ -105,11 +93,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can create an AndroidPay payment method" do
-    {:ok, %{id: customer_id}} =
-      Customer.create(%{
-        first_name: "Rick",
-        last_name: "Grimes"
-      })
+    %{id: customer_id} = create_customer(%{first_name: "Rick", last_name: "Grimes"})
 
     assert {:ok,
             %Braintree.AndroidPayCard{
@@ -139,11 +123,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can create a paypal payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Rick",
-        last_name: "Grimes"
-      })
+    customer = create_customer(%{first_name: "Rick", last_name: "Grimes"})
 
     {:ok, paypal_account} =
       PaymentMethod.create(%{
@@ -156,11 +136,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can successfully make paypal payment method the default" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
+    customer = create_customer()
 
     {:ok, paypal_account} =
       PaymentMethod.create(%{
@@ -177,11 +153,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "update/2 can successfully update existing payment_method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
+    customer = create_customer()
 
     {:ok, payment_method} =
       PaymentMethod.create(%{
@@ -201,66 +173,30 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "update/2 can successfully call update on a paypal payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
-
-    {:ok, paypal_account} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.paypal_future_payment()
-      })
+    customer = create_customer()
+    paypal_account = create_payment_method(customer, Nonces.paypal_future_payment())
 
     assert {:ok, _} =
              PaymentMethod.update(paypal_account.token, %{options: %{make_default: true}})
   end
 
   test "delete/1 succeeds when valid token provided" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
-
-    {:ok, payment_method} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.transactable()
-      })
+    customer = create_customer()
+    payment_method = create_payment_method(customer, Nonces.transactable())
 
     assert :ok = PaymentMethod.delete(payment_method.token)
   end
 
   test "delete/1 can delete paypal payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
-
-    {:ok, paypal_account} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.paypal_future_payment()
-      })
+    customer = create_customer()
+    paypal_account = create_payment_method(customer, Nonces.paypal_future_payment())
 
     assert :ok = PaymentMethod.delete(paypal_account.token)
   end
 
   test "find/1 succeeds when valid token provided" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
-
-    {:ok, payment_method} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.transactable()
-      })
+    customer = create_customer()
+    payment_method = create_payment_method(customer, Nonces.transactable())
 
     {:ok, found_payment} = PaymentMethod.find(payment_method.token)
 
@@ -270,17 +206,8 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "find/1 can find an existing paypal payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Bill",
-        last_name: "Gates"
-      })
-
-    {:ok, paypal_account} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.paypal_future_payment()
-      })
+    customer = create_customer()
+    paypal_account = create_payment_method(customer, Nonces.paypal_future_payment())
 
     {:ok, found_paypal_account} = PaymentMethod.find(paypal_account.token)
 
@@ -289,11 +216,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can create a venmo payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Jose",
-        last_name: "Lito"
-      })
+    customer = create_customer(%{first_name: "Jose", last_name: "Lito"})
 
     {:ok, venmo_account} =
       PaymentMethod.create(%{
@@ -306,11 +229,7 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "create/1 can successfully make venmo payment method the default" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Jose",
-        last_name: "Lito"
-      })
+    customer = create_customer(%{first_name: "Jose", last_name: "Lito"})
 
     {:ok, venmo_account} =
       PaymentMethod.create(%{
@@ -324,38 +243,33 @@ defmodule Braintree.Integration.PaymentMethodTest do
   end
 
   test "delete/1 can delete venmo payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Jose",
-        last_name: "Lito"
-      })
-
-    {:ok, venmo_account} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.venmo_account()
-      })
+    customer = create_customer(%{first_name: "Jose", last_name: "Lito"})
+    venmo_account = create_payment_method(customer, Nonces.venmo_account())
 
     assert :ok = PaymentMethod.delete(venmo_account.token)
   end
 
   test "find/1 can find an existing venmo payment method" do
-    {:ok, customer} =
-      Customer.create(%{
-        first_name: "Jose",
-        last_name: "Lito"
-      })
-
-    {:ok, venmo_account} =
-      PaymentMethod.create(%{
-        customer_id: customer.id,
-        payment_method_nonce: Nonces.venmo_account()
-      })
+    customer = create_customer(%{first_name: "Jose", last_name: "Lito"})
+    venmo_account = create_payment_method(customer, Nonces.venmo_account())
 
     {:ok, found_venmo_account} = PaymentMethod.find(venmo_account.token)
 
     assert found_venmo_account.username == "venmojoe"
     assert found_venmo_account.token =~ ~r/^\w+$/
+  end
+
+  defp create_customer(params \\ %{first_name: "Bill", last_name: "Gates"}) do
+    {:ok, customer} = Customer.create(params)
+
+    customer
+  end
+
+  defp create_payment_method(customer, nonce) do
+    {:ok, payment_method} =
+      PaymentMethod.create(%{customer_id: customer.id, payment_method_nonce: nonce})
+
+    payment_method
   end
 
   defp master_card do

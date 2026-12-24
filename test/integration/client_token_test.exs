@@ -1,4 +1,4 @@
-defmodule Braintree.Integration.ClientToken do
+defmodule Braintree.Integration.ClientTokenTest do
   use Braintree.RecordedCase, async: true
 
   alias Braintree.{ClientToken, Customer}

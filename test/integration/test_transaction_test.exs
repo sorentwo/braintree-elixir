@@ -5,12 +5,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   alias Braintree.Transaction
 
   test "settle/1 succeeds if sale has been submitted for settlement" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "101.00",
-        payment_method_nonce: Nonces.transactable(),
-        options: %{submit_for_settlement: true}
-      })
+    transaction = create_sale("101.00", %{options: %{submit_for_settlement: true}})
 
     {:ok, settle_transaction} = TestTransaction.settle(transaction.id)
 
@@ -18,11 +13,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   end
 
   test "settle/1 fails if sale is authorized only" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "102.00",
-        payment_method_nonce: Nonces.transactable()
-      })
+    transaction = create_sale("102.00")
 
     {:error, error} = TestTransaction.settle(transaction.id)
 
@@ -37,12 +28,8 @@ defmodule Braintree.Integration.TestTransactionTest do
     assert {:error, :not_found} = TestTransaction.settle("bogus")
   end
 
-  test "settle_confirm/1 fails if sale is authorized only" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "103.00",
-        payment_method_nonce: Nonces.transactable()
-      })
+  test "settlement_confirm/1 fails if sale is authorized only" do
+    transaction = create_sale("103.00")
 
     {:error, error} = TestTransaction.settlement_confirm(transaction.id)
 
@@ -53,13 +40,8 @@ defmodule Braintree.Integration.TestTransactionTest do
     refute error.errors == %{}
   end
 
-  test "settlement_confirm/1 succeeds if sale has been submit for settlement" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "104.00",
-        payment_method_nonce: Nonces.transactable(),
-        options: %{submit_for_settlement: true}
-      })
+  test "settlement_confirm/1 succeeds if sale has been submitted for settlement" do
+    transaction = create_sale("104.00", %{options: %{submit_for_settlement: true}})
 
     {:ok, settle_transaction} = TestTransaction.settlement_confirm(transaction.id)
 
@@ -67,11 +49,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   end
 
   test "settlement_decline/1 fails if sale is authorized only" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "105.00",
-        payment_method_nonce: Nonces.transactable()
-      })
+    transaction = create_sale("105.00")
 
     {:error, error} = TestTransaction.settlement_decline(transaction.id)
 
@@ -82,16 +60,20 @@ defmodule Braintree.Integration.TestTransactionTest do
     refute error.errors == %{}
   end
 
-  test "settlement_decline/1 succeeds if sale has been submit for settlement" do
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: "106.00",
-        payment_method_nonce: Nonces.transactable(),
-        options: %{submit_for_settlement: true}
-      })
+  test "settlement_decline/1 succeeds if sale has been submitted for settlement" do
+    transaction = create_sale("106.00", %{options: %{submit_for_settlement: true}})
 
     {:ok, settle_transaction} = TestTransaction.settlement_decline(transaction.id)
 
     assert settle_transaction.status == "settlement_declined"
+  end
+
+  defp create_sale(amount, params \\ %{}) do
+    {:ok, transaction} =
+      %{amount: amount, payment_method_nonce: Nonces.transactable()}
+      |> Map.merge(params)
+      |> Transaction.sale()
+
+    transaction
   end
 end
