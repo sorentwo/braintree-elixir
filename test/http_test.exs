@@ -76,66 +76,115 @@ defmodule Braintree.HTTPTest do
            end) =~ "unprocessable response"
   end
 
-  test "build_options/0 sets default timeouts" do
+  test "build_options/1 sets default options" do
     options = HTTP.build_options([])
 
-    assert :with_body in options
-    assert {:recv_timeout, 30_000} in options
-    assert {:connect_timeout, 10_000} in options
+    assert options[:receive_timeout] == 30_000
+    assert options[:connect_options][:timeout] == 10_000
+    assert options[:retry] == false
+    assert options[:redirect] == false
   end
 
-  test "build_options/0 allows overriding timeout defaults via config" do
+  test "build_options/1 allows overriding timeout defaults via config" do
+    http_options = [receive_timeout: 15_000, connect_options: [timeout: 5_000]]
+
+    with_applicaton_config(:http_options, http_options, fn ->
+      options = HTTP.build_options([])
+
+      assert options[:receive_timeout] == 15_000
+      assert options[:connect_options][:timeout] == 5_000
+    end)
+  end
+
+  test "build_options/1 supports the legacy timeout names" do
     with_applicaton_config(:http_options, [recv_timeout: 15_000, connect_timeout: 5_000], fn ->
       options = HTTP.build_options([])
 
-      assert :with_body in options
-      assert {:recv_timeout, 15_000} in options
-      assert {:connect_timeout, 5_000} in options
+      assert options[:receive_timeout] == 15_000
+      assert options[:connect_options][:timeout] == 5_000
+      refute Keyword.has_key?(options, :recv_timeout)
+      refute Keyword.has_key?(options, :connect_timeout)
     end)
   end
 
-  test "build_options/0 merges custom options with defaults" do
-    with_applicaton_config(:http_options, [recv_timeout: 20_000, custom_option: :value], fn ->
-      options = HTTP.build_options([])
+  test "build_options/1 merges custom options with defaults" do
+    http_options = [custom_option: :value, connect_options: [transport_opts: [inet6: true]]]
 
-      assert :with_body in options
-      assert {:recv_timeout, 20_000} in options
-      assert {:connect_timeout, 10_000} in options
-      assert {:custom_option, :value} in options
+    with_applicaton_config(:http_options, http_options, fn ->
+      options = HTTP.build_options(url: "https://api.braintreegateway.com/merchants/123foo/")
+
+      assert options[:custom_option] == :value
+      assert options[:receive_timeout] == 30_000
+      assert options[:connect_options][:timeout] == 10_000
+
+      assert %{inet6: true, cacertfile: _, verify: :verify_peer} =
+               Map.new(options[:connect_options][:transport_opts])
     end)
   end
 
-  test "build_options/1 adds the cacertfile for production" do
-    options = HTTP.build_options(url: "https://api.braintreegateway.com/merchants/123foo/")
+  test "build_options/1 adds the cacertfile for production and sandbox" do
+    for host <- ["api.braintreegateway.com", "api.sandbox.braintreegateway.com"] do
+      options = HTTP.build_options(url: "https://#{host}/merchants/123foo/")
 
-    assert {:ssl_options, ssl_options} = :lists.keyfind(:ssl_options, 1, options)
-    ssl_options = Map.new(ssl_options)
-    assert %{cacertfile: _} = ssl_options
-    assert %{server_name_indication: ~c"api.braintreegateway.com"} = ssl_options
-    assert %{verify: :verify_peer} = ssl_options
-  end
+      assert %{cacertfile: cacertfile, verify: :verify_peer} =
+               Map.new(options[:connect_options][:transport_opts])
 
-  test "build_options/1 adds the cacertfile for sandbox" do
-    options =
-      HTTP.build_options(url: "https://api.sandbox.braintreegateway.com/merchants/123foo/")
-
-    assert {:ssl_options, ssl_options} = :lists.keyfind(:ssl_options, 1, options)
-    ssl_options = Map.new(ssl_options)
-    assert %{cacertfile: _} = ssl_options
-    assert %{server_name_indication: ~c"api.sandbox.braintreegateway.com"} = ssl_options
-    assert %{verify: :verify_peer} = ssl_options
+      assert File.exists?(cacertfile)
+    end
   end
 
   test "build_options/1 does not add the cacertfile for other endpoints" do
     options = HTTP.build_options(url: "http://localhost:5000/merchants/123foo/")
 
-    refute :lists.keyfind(:ssl_options, 1, options)
+    assert options[:connect_options][:transport_opts] == []
   end
 
   describe "request/3" do
     test "unauthorized response with an invalid merchant id" do
       with_applicaton_config(:merchant_id, "junkmerchantid", fn ->
         assert {:error, :unauthorized} = HTTP.request(:get, "customers")
+      end)
+    end
+  end
+
+  describe "request/4 against a local server" do
+    setup do
+      bypass = Bypass.open()
+
+      {:ok,
+       bypass: bypass, opts: [merchant_id: "merchant", public_key: "pub", private_key: "key"]}
+    end
+
+    test "encodes invalid path characters", %{bypass: bypass, opts: opts} do
+      caller = self()
+
+      Bypass.expect(bypass, fn conn ->
+        send(caller, {:path, conn.request_path})
+        Plug.Conn.resp(conn, 200, compress(""))
+      end)
+
+      with_applicaton_config(:sandbox_endpoint, "localhost:#{bypass.port}/", fn ->
+        for {path, expected} <- [{"a b", "a%20b"}, {"é", "%C3%A9"}, {"a%20b", "a%20b"}] do
+          assert {:ok, _} = HTTP.request(:get, "customers/#{path}", %{}, opts)
+
+          expected = "/merchant/customers/#{expected}"
+          assert_receive {:path, ^expected}
+        end
+      end)
+    end
+
+    test "never retries or follows redirects", %{bypass: bypass, opts: opts} do
+      with_applicaton_config(:sandbox_endpoint, "http://localhost:#{bypass.port}/", fn ->
+        for {status, expected} <- [{302, {:ok, ""}}, {503, {:error, :service_unavailable}}] do
+          # Bypass fails the test when this is called more than once
+          Bypass.expect_once(bypass, "GET", "/merchant/status/#{status}", fn conn ->
+            conn
+            |> Plug.Conn.put_resp_header("location", "/elsewhere")
+            |> Plug.Conn.resp(status, "")
+          end)
+
+          assert expected == HTTP.request(:get, "status/#{status}", %{}, opts)
+        end
       end)
     end
   end

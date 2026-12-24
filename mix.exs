@@ -51,8 +51,8 @@ defmodule Braintree.Mixfile do
 
   defp deps do
     [
-      {:hackney, "~> 4.0"},
       {:plug, "~> 1.20"},
+      {:req, "~> 0.7"},
       {:telemetry, "~> 1.0"},
       {:ex_doc, "~> 0.40", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

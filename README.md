@@ -20,14 +20,10 @@ end
 ```
 
 Once that is configured you are all set. Braintree is a library, not an
-application, but it does rely on `hackney`, which must be started. For Elixir
-versions < 1.4 you'll need to include it in the list of applications:
+application, and HTTP requests are made with [Req][req], which is started
+automatically.
 
-```elixir
-def application do
-  [applications: [:braintree]]
-end
-```
+[req]: https://hexdocs.pm/req
 
 Within your application you will need to configure the merchant id and
 authorization keys. You do *not* want to put this information in your
@@ -57,18 +53,21 @@ performing an API call. In that case, those keys will be used to perform the
 call.
 
 You can optionally configure HTTP request timeouts. The library sets reasonable defaults, but you
-can override them by [configuring Hackney options][opts]:
+can override them with any [Req options][opts]:
 
 ```elixir
-config :braintree, http_options: [recv_timeout: 30_000, connect_timeout: 10_000]
+config :braintree, http_options: [receive_timeout: 30_000, connect_options: [timeout: 10_000]]
 ```
 
 Available timeout options:
 
-- `recv_timeout` - Maximum time to wait when receiving data from the server (default: 30,000ms)
-- `connect_timeout` - Maximum time to wait when establishing a connection (default: 10,000ms)
+- `receive_timeout` - Maximum time to wait when receiving data from the server (default: 30,000ms)
+- `connect_options: [timeout: _]` - Maximum time to wait when establishing a connection (default: 10,000ms)
 
-[opts]: https://hexdocs.pm/hackney/hackney.html#request/5
+The older `recv_timeout` and `connect_timeout` names are still supported. Requests aren't retried by
+default because repeating a request may repeat a payment.
+
+[opts]: https://hexdocs.pm/req/Req.html#new/1
 
 ## Usage
 
@@ -146,7 +145,7 @@ Once the HTTP call completes, a stop event will be fired with the following shap
  meta data:     %{method: method, path: path, http_status: status}
 ```
 
-If Hackney returns an error, an error event will be fired with the following shape:
+If the HTTP client returns an error, an error event will be fired with the following shape:
 
 ```
  event name:    [:braintree, :request, :error]
@@ -154,7 +153,7 @@ If Hackney returns an error, an error event will be fired with the following sha
  meta data:     %{method: method, path: path, error: error_reason}
 ```
 
-If an exception is raised during the Hackney call, an exception event will be fired with the following shape:
+If an exception is raised during the HTTP call, an exception event will be fired with the following shape:
 
 ```
  event name:    [:braintree, :request, :exception]
@@ -195,7 +194,7 @@ port for testing which does not need to call out to the Braintree sandbox API.
 For example, in your `config.exs`
 
 ```elixir
-config :braintree, :sandbox_endpoint, "localhost:4001"
+config :braintree, :sandbox_endpoint, "http://localhost:4001/"
 ```
 
 In conjuction with a libary such as [`Bypass`](https://github.com/PSPDFKit-labs/bypass)

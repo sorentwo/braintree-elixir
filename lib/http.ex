@@ -82,13 +82,15 @@ defmodule Braintree.HTTP do
     try do
       url = build_url(path, opts)
 
-      :hackney.request(
-        method,
-        url,
-        build_headers(opts),
-        encode_body(body),
-        build_options([{:url, url} | opts])
+      [{:url, url} | opts]
+      |> build_options()
+      |> Keyword.merge(
+        method: method,
+        url: encode_url(url),
+        headers: build_headers(opts),
+        body: encode_body(body)
       )
+      |> Req.request()
     catch
       kind, reason ->
         duration = System.monotonic_time() - start_time
@@ -101,17 +103,17 @@ defmodule Braintree.HTTP do
 
         :erlang.raise(kind, reason, __STACKTRACE__)
     else
-      {:ok, code, _headers, body} when code in 200..299 ->
+      {:ok, %{status: code, body: body}} when code in 200..299 ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, code)
         {:ok, decode_body(body)}
 
-      {:ok, code, _headers, _body} when code in 300..399 ->
+      {:ok, %{status: code}} when code in 300..399 ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, code)
         {:ok, ""}
 
-      {:ok, 422, _headers, body} ->
+      {:ok, %{status: 422, body: body}} ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, 422)
 
@@ -122,12 +124,12 @@ defmodule Braintree.HTTP do
           |> resolve_error_response()
         }
 
-      {:ok, code, _headers, _body} when code in 400..504 ->
+      {:ok, %{status: code}} when code in 400..504 ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, code)
         {:error, code_to_reason(code)}
 
-      {:error, reason} ->
+      {:error, %{reason: reason}} ->
         duration = System.monotonic_time() - start_time
         emit_error(duration, method, path, reason)
         {:error, reason}
@@ -165,6 +167,10 @@ defmodule Braintree.HTTP do
 
     Keyword.fetch!(endpoints(), environment) <> merchant_id <> "/" <> path
   end
+
+  # Ids are interpolated into paths as is, and may contain characters that aren't valid in a url.
+  # Anything that is already percent encoded is left alone.
+  defp encode_url(url), do: URI.encode(url, &(&1 == ?% or URI.char_unescaped?(&1)))
 
   defp maybe_to_atom(value) when is_binary(value), do: String.to_existing_atom(value)
   defp maybe_to_atom(value) when is_atom(value), do: value
@@ -208,48 +214,45 @@ defmodule Braintree.HTTP do
   end
 
   @doc false
-  @spec build_options(Keyword.t()) :: [...]
+  @spec build_options(Keyword.t()) :: Keyword.t()
   def build_options(opts) do
-    http_opts =
+    # The hackney names for timeouts are still supported for backward compatibility
+    {timeouts, http_options} =
       :http_options
       |> Braintree.get_env([])
-      |> Keyword.put_new(:recv_timeout, 30_000)
-      |> Keyword.put_new(:connect_timeout, 10_000)
+      |> Keyword.split([:recv_timeout, :connect_timeout])
 
-    [:with_body] ++ ssl_opts(opts) ++ http_opts
+    {connect_options, http_options} = Keyword.pop(http_options, :connect_options, [])
+
+    connect_options =
+      [timeout: Keyword.get(timeouts, :connect_timeout, 10_000), transport_opts: ssl_opts(opts)]
+      |> Keyword.merge(connect_options, fn
+        :transport_opts, default, custom -> Keyword.merge(default, custom)
+        _key, _default, custom -> custom
+      end)
+
+    # Retrying is disabled because repeating a request may repeat a payment. Bodies are kept raw
+    # because `decode_body/1` handles decompression.
+    [receive_timeout: Keyword.get(timeouts, :recv_timeout, 30_000), redirect: false, retry: false]
+    |> Keyword.merge(http_options)
+    |> Keyword.merge(connect_options: connect_options, raw: true)
   end
 
   defp ssl_opts(opts) do
     case opts[:url] do
       @production_endpoint <> _ ->
-        [
-          ssl_options: [
-            verify: :verify_peer,
-            # avoid bug in hackney 1.23.0 that compares SSL hostname to resolved IP
-            server_name_indication: String.to_charlist("api.braintreegateway.com"),
-            cacertfile:
-              get_lazy_env(opts, :cacertfile, fn ->
-                Path.join(:code.priv_dir(:braintree), @cacertfile)
-              end)
-          ]
-        ]
+        [verify: :verify_peer, cacertfile: cacertfile(opts, :cacertfile)]
 
       @sandbox_endpoint <> _ ->
-        [
-          ssl_options: [
-            verify: :verify_peer,
-            # avoid bug in hackney 1.23.0 that compares SSL hostname to resolved IP
-            server_name_indication: String.to_charlist("api.sandbox.braintreegateway.com"),
-            cacertfile:
-              get_lazy_env(opts, :sandbox_cacertfile, fn ->
-                Path.join(:code.priv_dir(:braintree), @cacertfile)
-              end)
-          ]
-        ]
+        [verify: :verify_peer, cacertfile: cacertfile(opts, :sandbox_cacertfile)]
 
       _ ->
         []
     end
+  end
+
+  defp cacertfile(opts, key) do
+    get_lazy_env(opts, key, fn -> Path.join(:code.priv_dir(:braintree), @cacertfile) end)
   end
 
   @doc false
@@ -273,11 +276,10 @@ defmodule Braintree.HTTP do
   end
 
   defp sandbox_endpoint do
-    Application.get_env(
-      :braintree,
-      :sandbox_endpoint,
-      @sandbox_endpoint <> "merchants/"
-    )
+    endpoint =
+      Application.get_env(:braintree, :sandbox_endpoint, @sandbox_endpoint <> "merchants/")
+
+    if endpoint =~ "://", do: endpoint, else: "http://" <> endpoint
   end
 
   defp emit_start(method, path) do
