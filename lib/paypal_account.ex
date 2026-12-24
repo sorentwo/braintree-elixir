@@ -17,7 +17,7 @@ defmodule Braintree.PaypalAccount do
           token: String.t() | nil,
           updated_at: String.t() | nil,
           default: boolean(),
-          is_channel_initated: boolean(),
+          is_channel_initiated: boolean(),
           subscriptions: [map()]
         }
 
@@ -27,7 +27,7 @@ defmodule Braintree.PaypalAccount do
             default: false,
             email: nil,
             image_url: nil,
-            is_channel_initated: false,
+            is_channel_initiated: false,
             payer_info: nil,
             subscriptions: [],
             token: nil,
