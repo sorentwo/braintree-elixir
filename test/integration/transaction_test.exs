@@ -1,20 +1,18 @@
 defmodule Braintree.Integration.TransactionTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Testing.{CreditCardNumbers, Nonces, TestTransaction}
   alias Braintree.Transaction
 
-  @moduletag :integration
-
   test "sale/1 successful with a payment nonce" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "108.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "108.00"
     assert transaction.status == "submitted_for_settlement"
     assert transaction.id =~ ~r/^\w+$/
     assert transaction.customer.id == nil
@@ -66,7 +64,7 @@ defmodule Braintree.Integration.TransactionTest do
   test "sale/1 with :store_in_vault_on_success" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "109.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{
           store_in_vault_on_success: true,
@@ -74,7 +72,7 @@ defmodule Braintree.Integration.TransactionTest do
         }
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "109.00"
     assert transaction.status == "submitted_for_settlement"
     assert transaction.id =~ ~r/^\w+$/
     assert transaction.customer.id =~ ~r/^\w+$/
@@ -83,11 +81,11 @@ defmodule Braintree.Integration.TransactionTest do
   test "sale/1 status is authorized when not submit for settlement" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "110.00",
         payment_method_nonce: Nonces.transactable()
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "110.00"
     assert transaction.status == "authorized"
     assert transaction.id =~ ~r/^\w+$/
   end
@@ -95,12 +93,12 @@ defmodule Braintree.Integration.TransactionTest do
   test "sale/1 with ApplePay" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "111.00",
         payment_method_nonce: Nonces.apple_pay_visa(),
         options: %{submit_for_settlement: true}
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "111.00"
     assert transaction.payment_instrument_type == "apple_pay_card"
     assert transaction.status == "submitted_for_settlement"
     assert transaction.id =~ ~r/^\w+$/
@@ -117,12 +115,12 @@ defmodule Braintree.Integration.TransactionTest do
   test "sale/1 with Google Pay/Android Pay" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "112.00",
         payment_method_nonce: Nonces.android_pay_visa_nonce(),
         options: %{submit_for_settlement: true}
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "112.00"
     assert transaction.payment_instrument_type == "android_pay_card"
     assert transaction.status == "submitted_for_settlement"
     assert transaction.id =~ ~r/^\w+$/
@@ -139,12 +137,12 @@ defmodule Braintree.Integration.TransactionTest do
   test "sale/1 with PayPal" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "113.00",
         payment_method_nonce: Nonces.paypal_future_payment(),
         options: %{submit_for_settlement: true}
       })
 
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "113.00"
     assert transaction.payment_instrument_type == "paypal_account"
     assert transaction.status == "settling"
     assert transaction.id =~ ~r/^\w+$/
@@ -162,7 +160,7 @@ defmodule Braintree.Integration.TransactionTest do
   test "submit_for_settlement/2 can be used if transaction is authorized but not settling" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "114.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -174,7 +172,7 @@ defmodule Braintree.Integration.TransactionTest do
   test "submit_for_settlement/2 fails if transaction is already settling" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "115.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
@@ -185,7 +183,7 @@ defmodule Braintree.Integration.TransactionTest do
   end
 
   test "submit_for_settlement/2 by default will settle the amount charged" do
-    amount_charged = "100.00"
+    amount_charged = "116.00"
 
     {:ok, transaction} =
       Transaction.sale(%{
@@ -201,7 +199,7 @@ defmodule Braintree.Integration.TransactionTest do
   test "submit_for_settlement/2 can be used for partial settlement" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "117.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -209,7 +207,7 @@ defmodule Braintree.Integration.TransactionTest do
       Transaction.submit_for_settlement(transaction.id, %{amount: "55.00"})
 
     refute transaction.amount == settled_transaction.amount
-    assert transaction.amount == "100.00"
+    assert transaction.amount == "117.00"
     assert settled_transaction.amount == "55.00"
   end
 
@@ -229,11 +227,11 @@ defmodule Braintree.Integration.TransactionTest do
   test "refund/2 fails if sale is not yet settled" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "118.00",
         payment_method_nonce: Nonces.transactable()
       })
 
-    {:error, error} = Transaction.refund(transaction.id, %{amount: "100.00"})
+    {:error, error} = Transaction.refund(transaction.id, %{amount: "118.00"})
 
     assert error.message =~ "Cannot refund transaction unless it is settled"
     refute error.params == %{}
@@ -243,22 +241,22 @@ defmodule Braintree.Integration.TransactionTest do
   test "refund/2 succeeds if sale is has been settled" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "119.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
 
     {:ok, _} = TestTransaction.settle(transaction.id)
-    {:ok, refund} = Transaction.refund(transaction.id, %{amount: "100.00"})
+    {:ok, refund} = Transaction.refund(transaction.id, %{amount: "119.00"})
 
     assert refund.refunded_transaction_id =~ ~r/^\w+$/
-    assert refund.amount == "100.00"
+    assert refund.amount == "119.00"
   end
 
   test "void/1 succeeds for previous sale transaction" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "120.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -274,7 +272,7 @@ defmodule Braintree.Integration.TransactionTest do
   test "find/1 suceeds for existing transaction" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "121.00",
         payment_method_nonce: Nonces.transactable()
       })
 

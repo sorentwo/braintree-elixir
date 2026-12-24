@@ -1,0 +1,6 @@
+>>> PUT payment_methods/any/bogus
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+
+</payment-method>
+<<< 404

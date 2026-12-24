@@ -1,0 +1,42 @@
+>>> GET add_ons
+
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<add-ons type="array">
+<add-on>
+  <amount>50.00</amount>
+  <created-at type="datetime">2021-09-02T15:09:48Z</created-at>
+  <description></description>
+  <id>bronze</id>
+  <kind>add_on</kind>
+  <merchant-id>merchant_id</merchant-id>
+  <name>bronze</name>
+  <never-expires type="boolean">true</never-expires>
+  <number-of-billing-cycles nil="true"/>
+  <updated-at type="datetime">2021-09-02T15:09:48Z</updated-at>
+</add-on>
+<add-on>
+  <amount>150.00</amount>
+  <created-at type="datetime">2021-09-02T15:10:28Z</created-at>
+  <description></description>
+  <id>gold</id>
+  <kind>add_on</kind>
+  <merchant-id>merchant_id</merchant-id>
+  <name>gold</name>
+  <never-expires type="boolean">true</never-expires>
+  <number-of-billing-cycles nil="true"/>
+  <updated-at type="datetime">2021-09-02T15:10:28Z</updated-at>
+</add-on>
+<add-on>
+  <amount>100.00</amount>
+  <created-at type="datetime">2021-09-02T15:10:16Z</created-at>
+  <description></description>
+  <id>silver</id>
+  <kind>add_on</kind>
+  <merchant-id>merchant_id</merchant-id>
+  <name>silver</name>
+  <never-expires type="boolean">true</never-expires>
+  <number-of-billing-cycles nil="true"/>
+  <updated-at type="datetime">2021-09-02T15:10:16Z</updated-at>
+</add-on>
+</add-ons>

@@ -1,0 +1,67 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Test</first-name>
+<last-name>User</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>19611749203</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Test</first-name>
+  <last-name>User</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:41Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:41Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfMTk2MTE3NDkyMDM</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST customers/19611749203/addresses/
+<?xml version="1.0" encoding="UTF-8" ?>
+<address>
+<company>Braintree</company>
+<country-code-alpha2>US</country-code-alpha2>
+<extended-address>Suite 403</extended-address>
+<first-name>Jenna</first-name>
+<last-name>Smith</last-name>
+<locality>Chicago</locality>
+<postal-code>60622</postal-code>
+<region>Illinois</region>
+<street-address>1 E Main St</street-address>
+</address>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<address>
+  <id>h6</id>
+  <customer-id>19611749203</customer-id>
+  <first-name>Jenna</first-name>
+  <last-name>Smith</last-name>
+  <company>Braintree</company>
+  <street-address>1 E Main St</street-address>
+  <extended-address>Suite 403</extended-address>
+  <locality>Chicago</locality>
+  <region>Illinois</region>
+  <postal-code>60622</postal-code>
+  <country-code-alpha2>US</country-code-alpha2>
+  <country-code-alpha3>USA</country-code-alpha3>
+  <country-code-numeric>840</country-code-numeric>
+  <country-name>United States of America</country-name>
+  <phone-number nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <created-at type="datetime">2026-12-24T12:03:41Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:41Z</updated-at>
+</address>

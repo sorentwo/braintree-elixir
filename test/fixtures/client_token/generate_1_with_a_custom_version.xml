@@ -1,0 +1,10 @@
+>>> POST client_token
+<?xml version="1.0" encoding="UTF-8" ?>
+<client-token>
+<version>1</version>
+</client-token>
+<<< 201
+<?xml version='1.0' encoding='UTF-8'?>
+<client-token>
+  <value>{"version":1,"authorizationFingerprint":"fingerprint","configUrl":"https://api.sandbox.braintreegateway.com:443/merchants/merchant_id/client_api/v1/configuration","graphQL":{"url":"https://payments.sandbox.braintree-api.com/graphql","date":"2018-05-08","features":["tokenize_credit_cards"]},"clientApiUrl":"https://api.sandbox.braintreegateway.com:443/merchants/merchant_id/client_api","environment":"sandbox","assetsUrl":"https://assets.braintreegateway.com","authUrl":"https://auth.venmo.sandbox.braintreegateway.com","challenges":[],"threeDSecureEnabled":true,"analytics":{"url":"https://origin-analytics-sand.sandbox.braintree-api.com/merchant_id"},"paypalEnabled":true,"paypal":{"billingAgreementsEnabled":true,"environmentNoNetwork":true,"unvettedMerchant":false,"allowHttp":true,"displayName":"Merchant","clientId":null,"baseUrl":"https://assets.braintreegateway.com","assetsUrl":"https://checkout.paypal.com","directBaseUrl":null,"environment":"offline","braintreeClientId":"masterclient3","merchantAccountId":"merchant_account","currencyIsoCode":"USD"}}</value>
+</client-token>

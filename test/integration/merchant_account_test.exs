@@ -1,11 +1,9 @@
 defmodule Braintree.Integration.MerchantAccountTest do
-  use ExUnit.Case, async: true
-
-  @moduletag :integration
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Merchant.Account
 
-  @master_merchant_id Braintree.get_env(:master_merchant_id)
+  @master_merchant_id "master_merchant"
   @params %{
     individual: %{
       first_name: "Jane",
@@ -44,17 +42,13 @@ defmodule Braintree.Integration.MerchantAccountTest do
     master_merchant_account_id: @master_merchant_id
   }
 
-  def merchant_id do
-    "ladders_store_#{:rand.uniform(10000)}"
-  end
-
   describe "create/1" do
     test "without any params" do
       assert {:error, :forbidden} = Account.create()
     end
 
     test "with valid params" do
-      assert {:ok, merchant} = Account.create(Map.put(@params, :id, merchant_id()))
+      assert {:ok, merchant} = Account.create(Map.put(@params, :id, "ladders_store_1"))
 
       assert merchant.id =~ ~r/ladders_store_/i
     end

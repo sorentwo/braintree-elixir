@@ -1,0 +1,13 @@
+>>> POST subscriptions/advanced_search_ids
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<plan-id>
+<is>invalid-starter</is>
+</plan-id>
+</search>
+<<< 200
+<search-results>
+  <page-size type="integer">50</page-size>
+  <ids type="array">
+  </ids>
+</search-results>

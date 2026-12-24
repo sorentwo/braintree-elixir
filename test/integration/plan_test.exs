@@ -1,21 +1,16 @@
 defmodule Braintree.Integration.PlanTest do
-  use ExUnit.Case, async: true
-
-  @moduletag :integration
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Plan
 
-  # Create a new plan for testing and delete on exit
-  setup_all do
+  setup do
     {:ok, %Plan{} = existing_plan} =
       Plan.create(%{
-        name: "testing_plan_#{System.unique_integer([:positive])}",
+        name: "testing_plan",
         billing_frequency: 1,
         currency_iso_code: "USD",
         price: "10.00"
       })
-
-    on_exit(fn -> Plan.delete(existing_plan.id) end)
 
     %{existing_plan: existing_plan}
   end
@@ -60,9 +55,6 @@ defmodule Braintree.Integration.PlanTest do
     assert plan
     assert plan.id == existing_plan.id
     assert plan.name == "updated_name"
-
-    # Cleanup and revert back to old name
-    {:ok, %Plan{}} = Plan.update(existing_plan.id, %{name: existing_plan.name})
   end
 
   test "delete/1 deletes a plan" do

@@ -1,0 +1,81 @@
+>>> POST plans
+<?xml version="1.0" encoding="UTF-8" ?>
+<plan>
+<billing-frequency>1</billing-frequency>
+<currency-iso-code>USD</currency-iso-code>
+<name>testing_plan</name>
+<price>10.00</price>
+</plan>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<plan>
+  <id>94skz</id>
+  <merchant-id>merchant_id</merchant-id>
+  <billing-day-of-month nil="true"/>
+  <billing-frequency type="integer">1</billing-frequency>
+  <currency-iso-code>USD</currency-iso-code>
+  <description nil="true"/>
+  <name>testing_plan</name>
+  <number-of-billing-cycles nil="true"/>
+  <price>10.00</price>
+  <trial-duration nil="true"/>
+  <trial-duration-unit nil="true"/>
+  <trial-period type="boolean">false</trial-period>
+  <created-at type="datetime">2026-12-24T12:03:30Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:30Z</updated-at>
+  <add-ons type="array"/>
+  <discounts type="array"/>
+</plan>
+>>> POST plans
+<?xml version="1.0" encoding="UTF-8" ?>
+<plan>
+<billing-frequency>1</billing-frequency>
+<currency-iso-code>USD</currency-iso-code>
+<name>testing_delete_plan</name>
+<price>10.00</price>
+</plan>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<plan>
+  <id>hxvgk</id>
+  <merchant-id>merchant_id</merchant-id>
+  <billing-day-of-month nil="true"/>
+  <billing-frequency type="integer">1</billing-frequency>
+  <currency-iso-code>USD</currency-iso-code>
+  <description nil="true"/>
+  <name>testing_delete_plan</name>
+  <number-of-billing-cycles nil="true"/>
+  <price>10.00</price>
+  <trial-duration nil="true"/>
+  <trial-duration-unit nil="true"/>
+  <trial-period type="boolean">false</trial-period>
+  <created-at type="datetime">2026-12-24T12:03:30Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:30Z</updated-at>
+  <add-ons type="array"/>
+  <discounts type="array"/>
+</plan>
+>>> DELETE plans/hxvgk
+
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<plan>
+  <id>hxvgk</id>
+  <merchant-id>merchant_id</merchant-id>
+  <billing-day-of-month nil="true"/>
+  <billing-frequency type="integer">1</billing-frequency>
+  <currency-iso-code>USD</currency-iso-code>
+  <description nil="true"/>
+  <name>testing_delete_plan</name>
+  <number-of-billing-cycles nil="true"/>
+  <price>10.00</price>
+  <trial-duration nil="true"/>
+  <trial-duration-unit nil="true"/>
+  <trial-period type="boolean">false</trial-period>
+  <created-at type="datetime">2026-12-24T12:03:30Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:30Z</updated-at>
+  <add-ons type="array"/>
+  <discounts type="array"/>
+</plan>
+>>> GET plans/hxvgk
+
+<<< 404

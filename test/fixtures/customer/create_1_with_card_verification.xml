@@ -1,0 +1,109 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<credit-card>
+<expiration-date>01/2020</expiration-date>
+<number>5105105105105100</number>
+<options>
+<verify-card>true</verify-card>
+</options>
+</credit-card>
+<first-name>Parker</first-name>
+<last-name>Selbert</last-name>
+</customer>
+<<< 422
+<?xml version="1.0" encoding="UTF-8"?>
+<api-error-response>
+  <errors>
+    <errors type="array"/>
+  </errors>
+  <params>
+    <customer>
+      <credit-card>
+        <expiration-date>01/2020</expiration-date>
+        <options>
+          <verify-card>true</verify-card>
+        </options>
+        <device-session-id nil="true"/>
+        <fraud-merchant-id nil="true"/>
+        <correlation-id nil="true"/>
+      </credit-card>
+      <first-name>Parker</first-name>
+      <last-name>Selbert</last-name>
+    </customer>
+  </params>
+  <message>Do Not Honor</message>
+  <verification>
+    <status>processor_declined</status>
+    <cvv-response-code>I</cvv-response-code>
+    <avs-error-response-code nil="true"/>
+    <avs-postal-code-response-code>I</avs-postal-code-response-code>
+    <avs-street-address-response-code>I</avs-street-address-response-code>
+    <gateway-rejection-reason nil="true"/>
+    <merchant-account-id>merchant_account</merchant-account-id>
+    <processor-response-code>2000</processor-response-code>
+    <processor-response-text>Do Not Honor</processor-response-text>
+    <additional-processor-response>2000 : Do Not Honor</additional-processor-response>
+    <amount>0.00</amount>
+    <currency-iso-code>USD</currency-iso-code>
+    <processor-response-type>soft_declined</processor-response-type>
+    <three-d-secure-info nil="true"/>
+    <id>ndjk45wt</id>
+    <billing>
+      <first-name nil="true"/>
+      <last-name nil="true"/>
+      <company nil="true"/>
+      <street-address nil="true"/>
+      <extended-address nil="true"/>
+      <locality nil="true"/>
+      <region nil="true"/>
+      <postal-code nil="true"/>
+      <country-name nil="true"/>
+      <country-code-alpha2 nil="true"/>
+      <country-code-alpha3 nil="true"/>
+      <country-code-numeric nil="true"/>
+      <phone-number nil="true"/>
+      <international-phone>
+        <country-code nil="true"/>
+        <national-number nil="true"/>
+      </international-phone>
+    </billing>
+    <credit-card>
+      <token nil="true"/>
+      <bin>510510</bin>
+      <last-4>5100</last-4>
+      <card-type>MasterCard</card-type>
+      <expiration-month>01</expiration-month>
+      <expiration-year>2020</expiration-year>
+      <customer-location>US</customer-location>
+      <cardholder-name nil="true"/>
+      <prepaid>Unknown</prepaid>
+      <prepaid-reloadable>Unknown</prepaid-reloadable>
+      <healthcare>Unknown</healthcare>
+      <debit>Unknown</debit>
+      <durbin-regulated>Unknown</durbin-regulated>
+      <commercial>Unknown</commercial>
+      <payroll>Unknown</payroll>
+      <business>Unknown</business>
+      <consumer>Unknown</consumer>
+      <corporate>Unknown</corporate>
+      <purchase>Unknown</purchase>
+      <issuing-bank>Unknown</issuing-bank>
+      <country-of-issuance>Unknown</country-of-issuance>
+      <product-id>Unknown</product-id>
+      <global-id nil="true"/>
+      <account-type>credit</account-type>
+      <payment-account-reference nil="true"/>
+      <unique-number-identifier>08b57b50b658a5cbd05b863b35e4ff61</unique-number-identifier>
+    </credit-card>
+    <created-at type="datetime">2026-12-24T12:03:35Z</created-at>
+    <updated-at type="datetime">2026-12-24T12:03:35Z</updated-at>
+    <network-transaction-id>020261224120335</network-transaction-id>
+    <mastercard-transaction-link-id>EoxldMIBaxwMN088kRxEdF</mastercard-transaction-link-id>
+    <network-response-code>XX</network-response-code>
+    <network-response-text>sample network response text</network-response-text>
+    <global-id>dmVyaWZpY2F0aW9uX25kams0NXd0</global-id>
+    <ani-first-name-response-code>U</ani-first-name-response-code>
+    <ani-last-name-response-code>U</ani-last-name-response-code>
+  </verification>
+</api-error-response>

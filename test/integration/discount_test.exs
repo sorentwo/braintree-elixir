@@ -1,7 +1,5 @@
 defmodule Braintree.Integration.DiscountTest do
-  use ExUnit.Case, async: true
-
-  @moduletag :integration
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Discount
 

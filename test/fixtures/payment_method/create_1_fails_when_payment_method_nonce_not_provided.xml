@@ -1,0 +1,57 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Bill</first-name>
+<last-name>Gates</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>49349983244</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Bill</first-name>
+  <last-name>Gates</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:50Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:50Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfNDkzNDk5ODMyNDQ</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<customer-id>49349983244</customer-id>
+</payment-method>
+<<< 422
+<?xml version="1.0" encoding="UTF-8"?>
+<api-error-response>
+  <errors>
+    <errors type="array"/>
+    <payment-method>
+      <errors type="array">
+        <error>
+          <code>93103</code>
+          <attribute type="symbol">payment_method_nonce</attribute>
+          <message>Nonce is required.</message>
+        </error>
+      </errors>
+    </payment-method>
+  </errors>
+  <params>
+    <payment-method>
+      <customer-id>49349983244</customer-id>
+    </payment-method>
+    <merchant-id>merchant_id</merchant-id>
+  </params>
+  <message>Nonce is required.</message>
+</api-error-response>

@@ -1,7 +1,5 @@
 defmodule Braintree.Integration.CreditCardVerificationTest do
-  use ExUnit.Case, async: true
-
-  @moduletag :integration
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.{CreditCardVerification, Customer, PaymentMethod}
   alias Braintree.Testing.Nonces

@@ -1,0 +1,8 @@
+>>> PUT merchant_accounts/invalid-merchant-id/update_via_api
+<?xml version="1.0" encoding="UTF-8" ?>
+<merchant-account>
+<funding>
+<account-number>1212121</account-number>
+</funding>
+</merchant-account>
+<<< 404

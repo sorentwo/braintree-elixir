@@ -1,0 +1,85 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Jennavieve</first-name>
+<last-name>Smith</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>19308866421</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Jennavieve</first-name>
+  <last-name>Smith</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:38Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:38Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfMTkzMDg4NjY0MjE</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST customers/advanced_search_ids
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<first-name>
+<is>Jennavieve</is>
+</first-name>
+<last-name>
+<contains>ith</contains>
+<is-not>Smithsonian</is-not>
+<starts-with>Smith</starts-with>
+</last-name>
+</search>
+<<< 200
+<search-results>
+  <page-size type="integer">50</page-size>
+  <ids type="array">
+      <item>19308866421</item>
+  </ids>
+</search-results>
+>>> POST customers/advanced_search
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<ids type="array">
+<item>
+19308866421
+</item>
+</ids>
+</search>
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<customers type="collection">
+  <current-page-number type="integer">1</current-page-number>
+  <page-size type="integer">50</page-size>
+  <total-items type="integer">1</total-items>
+<customer>
+  <id>19308866421</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Jennavieve</first-name>
+  <last-name>Smith</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:38Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:38Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfMTkzMDg4NjY0MjE</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+</customers>

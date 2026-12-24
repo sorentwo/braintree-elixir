@@ -1,0 +1,36 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Test</first-name>
+<last-name>User</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>59493592481</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Test</first-name>
+  <last-name>User</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:45Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:45Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfNTk0OTM1OTI0ODE</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST customers/59493592481/addresses/
+<?xml version="1.0" encoding="UTF-8" ?>
+<address>
+
+</address>
+<<< 403
+<errors>Unauthorized</errors>

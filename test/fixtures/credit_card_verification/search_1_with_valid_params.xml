@@ -1,0 +1,278 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Waldo</first-name>
+<last-name>Smith</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>88781348634</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Waldo</first-name>
+  <last-name>Smith</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:01Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:01Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODg3ODEzNDg2MzQ</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<customer-id>88781348634</customer-id>
+<options>
+<verification-amount>45.3</verification-amount>
+<verify-card>true</verify-card>
+</options>
+<payment-method-nonce>fake-valid-nonce</payment-method-nonce>
+</payment-method>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<credit-card>
+  <billing-address>
+    <id>pc</id>
+    <customer-id>88781348634</customer-id>
+    <first-name nil="true"/>
+    <last-name nil="true"/>
+    <company nil="true"/>
+    <street-address nil="true"/>
+    <extended-address nil="true"/>
+    <locality nil="true"/>
+    <region nil="true"/>
+    <postal-code>94107</postal-code>
+    <country-code-alpha2 nil="true"/>
+    <country-code-alpha3 nil="true"/>
+    <country-code-numeric nil="true"/>
+    <country-name nil="true"/>
+    <phone-number nil="true"/>
+    <international-phone>
+      <country-code nil="true"/>
+      <national-number nil="true"/>
+    </international-phone>
+    <created-at type="datetime">2026-12-24T12:03:01Z</created-at>
+    <updated-at type="datetime">2026-12-24T12:03:01Z</updated-at>
+  </billing-address>
+  <bin>401288</bin>
+  <business>Unknown</business>
+  <card-type>Visa</card-type>
+  <cardholder-name nil="true"/>
+  <commercial>Unknown</commercial>
+  <consumer>Unknown</consumer>
+  <corporate>Unknown</corporate>
+  <country-of-issuance>Unknown</country-of-issuance>
+  <created-at type="datetime">2026-12-24T12:03:01Z</created-at>
+  <customer-id>88781348634</customer-id>
+  <customer-global-id>Y3VzdG9tZXJfODg3ODEzNDg2MzQ</customer-global-id>
+  <customer-location>US</customer-location>
+  <debit>Unknown</debit>
+  <default type="boolean">true</default>
+  <durbin-regulated>Unknown</durbin-regulated>
+  <expiration-month>12</expiration-month>
+  <expiration-year>2027</expiration-year>
+  <expired type="boolean">false</expired>
+  <global-id>cGF5bWVudG1ldGhvZF9jY18xNTVuMzc2MQ</global-id>
+  <healthcare>Unknown</healthcare>
+  <image-url>https://assets.braintreegateway.com/payment_method_logo/visa.png?environment=sandbox</image-url>
+  <issuing-bank>Unknown</issuing-bank>
+  <last-4>1881</last-4>
+  <payroll>Unknown</payroll>
+  <prepaid>No</prepaid>
+  <prepaid-reloadable>Unknown</prepaid-reloadable>
+  <product-id>Unknown</product-id>
+  <purchase>Unknown</purchase>
+  <subscriptions type="array"/>
+  <token>155n3761</token>
+  <unique-number-identifier>842dac11a33ce9c0aa2869622bf72106</unique-number-identifier>
+  <updated-at type="datetime">2026-12-24T12:03:01Z</updated-at>
+  <venmo-sdk type="boolean">false</venmo-sdk>
+  <verifications type="array">
+    <verification>
+      <status>verified</status>
+      <cvv-response-code>M</cvv-response-code>
+      <avs-error-response-code nil="true"/>
+      <avs-postal-code-response-code>M</avs-postal-code-response-code>
+      <avs-street-address-response-code>I</avs-street-address-response-code>
+      <gateway-rejection-reason nil="true"/>
+      <merchant-account-id>merchant_account</merchant-account-id>
+      <processor-response-code>1000</processor-response-code>
+      <processor-response-text>Approved</processor-response-text>
+      <additional-processor-response nil="true"/>
+      <amount>45.30</amount>
+      <currency-iso-code>USD</currency-iso-code>
+      <processor-response-type>approved</processor-response-type>
+      <three-d-secure-info nil="true"/>
+      <id>gmyzzjhs</id>
+      <billing>
+        <first-name nil="true"/>
+        <last-name nil="true"/>
+        <company nil="true"/>
+        <street-address nil="true"/>
+        <extended-address nil="true"/>
+        <locality nil="true"/>
+        <region nil="true"/>
+        <postal-code>94107</postal-code>
+        <country-name nil="true"/>
+        <country-code-alpha2 nil="true"/>
+        <country-code-alpha3 nil="true"/>
+        <country-code-numeric nil="true"/>
+        <phone-number nil="true"/>
+        <international-phone>
+          <country-code nil="true"/>
+          <national-number nil="true"/>
+        </international-phone>
+      </billing>
+      <credit-card>
+        <token>155n3761</token>
+        <bin>401288</bin>
+        <last-4>1881</last-4>
+        <card-type>Visa</card-type>
+        <expiration-month>12</expiration-month>
+        <expiration-year>2027</expiration-year>
+        <customer-location>US</customer-location>
+        <cardholder-name nil="true"/>
+        <prepaid>No</prepaid>
+        <prepaid-reloadable>Unknown</prepaid-reloadable>
+        <healthcare>Unknown</healthcare>
+        <debit>Unknown</debit>
+        <durbin-regulated>Unknown</durbin-regulated>
+        <commercial>Unknown</commercial>
+        <payroll>Unknown</payroll>
+        <business>Unknown</business>
+        <consumer>Unknown</consumer>
+        <corporate>Unknown</corporate>
+        <purchase>Unknown</purchase>
+        <issuing-bank>Unknown</issuing-bank>
+        <country-of-issuance>Unknown</country-of-issuance>
+        <product-id>Unknown</product-id>
+        <global-id>cGF5bWVudG1ldGhvZF9jY18xNTVuMzc2MQ</global-id>
+        <account-type>credit</account-type>
+        <payment-account-reference nil="true"/>
+        <unique-number-identifier>842dac11a33ce9c0aa2869622bf72106</unique-number-identifier>
+      </credit-card>
+      <created-at type="datetime">2026-12-24T12:03:01Z</created-at>
+      <updated-at type="datetime">2026-12-24T12:03:01Z</updated-at>
+      <network-transaction-id>020261224120301</network-transaction-id>
+      <mastercard-transaction-link-id nil="true"/>
+      <network-response-code>XX</network-response-code>
+      <network-response-text>sample network response text</network-response-text>
+      <global-id>dmVyaWZpY2F0aW9uX2dteXp6amhz</global-id>
+      <ani-first-name-response-code>I</ani-first-name-response-code>
+      <ani-last-name-response-code>I</ani-last-name-response-code>
+    </verification>
+  </verifications>
+  <is-network-tokenized type="boolean">false</is-network-tokenized>
+</credit-card>
+>>> POST verifications/advanced_search_ids
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<customer-id>
+<is>88781348634</is>
+</customer-id>
+</search>
+<<< 200
+<search-results>
+  <page-size type="integer">50</page-size>
+  <ids type="array">
+      <item>gmyzzjhs</item>
+  </ids>
+</search-results>
+>>> POST verifications/advanced_search
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<ids type="array">
+<item>
+gmyzzjhs
+</item>
+</ids>
+</search>
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<credit-card-verifications type="collection">
+  <current-page-number type="integer">1</current-page-number>
+  <page-size type="integer">50</page-size>
+  <total-items type="integer">1</total-items>
+<verification>
+  <status>verified</status>
+  <cvv-response-code>M</cvv-response-code>
+  <avs-error-response-code nil="true"/>
+  <avs-postal-code-response-code>M</avs-postal-code-response-code>
+  <avs-street-address-response-code>I</avs-street-address-response-code>
+  <gateway-rejection-reason nil="true"/>
+  <merchant-account-id>merchant_account</merchant-account-id>
+  <processor-response-code>1000</processor-response-code>
+  <processor-response-text>Approved</processor-response-text>
+  <additional-processor-response nil="true"/>
+  <amount>45.30</amount>
+  <currency-iso-code>USD</currency-iso-code>
+  <processor-response-type>approved</processor-response-type>
+  <three-d-secure-info nil="true"/>
+  <id>gmyzzjhs</id>
+  <billing>
+    <first-name nil="true"/>
+    <last-name nil="true"/>
+    <company nil="true"/>
+    <street-address nil="true"/>
+    <extended-address nil="true"/>
+    <locality nil="true"/>
+    <region nil="true"/>
+    <postal-code>94107</postal-code>
+    <country-name nil="true"/>
+    <country-code-alpha2 nil="true"/>
+    <country-code-alpha3 nil="true"/>
+    <country-code-numeric nil="true"/>
+    <phone-number nil="true"/>
+    <international-phone>
+      <country-code nil="true"/>
+      <national-number nil="true"/>
+    </international-phone>
+  </billing>
+  <credit-card>
+    <token>155n3761</token>
+    <bin>401288</bin>
+    <last-4>1881</last-4>
+    <card-type>Visa</card-type>
+    <expiration-month>12</expiration-month>
+    <expiration-year>2027</expiration-year>
+    <customer-location>US</customer-location>
+    <cardholder-name nil="true"/>
+    <prepaid>No</prepaid>
+    <prepaid-reloadable>Unknown</prepaid-reloadable>
+    <healthcare>Unknown</healthcare>
+    <debit>Unknown</debit>
+    <durbin-regulated>Unknown</durbin-regulated>
+    <commercial>Unknown</commercial>
+    <payroll>Unknown</payroll>
+    <business>Unknown</business>
+    <consumer>Unknown</consumer>
+    <corporate>Unknown</corporate>
+    <purchase>Unknown</purchase>
+    <issuing-bank>Unknown</issuing-bank>
+    <country-of-issuance>Unknown</country-of-issuance>
+    <product-id>Unknown</product-id>
+    <global-id>cGF5bWVudG1ldGhvZF9jY18xNTVuMzc2MQ</global-id>
+    <account-type>credit</account-type>
+    <payment-account-reference nil="true"/>
+    <unique-number-identifier>842dac11a33ce9c0aa2869622bf72106</unique-number-identifier>
+  </credit-card>
+  <created-at type="datetime">2026-12-24T12:03:01Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:01Z</updated-at>
+  <network-transaction-id>020261224120301</network-transaction-id>
+  <mastercard-transaction-link-id nil="true"/>
+  <network-response-code>XX</network-response-code>
+  <network-response-text>sample network response text</network-response-text>
+  <global-id>dmVyaWZpY2F0aW9uX2dteXp6amhz</global-id>
+  <ani-first-name-response-code>I</ani-first-name-response-code>
+  <ani-last-name-response-code>I</ani-last-name-response-code>
+</verification>
+</credit-card-verifications>

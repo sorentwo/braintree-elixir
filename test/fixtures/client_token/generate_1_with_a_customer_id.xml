@@ -1,0 +1,39 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>81097330973</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name nil="true"/>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:07Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:07Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODEwOTczMzA5NzM</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST client_token
+<?xml version="1.0" encoding="UTF-8" ?>
+<client-token>
+<customer-id>81097330973</customer-id>
+<version>1</version>
+</client-token>
+<<< 201
+<?xml version='1.0' encoding='UTF-8'?>
+<client-token>
+  <value>{"version":1,"authorizationFingerprint":"fingerprint","configUrl":"https://api.sandbox.braintreegateway.com:443/merchants/merchant_id/client_api/v1/configuration","graphQL":{"url":"https://payments.sandbox.braintree-api.com/graphql","date":"2018-05-08","features":["tokenize_credit_cards"]},"hasCustomer":true,"clientApiUrl":"https://api.sandbox.braintreegateway.com:443/merchants/merchant_id/client_api","environment":"sandbox","assetsUrl":"https://assets.braintreegateway.com","authUrl":"https://auth.venmo.sandbox.braintreegateway.com","challenges":[],"threeDSecureEnabled":true,"analytics":{"url":"https://origin-analytics-sand.sandbox.braintree-api.com/merchant_id"},"paypalEnabled":true,"paypal":{"billingAgreementsEnabled":true,"environmentNoNetwork":true,"unvettedMerchant":false,"allowHttp":true,"displayName":"Merchant","clientId":null,"baseUrl":"https://assets.braintreegateway.com","assetsUrl":"https://checkout.paypal.com","directBaseUrl":null,"environment":"offline","braintreeClientId":"masterclient3","merchantAccountId":"merchant_account","currencyIsoCode":"USD"}}</value>
+</client-token>

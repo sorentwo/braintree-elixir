@@ -1,0 +1,31 @@
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<payment-method-nonce>fake-valid-nonce</payment-method-nonce>
+</payment-method>
+<<< 422
+<?xml version="1.0" encoding="UTF-8"?>
+<api-error-response>
+  <errors>
+    <errors type="array"/>
+    <credit-card>
+      <errors type="array">
+        <error>
+          <code>91704</code>
+          <attribute type="symbol">customer_id</attribute>
+          <message>Customer ID is required.</message>
+        </error>
+      </errors>
+      <billing-address>
+        <errors type="array"/>
+      </billing-address>
+    </credit-card>
+  </errors>
+  <params>
+    <payment-method>
+      <payment-method-nonce>fake-valid-nonce</payment-method-nonce>
+    </payment-method>
+    <merchant-id>merchant_id</merchant-id>
+  </params>
+  <message>Customer ID is required.</message>
+</api-error-response>

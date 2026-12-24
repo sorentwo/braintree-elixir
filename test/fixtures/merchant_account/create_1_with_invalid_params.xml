@@ -1,0 +1,36 @@
+>>> POST merchant_accounts/create_via_api
+<?xml version="1.0" encoding="UTF-8" ?>
+<merchant-account>
+<master-merchant-account-id>master_merchant</master-merchant-account-id>
+<tos-accepted>false</tos-accepted>
+</merchant-account>
+<<< 422
+<?xml version="1.0" encoding="UTF-8"?>
+<api-error-response>
+  <errors>
+    <errors type="array"/>
+    <merchant-account>
+      <errors type="array">
+        <error>
+          <code>82607</code>
+          <attribute type="symbol">master_merchant_account_id</attribute>
+          <message>Master merchant account ID is invalid.</message>
+        </error>
+        <error>
+          <code>82610</code>
+          <attribute type="symbol">tos_accepted</attribute>
+          <message>Terms Of Service needs to be accepted. Applicant tos_accepted required.</message>
+        </error>
+      </errors>
+    </merchant-account>
+  </errors>
+  <params>
+    <merchant-account>
+      <master-merchant-account-id>master_merchant</master-merchant-account-id>
+      <tos-accepted>false</tos-accepted>
+    </merchant-account>
+    <merchant-id>merchant_id</merchant-id>
+  </params>
+  <message>Master merchant account ID is invalid.
+Terms Of Service needs to be accepted. Applicant tos_accepted required.</message>
+</api-error-response>

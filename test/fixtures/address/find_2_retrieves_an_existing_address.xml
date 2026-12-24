@@ -1,0 +1,86 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Test</first-name>
+<last-name>User</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>85017805071</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Test</first-name>
+  <last-name>User</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:46Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:46Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODUwMTc4MDUwNzE</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST customers/85017805071/addresses/
+<?xml version="1.0" encoding="UTF-8" ?>
+<address>
+<first-name>Jenna</first-name>
+</address>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<address>
+  <id>ng</id>
+  <customer-id>85017805071</customer-id>
+  <first-name>Jenna</first-name>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <street-address nil="true"/>
+  <extended-address nil="true"/>
+  <locality nil="true"/>
+  <region nil="true"/>
+  <postal-code nil="true"/>
+  <country-code-alpha2 nil="true"/>
+  <country-code-alpha3 nil="true"/>
+  <country-code-numeric nil="true"/>
+  <country-name nil="true"/>
+  <phone-number nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <created-at type="datetime">2026-12-24T12:03:47Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:47Z</updated-at>
+</address>
+>>> GET customers/85017805071/addresses/ng
+
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<address>
+  <id>ng</id>
+  <customer-id>85017805071</customer-id>
+  <first-name>Jenna</first-name>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <street-address nil="true"/>
+  <extended-address nil="true"/>
+  <locality nil="true"/>
+  <region nil="true"/>
+  <postal-code nil="true"/>
+  <country-code-alpha2 nil="true"/>
+  <country-code-alpha3 nil="true"/>
+  <country-code-numeric nil="true"/>
+  <country-name nil="true"/>
+  <phone-number nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <created-at type="datetime">2026-12-24T12:03:47Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:47Z</updated-at>
+</address>

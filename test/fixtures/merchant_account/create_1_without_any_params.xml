@@ -1,0 +1,7 @@
+>>> POST merchant_accounts/create_via_api
+<?xml version="1.0" encoding="UTF-8" ?>
+<merchant-account>
+
+</merchant-account>
+<<< 403
+<errors>Unauthorized</errors>

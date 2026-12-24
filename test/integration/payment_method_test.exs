@@ -1,10 +1,8 @@
 defmodule Braintree.Integration.PaymentMethodTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.{Customer, PaymentMethod, PaymentMethodNonce}
   alias Braintree.Testing.{CreditCardNumbers, Nonces}
-
-  @moduletag :integration
 
   test "create/1 fails when customer_id not provided" do
     {:error, error} =

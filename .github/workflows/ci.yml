@@ -75,51 +75,9 @@ jobs:
         run: mix credo --strict
         if: ${{ matrix.lint }}
 
-      - name: Run unit tests
-        run: mix test --exclude integration
+      - name: Run mix test
+        run: mix test
 
       - name: Run dialyzer
         run: mix dialyzer
         if: ${{ matrix.lint }}
-
-  integration:
-    name: Integration
-
-    env:
-      MIX_ENV: test
-      # These are empty for pull requests from forks and Dependabot
-      BRAINTREE_MERCHANT_ID: ${{ secrets.BRAINTREE_MERCHANT_ID }}
-      BRAINTREE_PUBLIC_KEY: ${{ secrets.BRAINTREE_PUBLIC_KEY }}
-      BRAINTREE_PRIVATE_KEY: ${{ secrets.BRAINTREE_PRIVATE_KEY }}
-      BRAINTREE_MASTER_MERCHANT_ID: ${{ secrets.BRAINTREE_MASTER_MERCHANT_ID }}
-
-    # All runs share a single sandbox account
-    concurrency:
-      group: braintree-sandbox
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: erlef/setup-beam@v1
-        id: beam
-        with:
-          otp-version: '29'
-          elixir-version: '1.20'
-
-      - uses: actions/cache@v6
-        with:
-          path: |
-            deps
-            _build
-          key: ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-${{ hashFiles('**/mix.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-mix-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-
-
-      - name: Run mix deps.get
-        run: mix deps.get --only test
-
-      - name: Run integration tests
-        run: mix test --only integration
-        if: ${{ env.BRAINTREE_MERCHANT_ID != '' }}

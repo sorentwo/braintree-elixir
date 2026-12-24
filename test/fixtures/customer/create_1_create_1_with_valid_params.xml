@@ -1,0 +1,33 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<company>Microsoft</company>
+<email>bill@microsoft.com</email>
+<first-name>Bill</first-name>
+<last-name>Gates</last-name>
+<phone>312.555.1234</phone>
+<website>www.microsoft.com</website>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>52855206003</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Bill</first-name>
+  <last-name>Gates</last-name>
+  <company>Microsoft</company>
+  <email>bill@microsoft.com</email>
+  <phone>312.555.1234</phone>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website>www.microsoft.com</website>
+  <created-at type="datetime">2026-12-24T12:03:37Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:37Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfNTI4NTUyMDYwMDM</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>

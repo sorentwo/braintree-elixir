@@ -1,0 +1,64 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Jose</first-name>
+<last-name>Lito</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>43638551921</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Jose</first-name>
+  <last-name>Lito</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:51Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:51Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfNDM2Mzg1NTE5MjE</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<customer-id>43638551921</customer-id>
+<payment-method-nonce>fake-venmo-account-nonce</payment-method-nonce>
+</payment-method>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<venmo-account>
+  <created-at type="datetime">2026-12-24T12:03:52Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:52Z</updated-at>
+  <default type="boolean">true</default>
+  <image-url>https://assets.braintreegateway.com/payment_method_logo/venmo.png?environment=sandbox</image-url>
+  <token>1n4qgy6a</token>
+  <source-description>Venmo Account: venmojoe</source-description>
+  <username>venmojoe</username>
+  <venmo-user-id>1234567891234567891</venmo-user-id>
+  <subscriptions type="array"/>
+  <customer-id>43638551921</customer-id>
+  <customer-global-id>Y3VzdG9tZXJfNDM2Mzg1NTE5MjE</customer-global-id>
+  <global-id>cGF5bWVudG1ldGhvZF92ZW5tb18xbjRxZ3k2YQ</global-id>
+  <grantee-details>
+    <merchant-id>merchant_id</merchant-id>
+    <merchant-name>Merchant</merchant-name>
+  </grantee-details>
+  <grantor-details>
+    <oauth-application-client-id>client_id$sandbox$23r453kx5xzrr5gx</oauth-application-client-id>
+    <oauth-application-name>Pay with Venmo</oauth-application-name>
+    <source-payment-method-token>fake-venmo-account-nonce</source-payment-method-token>
+  </grantor-details>
+</venmo-account>
+>>> DELETE payment_methods/any/1n4qgy6a
+
+<<< 200
+

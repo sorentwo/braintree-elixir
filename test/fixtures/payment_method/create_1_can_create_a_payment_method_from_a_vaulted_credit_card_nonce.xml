@@ -1,0 +1,159 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<credit-card>
+<cvv>100</cvv>
+<expiration-date>01/2016</expiration-date>
+<number>5105105105105100</number>
+</credit-card>
+<first-name>Rick</first-name>
+<last-name>Grimes</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>83812440139</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Rick</first-name>
+  <last-name>Grimes</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:55Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:55Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODM4MTI0NDAxMzk</global-id>
+  <credit-cards type="array">
+    <credit-card>
+      <bin>510510</bin>
+      <business>Unknown</business>
+      <card-type>MasterCard</card-type>
+      <cardholder-name nil="true"/>
+      <commercial>Unknown</commercial>
+      <consumer>Unknown</consumer>
+      <corporate>Unknown</corporate>
+      <country-of-issuance>Unknown</country-of-issuance>
+      <created-at type="datetime">2026-12-24T12:03:55Z</created-at>
+      <customer-id>83812440139</customer-id>
+      <customer-global-id>Y3VzdG9tZXJfODM4MTI0NDAxMzk</customer-global-id>
+      <customer-location>US</customer-location>
+      <debit>Unknown</debit>
+      <default type="boolean">true</default>
+      <durbin-regulated>Unknown</durbin-regulated>
+      <expiration-month>01</expiration-month>
+      <expiration-year>2016</expiration-year>
+      <expired type="boolean">true</expired>
+      <global-id>cGF5bWVudG1ldGhvZF9jY19jMjd5ZmcweA</global-id>
+      <healthcare>Unknown</healthcare>
+      <image-url>https://assets.braintreegateway.com/payment_method_logo/mastercard.png?environment=sandbox</image-url>
+      <issuing-bank>Unknown</issuing-bank>
+      <last-4>5100</last-4>
+      <payroll>Unknown</payroll>
+      <prepaid>Unknown</prepaid>
+      <prepaid-reloadable>Unknown</prepaid-reloadable>
+      <product-id>Unknown</product-id>
+      <purchase>Unknown</purchase>
+      <subscriptions type="array"/>
+      <token>c27yfg0x</token>
+      <unique-number-identifier>08b57b50b658a5cbd05b863b35e4ff61</unique-number-identifier>
+      <updated-at type="datetime">2026-12-24T12:03:55Z</updated-at>
+      <venmo-sdk type="boolean">false</venmo-sdk>
+      <verifications type="array"/>
+      <is-network-tokenized type="boolean">false</is-network-tokenized>
+    </credit-card>
+  </credit-cards>
+  <addresses type="array"/>
+</customer>
+>>> POST payment_methods/c27yfg0x/nonces
+
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<payment-method-nonce>
+  <type>CreditCard</type>
+  <nonce>f0641f2a-0fdd-1d2e-0048-5b3db7467b48</nonce>
+  <description>ending in 00</description>
+  <is-locked type="boolean">false</is-locked>
+  <security-questions type="array">
+    <item>cvv</item>
+  </security-questions>
+  <three-d-secure-info nil="true"/>
+  <consumed type="boolean">false</consumed>
+  <default type="boolean">true</default>
+  <has-subscription type="boolean">false</has-subscription>
+  <details>
+    <card-type>MasterCard</card-type>
+    <last-two>00</last-two>
+    <last-four>5100</last-four>
+    <bin>510510</bin>
+    <cardholder-name nil="true"/>
+    <expiration-year>2016</expiration-year>
+    <expiration-month>01</expiration-month>
+  </details>
+  <bin-data>
+    <prepaid>Unknown</prepaid>
+    <healthcare>Unknown</healthcare>
+    <debit>Unknown</debit>
+    <durbin-regulated>Unknown</durbin-regulated>
+    <commercial>Unknown</commercial>
+    <payroll>Unknown</payroll>
+    <issuing-bank>Unknown</issuing-bank>
+    <country-of-issuance>Unknown</country-of-issuance>
+    <product-id>Unknown</product-id>
+    <prepaid-reloadable>Unknown</prepaid-reloadable>
+    <business>Unknown</business>
+    <consumer>Unknown</consumer>
+    <corporate>Unknown</corporate>
+    <purchase>Unknown</purchase>
+  </bin-data>
+</payment-method-nonce>
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<customer-id>83812440139</customer-id>
+<payment-method-nonce>f0641f2a-0fdd-1d2e-0048-5b3db7467b48</payment-method-nonce>
+</payment-method>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<credit-card>
+  <bin>510510</bin>
+  <business>Unknown</business>
+  <card-type>MasterCard</card-type>
+  <cardholder-name nil="true"/>
+  <commercial>Unknown</commercial>
+  <consumer>Unknown</consumer>
+  <corporate>Unknown</corporate>
+  <country-of-issuance>Unknown</country-of-issuance>
+  <created-at type="datetime">2026-12-24T12:03:55Z</created-at>
+  <customer-id>83812440139</customer-id>
+  <customer-global-id>Y3VzdG9tZXJfODM4MTI0NDAxMzk</customer-global-id>
+  <customer-location>US</customer-location>
+  <debit>Unknown</debit>
+  <default type="boolean">true</default>
+  <durbin-regulated>Unknown</durbin-regulated>
+  <expiration-month>01</expiration-month>
+  <expiration-year>2016</expiration-year>
+  <expired type="boolean">true</expired>
+  <global-id>cGF5bWVudG1ldGhvZF9jY19jMjd5ZmcweA</global-id>
+  <healthcare>Unknown</healthcare>
+  <image-url>https://assets.braintreegateway.com/payment_method_logo/mastercard.png?environment=sandbox</image-url>
+  <issuing-bank>Unknown</issuing-bank>
+  <last-4>5100</last-4>
+  <payroll>Unknown</payroll>
+  <prepaid>Unknown</prepaid>
+  <prepaid-reloadable>Unknown</prepaid-reloadable>
+  <product-id>Unknown</product-id>
+  <purchase>Unknown</purchase>
+  <subscriptions type="array"/>
+  <token>c27yfg0x</token>
+  <unique-number-identifier>08b57b50b658a5cbd05b863b35e4ff61</unique-number-identifier>
+  <updated-at type="datetime">2026-12-24T12:03:55Z</updated-at>
+  <venmo-sdk type="boolean">false</venmo-sdk>
+  <verifications type="array"/>
+  <is-network-tokenized type="boolean">false</is-network-tokenized>
+</credit-card>

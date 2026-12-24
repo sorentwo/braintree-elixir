@@ -1,10 +1,8 @@
 defmodule Braintree.Integration.PaypalAccountTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.{Customer, PaymentMethod, PaypalAccount}
   alias Braintree.Testing.Nonces
-
-  @moduletag :integration
 
   test "find/1 can successfully find a paypal account" do
     {:ok, customer} = Customer.create(%{first_name: "Test", last_name: "User"})

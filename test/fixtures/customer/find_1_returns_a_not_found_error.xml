@@ -1,0 +1,3 @@
+>>> GET customers/fakecustomerid
+
+<<< 404

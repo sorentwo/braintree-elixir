@@ -1,0 +1,534 @@
+>>> POST plans
+<?xml version="1.0" encoding="UTF-8" ?>
+<plan>
+<add-ons>
+<add type="array">
+<item>
+<inherited-from-id>silver</inherited-from-id>
+</item>
+<item>
+<inherited-from-id>bronze</inherited-from-id>
+</item>
+</add>
+</add-ons>
+<billing-frequency>1</billing-frequency>
+<currency-iso-code>USD</currency-iso-code>
+<name>add_on_plan</name>
+<price>17.00</price>
+</plan>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<plan>
+  <id>5q8nq</id>
+  <merchant-id>merchant_id</merchant-id>
+  <billing-day-of-month nil="true"/>
+  <billing-frequency type="integer">1</billing-frequency>
+  <currency-iso-code>USD</currency-iso-code>
+  <description nil="true"/>
+  <name>add_on_plan</name>
+  <number-of-billing-cycles nil="true"/>
+  <price>17.00</price>
+  <trial-duration nil="true"/>
+  <trial-duration-unit nil="true"/>
+  <trial-period type="boolean">false</trial-period>
+  <created-at type="datetime">2026-12-24T12:03:26Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:26Z</updated-at>
+  <add-ons type="array">
+    <add-on>
+      <amount>50.00</amount>
+      <created-at type="datetime">2021-09-02T15:09:48Z</created-at>
+      <description></description>
+      <id>bronze</id>
+      <kind>add_on</kind>
+      <merchant-id>merchant_id</merchant-id>
+      <name>bronze</name>
+      <never-expires type="boolean">true</never-expires>
+      <number-of-billing-cycles nil="true"/>
+      <updated-at type="datetime">2021-09-02T15:09:48Z</updated-at>
+    </add-on>
+    <add-on>
+      <amount>100.00</amount>
+      <created-at type="datetime">2021-09-02T15:10:16Z</created-at>
+      <description></description>
+      <id>silver</id>
+      <kind>add_on</kind>
+      <merchant-id>merchant_id</merchant-id>
+      <name>silver</name>
+      <never-expires type="boolean">true</never-expires>
+      <number-of-billing-cycles nil="true"/>
+      <updated-at type="datetime">2021-09-02T15:10:16Z</updated-at>
+    </add-on>
+  </add-ons>
+  <discounts type="array"/>
+</plan>
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<payment-method-nonce>fake-valid-nonce</payment-method-nonce>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>14771109844</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name nil="true"/>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfMTQ3NzExMDk4NDQ</global-id>
+  <credit-cards type="array">
+    <credit-card>
+      <billing-address>
+        <id>5p</id>
+        <customer-id>14771109844</customer-id>
+        <first-name nil="true"/>
+        <last-name nil="true"/>
+        <company nil="true"/>
+        <street-address nil="true"/>
+        <extended-address nil="true"/>
+        <locality nil="true"/>
+        <region nil="true"/>
+        <postal-code>94107</postal-code>
+        <country-code-alpha2 nil="true"/>
+        <country-code-alpha3 nil="true"/>
+        <country-code-numeric nil="true"/>
+        <country-name nil="true"/>
+        <phone-number nil="true"/>
+        <international-phone>
+          <country-code nil="true"/>
+          <national-number nil="true"/>
+        </international-phone>
+        <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+        <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+      </billing-address>
+      <bin>401288</bin>
+      <business>Unknown</business>
+      <card-type>Visa</card-type>
+      <cardholder-name nil="true"/>
+      <commercial>Unknown</commercial>
+      <consumer>Unknown</consumer>
+      <corporate>Unknown</corporate>
+      <country-of-issuance>Unknown</country-of-issuance>
+      <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+      <customer-id>14771109844</customer-id>
+      <customer-global-id>Y3VzdG9tZXJfMTQ3NzExMDk4NDQ</customer-global-id>
+      <customer-location>US</customer-location>
+      <debit>Unknown</debit>
+      <default type="boolean">true</default>
+      <durbin-regulated>Unknown</durbin-regulated>
+      <expiration-month>12</expiration-month>
+      <expiration-year>2027</expiration-year>
+      <expired type="boolean">false</expired>
+      <global-id>cGF5bWVudG1ldGhvZF9jY19iaGVkbmE2aw</global-id>
+      <healthcare>Unknown</healthcare>
+      <image-url>https://assets.braintreegateway.com/payment_method_logo/visa.png?environment=sandbox</image-url>
+      <issuing-bank>Unknown</issuing-bank>
+      <last-4>1881</last-4>
+      <payroll>Unknown</payroll>
+      <prepaid>No</prepaid>
+      <prepaid-reloadable>Unknown</prepaid-reloadable>
+      <product-id>Unknown</product-id>
+      <purchase>Unknown</purchase>
+      <subscriptions type="array"/>
+      <token>bhedna6k</token>
+      <unique-number-identifier>842dac11a33ce9c0aa2869622bf72106</unique-number-identifier>
+      <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+      <venmo-sdk type="boolean">false</venmo-sdk>
+      <verifications type="array"/>
+      <is-network-tokenized type="boolean">false</is-network-tokenized>
+    </credit-card>
+  </credit-cards>
+  <addresses type="array">
+    <address>
+      <id>5p</id>
+      <customer-id>14771109844</customer-id>
+      <first-name nil="true"/>
+      <last-name nil="true"/>
+      <company nil="true"/>
+      <street-address nil="true"/>
+      <extended-address nil="true"/>
+      <locality nil="true"/>
+      <region nil="true"/>
+      <postal-code>94107</postal-code>
+      <country-code-alpha2 nil="true"/>
+      <country-code-alpha3 nil="true"/>
+      <country-code-numeric nil="true"/>
+      <country-name nil="true"/>
+      <phone-number nil="true"/>
+      <international-phone>
+        <country-code nil="true"/>
+        <national-number nil="true"/>
+      </international-phone>
+      <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+      <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+    </address>
+  </addresses>
+</customer>
+>>> POST subscriptions
+<?xml version="1.0" encoding="UTF-8" ?>
+<subscription>
+<add-ons>
+<add type="array">
+<item>
+<inherited-from-id>gold</inherited-from-id>
+</item>
+</add>
+<remove type="array">
+<item>
+bronze
+</item>
+</remove>
+<update type="array">
+<item>
+<existing-id>silver</existing-id>
+<quantity>2</quantity>
+</item>
+</update>
+</add-ons>
+<payment-method-token>bhedna6k</payment-method-token>
+<plan-id>5q8nq</plan-id>
+</subscription>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<subscription>
+  <add-ons type="array">
+    <add-on>
+      <amount>100.00</amount>
+      <current-billing-cycle type="integer">1</current-billing-cycle>
+      <id>silver</id>
+      <name>silver</name>
+      <never-expires type="boolean">true</never-expires>
+      <number-of-billing-cycles nil="true"/>
+      <quantity type="integer">2</quantity>
+    </add-on>
+    <add-on>
+      <amount>150.00</amount>
+      <current-billing-cycle type="integer">1</current-billing-cycle>
+      <id>gold</id>
+      <name>gold</name>
+      <never-expires type="boolean">true</never-expires>
+      <number-of-billing-cycles nil="true"/>
+      <quantity type="integer">1</quantity>
+    </add-on>
+  </add-ons>
+  <balance>0.00</balance>
+  <billing-day-of-month type="integer">24</billing-day-of-month>
+  <billing-period-end-date type="date">2027-01-23</billing-period-end-date>
+  <billing-period-start-date type="date">2026-12-24</billing-period-start-date>
+  <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+  <current-billing-cycle type="integer">1</current-billing-cycle>
+  <days-past-due nil="true"/>
+  <discounts type="array"/>
+  <failure-count type="integer">0</failure-count>
+  <first-billing-date type="date">2026-12-24</first-billing-date>
+  <id>6p457v</id>
+  <merchant-account-id>merchant_account</merchant-account-id>
+  <never-expires type="boolean">true</never-expires>
+  <next-bill-amount>367.00</next-bill-amount>
+  <next-billing-period-amount>367.00</next-billing-period-amount>
+  <next-billing-date type="date">2027-01-24</next-billing-date>
+  <number-of-billing-cycles nil="true"/>
+  <paid-through-date type="date">2027-01-23</paid-through-date>
+  <payment-method-token>bhedna6k</payment-method-token>
+  <plan-id>5q8nq</plan-id>
+  <price>17.00</price>
+  <status>Active</status>
+  <trial-duration nil="true"/>
+  <trial-duration-unit nil="true"/>
+  <trial-period type="boolean">false</trial-period>
+  <descriptor>
+    <name nil="true"/>
+    <phone nil="true"/>
+    <url nil="true"/>
+  </descriptor>
+  <description nil="true"/>
+  <transactions type="array">
+    <transaction>
+      <id>j0f7q2gp</id>
+      <status>submitted_for_settlement</status>
+      <type>sale</type>
+      <currency-iso-code>USD</currency-iso-code>
+      <amount>367.00</amount>
+      <amount-requested>367.00</amount-requested>
+      <merchant-account-id>merchant_account</merchant-account-id>
+      <sub-merchant-account-id nil="true"/>
+      <master-merchant-account-id nil="true"/>
+      <order-id nil="true"/>
+      <created-at type="datetime">2026-12-24T12:03:27Z</created-at>
+      <updated-at type="datetime">2026-12-24T12:03:27Z</updated-at>
+      <customer>
+        <id>14771109844</id>
+        <first-name nil="true"/>
+        <last-name nil="true"/>
+        <company nil="true"/>
+        <email nil="true"/>
+        <website nil="true"/>
+        <phone nil="true"/>
+        <international-phone>
+          <country-code nil="true"/>
+          <national-number nil="true"/>
+        </international-phone>
+        <fax nil="true"/>
+        <global-id>Y3VzdG9tZXJfMTQ3NzExMDk4NDQ</global-id>
+      </customer>
+      <billing>
+        <id>5p</id>
+        <first-name nil="true"/>
+        <last-name nil="true"/>
+        <company nil="true"/>
+        <street-address nil="true"/>
+        <extended-address nil="true"/>
+        <locality nil="true"/>
+        <region nil="true"/>
+        <postal-code>94107</postal-code>
+        <country-name nil="true"/>
+        <country-code-alpha2 nil="true"/>
+        <country-code-alpha3 nil="true"/>
+        <country-code-numeric nil="true"/>
+        <phone-number nil="true"/>
+        <international-phone>
+          <country-code nil="true"/>
+          <national-number nil="true"/>
+        </international-phone>
+      </billing>
+      <refund-id nil="true"/>
+      <refund-ids type="array"/>
+      <refunded-transaction-id nil="true"/>
+      <partial-settlement-transaction-ids type="array"/>
+      <authorized-transaction-id nil="true"/>
+      <settlement-batch-id nil="true"/>
+      <shipping>
+        <id nil="true"/>
+        <first-name nil="true"/>
+        <last-name nil="true"/>
+        <company nil="true"/>
+        <street-address nil="true"/>
+        <extended-address nil="true"/>
+        <locality nil="true"/>
+        <region nil="true"/>
+        <postal-code nil="true"/>
+        <country-name nil="true"/>
+        <country-code-alpha2 nil="true"/>
+        <country-code-alpha3 nil="true"/>
+        <country-code-numeric nil="true"/>
+        <phone-number nil="true"/>
+        <international-phone>
+          <country-code nil="true"/>
+          <national-number nil="true"/>
+        </international-phone>
+        <shipping-method nil="true"/>
+      </shipping>
+      <custom-fields/>
+      <ani-first-name-response-code>U</ani-first-name-response-code>
+      <ani-last-name-response-code>U</ani-last-name-response-code>
+      <account-funding-transaction type="boolean">false</account-funding-transaction>
+      <avs-error-response-code nil="true"/>
+      <avs-postal-code-response-code>M</avs-postal-code-response-code>
+      <avs-street-address-response-code>I</avs-street-address-response-code>
+      <cvv-response-code>I</cvv-response-code>
+      <gateway-rejection-reason nil="true"/>
+      <processor-authorization-code>XHVPJ5</processor-authorization-code>
+      <processor-response-code>1000</processor-response-code>
+      <processor-response-text>Approved</processor-response-text>
+      <additional-processor-response nil="true"/>
+      <voice-referral-number nil="true"/>
+      <purchase-order-number nil="true"/>
+      <tax-amount nil="true"/>
+      <tax-exempt type="boolean">false</tax-exempt>
+      <sca-exemption-requested nil="true"/>
+      <processed-with-network-token type="boolean">false</processed-with-network-token>
+      <credit-card>
+        <token>bhedna6k</token>
+        <bin>401288</bin>
+        <last-4>1881</last-4>
+        <card-type>Visa</card-type>
+        <expiration-month>12</expiration-month>
+        <expiration-year>2027</expiration-year>
+        <customer-location>US</customer-location>
+        <cardholder-name nil="true"/>
+        <image-url>https://assets.braintreegateway.com/payment_method_logo/visa.png?environment=sandbox</image-url>
+        <is-network-tokenized type="boolean">false</is-network-tokenized>
+        <prepaid>No</prepaid>
+        <prepaid-reloadable>Unknown</prepaid-reloadable>
+        <healthcare>Unknown</healthcare>
+        <debit>Unknown</debit>
+        <durbin-regulated>Unknown</durbin-regulated>
+        <commercial>Unknown</commercial>
+        <payroll>Unknown</payroll>
+        <business>Unknown</business>
+        <consumer>Unknown</consumer>
+        <corporate>Unknown</corporate>
+        <purchase>Unknown</purchase>
+        <issuing-bank>Unknown</issuing-bank>
+        <country-of-issuance>Unknown</country-of-issuance>
+        <product-id>Unknown</product-id>
+        <global-id>cGF5bWVudG1ldGhvZF9jY19iaGVkbmE2aw</global-id>
+        <account-type nil="true"/>
+        <unique-number-identifier>842dac11a33ce9c0aa2869622bf72106</unique-number-identifier>
+        <venmo-sdk type="boolean">false</venmo-sdk>
+        <payment-account-reference nil="true"/>
+        <account-balance nil="true"/>
+      </credit-card>
+      <status-history type="array">
+        <status-event>
+          <timestamp type="datetime">2026-12-24T12:03:27Z</timestamp>
+          <status>authorized</status>
+          <amount>367.00</amount>
+          <user>user</user>
+          <transaction-source>recurring</transaction-source>
+        </status-event>
+        <status-event>
+          <timestamp type="datetime">2026-12-24T12:03:27Z</timestamp>
+          <status>submitted_for_settlement</status>
+          <amount>367.00</amount>
+          <user>user</user>
+          <transaction-source>recurring</transaction-source>
+        </status-event>
+      </status-history>
+      <plan-id>5q8nq</plan-id>
+      <subscription-id>6p457v</subscription-id>
+      <subscription>
+        <billing-period-end-date type="date">2027-01-23</billing-period-end-date>
+        <billing-period-start-date type="date">2026-12-24</billing-period-start-date>
+      </subscription>
+      <add-ons type="array">
+        <add-on>
+          <amount>100.00</amount>
+          <current-billing-cycle type="integer">1</current-billing-cycle>
+          <id>silver</id>
+          <name>silver</name>
+          <never-expires type="boolean">true</never-expires>
+          <number-of-billing-cycles nil="true"/>
+          <quantity type="integer">2</quantity>
+        </add-on>
+        <add-on>
+          <amount>150.00</amount>
+          <current-billing-cycle type="integer">1</current-billing-cycle>
+          <id>gold</id>
+          <name>gold</name>
+          <never-expires type="boolean">true</never-expires>
+          <number-of-billing-cycles nil="true"/>
+          <quantity type="integer">1</quantity>
+        </add-on>
+      </add-ons>
+      <discounts type="array"/>
+      <descriptor>
+        <name nil="true"/>
+        <phone nil="true"/>
+        <url nil="true"/>
+      </descriptor>
+      <recurring type="boolean">true</recurring>
+      <channel nil="true"/>
+      <service-fee-amount nil="true"/>
+      <escrow-status nil="true"/>
+      <disbursement-details>
+        <disbursement-date nil="true"/>
+        <settlement-amount nil="true"/>
+        <settlement-currency-iso-code nil="true"/>
+        <settlement-currency-exchange-rate nil="true"/>
+        <settlement-base-currency-exchange-rate nil="true"/>
+        <funds-held nil="true"/>
+        <success nil="true"/>
+      </disbursement-details>
+      <disputes type="array"/>
+      <authorization-adjustments type="array"/>
+      <payment-instrument-type>credit_card</payment-instrument-type>
+      <processor-settlement-response-code></processor-settlement-response-code>
+      <processor-settlement-response-text></processor-settlement-response-text>
+      <network-response-code>XX</network-response-code>
+      <network-response-text>sample network response text</network-response-text>
+      <merchant-advice-code nil="true"/>
+      <merchant-advice-code-text nil="true"/>
+      <three-d-secure-info nil="true"/>
+      <ships-from-postal-code nil="true"/>
+      <shipping-amount nil="true"/>
+      <shipping-tax-amount nil="true"/>
+      <discount-amount nil="true"/>
+      <surcharge-amount nil="true"/>
+      <network-transaction-id>020261224120327</network-transaction-id>
+      <mastercard-transaction-link-id nil="true"/>
+      <processor-response-type>approved</processor-response-type>
+      <authorization-expires-at type="datetime">2027-01-01T12:03:27Z</authorization-expires-at>
+      <retry-ids type="array"/>
+      <retried-transaction-id nil="true"/>
+      <retried type="boolean">false</retried>
+      <refund-global-ids type="array"/>
+      <partial-settlement-transaction-global-ids type="array"/>
+      <refunded-transaction-global-id nil="true"/>
+      <authorized-transaction-global-id nil="true"/>
+      <global-id>dHJhbnNhY3Rpb25fajBmN3EyZ3A</global-id>
+      <retry-global-ids type="array"/>
+      <retried-transaction-global-id nil="true"/>
+      <retrieval-reference-number>1234567</retrieval-reference-number>
+      <ach-return-code nil="true"/>
+      <ach-reject-reason nil="true"/>
+      <installment-count nil="true"/>
+      <installments type="array"/>
+      <refunded-installments type="array"/>
+      <response-emv-data nil="true"/>
+      <acquirer-reference-number nil="true"/>
+      <merchant-identification-number>123456789012</merchant-identification-number>
+      <terminal-identification-number>00000001</terminal-identification-number>
+      <merchant-name>DESCRIPTORNAME</merchant-name>
+      <merchant-address>
+        <street-address></street-address>
+        <locality>Braintree</locality>
+        <region>MA</region>
+        <postal-code>02184</postal-code>
+        <phone>5555555555</phone>
+      </merchant-address>
+      <pin-verified type="boolean">false</pin-verified>
+      <debit-network nil="true"/>
+      <processing-mode nil="true"/>
+      <payment-receipt>
+        <id>j0f7q2gp</id>
+        <global-id>dHJhbnNhY3Rpb25fajBmN3EyZ3A</global-id>
+        <amount>367.00</amount>
+        <currency-iso-code>USD</currency-iso-code>
+        <processor-response-code>1000</processor-response-code>
+        <processor-response-text>Approved</processor-response-text>
+        <processor-authorization-code>XHVPJ5</processor-authorization-code>
+        <merchant-name>DESCRIPTORNAME</merchant-name>
+        <merchant-address>
+          <street-address></street-address>
+          <locality>Braintree</locality>
+          <region>MA</region>
+          <postal-code>02184</postal-code>
+          <phone>5555555555</phone>
+        </merchant-address>
+        <merchant-identification-number>123456789012</merchant-identification-number>
+        <terminal-identification-number>00000001</terminal-identification-number>
+        <type>sale</type>
+        <pin-verified type="boolean">false</pin-verified>
+        <processing-mode nil="true"/>
+        <network-identification-code nil="true"/>
+        <card-type>Visa</card-type>
+        <card-last-4>1881</card-last-4>
+        <account-balance nil="true"/>
+      </payment-receipt>
+    </transaction>
+  </transactions>
+  <status-history type="array">
+    <status-event>
+      <timestamp type="datetime">2026-12-24T12:03:27Z</timestamp>
+      <status>Active</status>
+      <user>user</user>
+      <subscription-source>api</subscription-source>
+      <balance>0.00</balance>
+      <price>17.00</price>
+      <currency-iso-code>USD</currency-iso-code>
+      <plan-id>5q8nq</plan-id>
+    </status-event>
+  </status-history>
+</subscription>

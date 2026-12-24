@@ -1,0 +1,4 @@
+>>> GET merchant_accounts/invalid-merchant-id
+
+<<< 404
+

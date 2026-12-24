@@ -1,0 +1,85 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Bill</first-name>
+<last-name>Gates</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>42597208419</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Bill</first-name>
+  <last-name>Gates</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:54Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:54Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfNDI1OTcyMDg0MTk</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST payment_methods
+<?xml version="1.0" encoding="UTF-8" ?>
+<payment-method>
+<customer-id>42597208419</customer-id>
+<options>
+<make-default>true</make-default>
+</options>
+<payment-method-nonce>fake-paypal-billing-agreement-nonce</payment-method-nonce>
+</payment-method>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<paypal-account>
+  <billing-agreement-id>paypal_billing_agreement_id</billing-agreement-id>
+  <cobranded-card-label nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:54Z</created-at>
+  <customer-id>42597208419</customer-id>
+  <customer-global-id>Y3VzdG9tZXJfNDI1OTcyMDg0MTk</customer-global-id>
+  <default type="boolean">true</default>
+  <email>jane.doe@paypal.com</email>
+  <global-id>cGF5bWVudG1ldGhvZF9wcF9ubnE3YnBtaA</global-id>
+  <image-url>https://assets.braintreegateway.com/payment_method_logo/paypal.png?environment=sandbox</image-url>
+  <subscriptions type="array"/>
+  <token>nnq7bpmh</token>
+  <updated-at type="datetime">2026-12-24T12:03:54Z</updated-at>
+  <is-channel-initiated type="boolean">false</is-channel-initiated>
+  <payer-id>payer-id</payer-id>
+  <payer-info>
+    <email>fake-payer-info@example.com</email>
+    <first-name>John</first-name>
+    <last-name>Doe</last-name>
+    <payer-id>payer-id</payer-id>
+    <phone>1231231234</phone>
+    <billing-address>
+      <line1>4th Floor, One Lagoon Drive</line1>
+      <line2>Unit #34</line2>
+      <city>Redwood City</city>
+      <state>CA</state>
+      <phone>1231231234</phone>
+      <postal-code>94065</postal-code>
+      <country-code>US</country-code>
+    </billing-address>
+    <shipping-address>
+      <recipient-name>John Doe</recipient-name>
+      <line1>4th Floor, One Lagoon Drive</line1>
+      <line2>Unit #34</line2>
+      <city>Redwood City</city>
+      <state>CA</state>
+      <phone>1231231234</phone>
+      <postal-code>94065</postal-code>
+      <country-code>US</country-code>
+    </shipping-address>
+  </payer-info>
+  <limited-use-order-id nil="true"/>
+  <revoked-at nil="true"/>
+  <funding-source-description>VISA 4567</funding-source-description>
+</paypal-account>

@@ -163,32 +163,6 @@ If an exception is raised during the HTTP call, an exception event will be fired
 
 ## Testing
 
-You'll need a Braintree sandbox account to run the integration tests. Also, be
-sure that your account has [Duplicate Transaction Checking][dtc] disabled.
-
-### Merchant Account Features
-
-In order to test the merchant account features, your sandbox account needs to
-have a master merchant account and it needs to be added to your environment
-variables (only needed in test).
-
-Your environment needs to have the following:
-
-* Add-ons with ids: "bronze", "silver" and "gold"
-* Plans with ids: "starter", "business"
-* "business" plan needs to include the following add-ons: "bronze" and "silver"
-
-### PayPal Account Testing
-
-PayPal testing uses the mocked API flow, which requires linking a sandbox PayPal
-account. You can accomplish that by following the directions for [linked paypal
-testing][plp].
-
-[dtc]: https://articles.braintreepayments.com/control-panel/transactions/duplicate-checking
-[plp]: https://developers.braintreepayments.com/guides/paypal/testing-go-live/php#linked-paypal-testing
-
-### Testing Without a Sandbox
-
 Requests are made with [Req][req], so you can use [`Req.Test`][rqt] to stub responses in your own
 application's tests, without a sandbox account or a local server. Route requests to a stub in your
 `test.exs`:
@@ -220,7 +194,22 @@ To use a local server instead, point the sandbox endpoint at it:
 config :braintree, :sandbox_endpoint, "http://localhost:4001/"
 ```
 
-[req]: https://hexdocs.pm/req
+### Contributing
+
+Run the tests with `mix test`. A Braintree account isn't needed, because the tests in
+`test/integration` replay responses from `test/fixtures`. Most were recorded from the Braintree
+sandbox, and those written by hand say so at the top.
+
+Each test has its own fixture, named after the test, which lists the expected requests and their
+responses in order:
+
+```
+>>> GET customers/123
+
+<<< 200
+<customer><id>123</id></customer>
+```
+
 [rqt]: https://hexdocs.pm/req/Req.Test.html
 
 ## License

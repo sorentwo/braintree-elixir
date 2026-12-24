@@ -140,8 +140,10 @@ defmodule Braintree.HTTPTest do
   end
 
   describe "request/3" do
-    test "unauthorized response with an invalid merchant id" do
-      with_applicaton_config(:merchant_id, "junkmerchantid", fn ->
+    test "unauthorized response" do
+      port = start_server(&Plug.Conn.send_resp(&1, 401, ""))
+
+      with_applicaton_config(:sandbox_endpoint, "localhost:#{port}/", fn ->
         assert {:error, :unauthorized} = HTTP.request(:get, "customers")
       end)
     end

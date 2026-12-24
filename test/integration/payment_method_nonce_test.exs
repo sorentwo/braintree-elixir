@@ -1,11 +1,9 @@
 defmodule Braintree.Integration.PaymentMethodNonceTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Customer
   alias Braintree.PaymentMethodNonce
   alias Braintree.Testing.CreditCardNumbers
-
-  @moduletag :integration
 
   test "create/1 succeeds when provided valid token" do
     {:ok, customer} =

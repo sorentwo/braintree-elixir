@@ -1,0 +1,89 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Test</first-name>
+<last-name>User</last-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>86636436996</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Test</first-name>
+  <last-name>User</last-name>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:43Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:43Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODY2MzY0MzY5OTY</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> POST customers/86636436996/addresses/
+<?xml version="1.0" encoding="UTF-8" ?>
+<address>
+<first-name>Jenna</first-name>
+</address>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<address>
+  <id>tr</id>
+  <customer-id>86636436996</customer-id>
+  <first-name>Jenna</first-name>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <street-address nil="true"/>
+  <extended-address nil="true"/>
+  <locality nil="true"/>
+  <region nil="true"/>
+  <postal-code nil="true"/>
+  <country-code-alpha2 nil="true"/>
+  <country-code-alpha3 nil="true"/>
+  <country-code-numeric nil="true"/>
+  <country-name nil="true"/>
+  <phone-number nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <created-at type="datetime">2026-12-24T12:03:43Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:43Z</updated-at>
+</address>
+>>> PUT customers/86636436996/addresses/tr
+<?xml version="1.0" encoding="UTF-8" ?>
+<address>
+<country-code-numeric>invalid country code</country-code-numeric>
+</address>
+<<< 422
+<?xml version="1.0" encoding="UTF-8"?>
+<api-error-response>
+  <errors>
+    <errors type="array"/>
+    <address>
+      <errors type="array">
+        <error>
+          <code>91817</code>
+          <attribute type="symbol">country_code_numeric</attribute>
+          <message>Country code (numeric) is not an accepted country.</message>
+        </error>
+      </errors>
+    </address>
+  </errors>
+  <params>
+    <address>
+      <country-code-numeric>invalid country code</country-code-numeric>
+    </address>
+    <merchant-id>merchant_id</merchant-id>
+    <customer-id>86636436996</customer-id>
+    <id>tr</id>
+  </params>
+  <message>Country code (numeric) is not an accepted country.</message>
+</api-error-response>

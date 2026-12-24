@@ -1,0 +1,3 @@
+>>> GET transactions/bogus
+
+<<< 404

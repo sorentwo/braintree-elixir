@@ -1,15 +1,13 @@
 defmodule Braintree.Integration.TestTransactionTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Testing.{Nonces, TestTransaction}
   alias Braintree.Transaction
 
-  @moduletag :integration
-
   test "settle/1 succeeds if sale has been submitted for settlement" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "101.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
@@ -22,7 +20,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   test "settle/1 fails if sale is authorized only" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "102.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -42,7 +40,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   test "settle_confirm/1 fails if sale is authorized only" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "103.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -58,7 +56,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   test "settlement_confirm/1 succeeds if sale has been submit for settlement" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "104.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })
@@ -71,7 +69,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   test "settlement_decline/1 fails if sale is authorized only" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "105.00",
         payment_method_nonce: Nonces.transactable()
       })
 
@@ -87,7 +85,7 @@ defmodule Braintree.Integration.TestTransactionTest do
   test "settlement_decline/1 succeeds if sale has been submit for settlement" do
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "106.00",
         payment_method_nonce: Nonces.transactable(),
         options: %{submit_for_settlement: true}
       })

@@ -1,0 +1,3 @@
+>>> GET payment_methods/paypal_account/bogus
+
+<<< 404

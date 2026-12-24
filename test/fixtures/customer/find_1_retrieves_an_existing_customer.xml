@@ -1,0 +1,53 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+<first-name>Parker</first-name>
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>81469862794</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Parker</first-name>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:35Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:35Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODE0Njk4NjI3OTQ</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>
+>>> GET customers/81469862794
+
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>81469862794</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name>Parker</first-name>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:35Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:35Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfODE0Njk4NjI3OTQ</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>

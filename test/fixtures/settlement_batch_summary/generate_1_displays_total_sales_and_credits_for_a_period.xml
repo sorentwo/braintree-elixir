@@ -1,0 +1,25 @@
+>>> POST settlement_batch_summary
+<?xml version="1.0" encoding="UTF-8" ?>
+<settlement-batch-summary>
+<settlement-date>2026-12-23</settlement-date>
+</settlement-batch-summary>
+<<< 200
+<?xml version="1.0" encoding="UTF-8"?>
+<settlement-batch-summary>
+  <records type="array">
+    <record>
+      <kind>sale</kind>
+      <card-type>paypal_account</card-type>
+      <amount-settled>1100.00</amount-settled>
+      <count type="integer">11</count>
+      <merchant-account-id>merchant_account</merchant-account-id>
+    </record>
+    <record>
+      <kind>sale</kind>
+      <card-type>Visa</card-type>
+      <amount-settled>316.99</amount-settled>
+      <count>1</count>
+      <merchant-account-id>merchant_account</merchant-account-id>
+    </record>
+  </records>
+</settlement-batch-summary>

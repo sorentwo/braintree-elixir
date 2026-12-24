@@ -1,10 +1,9 @@
 defmodule Braintree.Integration.TransactionLineItemTest do
-  use ExUnit.Case, async: true
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Testing.Nonces
   alias Braintree.{Transaction, TransactionLineItem}
 
-  @moduletag :integration
   test "find/1 returns a list of transaction line items" do
     [line_item, other_line_item] =
       line_items = [
@@ -42,7 +41,7 @@ defmodule Braintree.Integration.TransactionLineItemTest do
 
     {:ok, transaction} =
       Transaction.sale(%{
-        amount: "100.00",
+        amount: "107.00",
         payment_method_nonce: Nonces.transactable(),
         line_items: line_items
       })

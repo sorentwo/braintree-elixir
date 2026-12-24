@@ -1,0 +1,89 @@
+Not recorded. Written by hand because the sandbox account does not support this request.
+
+>>> POST merchant_accounts/create_via_api
+<?xml version="1.0" encoding="UTF-8" ?>
+<merchant-account>
+<business>
+<address>
+<locality>Chicago</locality>
+<postal-code>60622</postal-code>
+<region>IL</region>
+<street-address>111 Main St</street-address>
+</address>
+<dba-name>Jane&apos;s Ladders</dba-name>
+<legal-name>Jane&apos;s Ladders</legal-name>
+<tax-id>98-7654321</tax-id>
+</business>
+<funding>
+<account-number>1123581321</account-number>
+<descriptor>Blue Ladders</descriptor>
+<destination>bank</destination>
+<email>funding@blueladders.com</email>
+<mobile-phone>5555555555</mobile-phone>
+<routing-number>071101307</routing-number>
+</funding>
+<id>ladders_store_1</id>
+<individual>
+<address>
+<locality>Chicago</locality>
+<postal-code>60622</postal-code>
+<region>IL</region>
+<street-address>111 Main St</street-address>
+</address>
+<date-of-birth>1981-11-19</date-of-birth>
+<email>jane@14ladders.com</email>
+<first-name>Jane</first-name>
+<last-name>Doe</last-name>
+<phone>5553334444</phone>
+<ssn>456-45-4567</ssn>
+</individual>
+<master-merchant-account-id>master_merchant</master-merchant-account-id>
+<tos-accepted>true</tos-accepted>
+</merchant-account>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<merchant-account>
+  <id>ladders_store_1</id>
+  <status>pending</status>
+  <currency-iso-code>USD</currency-iso-code>
+  <default type="boolean">false</default>
+  <master-merchant-account>
+    <id>master_merchant</id>
+    <status>active</status>
+    <currency-iso-code>USD</currency-iso-code>
+    <default type="boolean">true</default>
+  </master-merchant-account>
+  <individual>
+    <first-name>Jane</first-name>
+    <last-name>Doe</last-name>
+    <email>jane@14ladders.com</email>
+    <phone>5553334444</phone>
+    <date-of-birth>1981-11-19</date-of-birth>
+    <ssn-last-4>4567</ssn-last-4>
+    <address>
+      <street-address>111 Main St</street-address>
+      <locality>Chicago</locality>
+      <region>IL</region>
+      <postal-code>60622</postal-code>
+    </address>
+  </individual>
+  <business>
+    <legal-name>Jane's Ladders</legal-name>
+    <dba-name>Jane's Ladders</dba-name>
+    <tax-id>98-7654321</tax-id>
+    <address>
+      <street-address>111 Main St</street-address>
+      <locality>Chicago</locality>
+      <region>IL</region>
+      <postal-code>60622</postal-code>
+    </address>
+  </business>
+  <funding>
+    <descriptor>Blue Ladders</descriptor>
+    <destination>bank</destination>
+    <email>funding@blueladders.com</email>
+    <mobile-phone>5555555555</mobile-phone>
+    <routing-number>071101307</routing-number>
+    <account-number-last-4>1321</account-number-last-4>
+  </funding>
+</merchant-account>

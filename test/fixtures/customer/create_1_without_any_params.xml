@@ -1,0 +1,28 @@
+>>> POST customers
+<?xml version="1.0" encoding="UTF-8" ?>
+<customer>
+
+</customer>
+<<< 201
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <id>13265334646</id>
+  <merchant-id>merchant_id</merchant-id>
+  <first-name nil="true"/>
+  <last-name nil="true"/>
+  <company nil="true"/>
+  <email nil="true"/>
+  <phone nil="true"/>
+  <international-phone>
+    <country-code nil="true"/>
+    <national-number nil="true"/>
+  </international-phone>
+  <fax nil="true"/>
+  <website nil="true"/>
+  <created-at type="datetime">2026-12-24T12:03:37Z</created-at>
+  <updated-at type="datetime">2026-12-24T12:03:37Z</updated-at>
+  <custom-fields/>
+  <global-id>Y3VzdG9tZXJfMTMyNjUzMzQ2NDY</global-id>
+  <credit-cards type="array"/>
+  <addresses type="array"/>
+</customer>

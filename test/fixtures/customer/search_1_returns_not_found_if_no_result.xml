@@ -1,0 +1,13 @@
+>>> POST customers/advanced_search_ids
+<?xml version="1.0" encoding="UTF-8" ?>
+<search>
+<first-name>
+<is>Mickael</is>
+</first-name>
+</search>
+<<< 200
+<search-results>
+  <page-size type="integer">50</page-size>
+  <ids type="array">
+  </ids>
+</search-results>

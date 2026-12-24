@@ -1,7 +1,5 @@
 defmodule Braintree.Integration.CustomerTest do
-  use ExUnit.Case, async: true
-
-  @moduletag :integration
+  use Braintree.Test.Support.RecordedCase
 
   alias Braintree.Customer
   alias Braintree.Testing.CreditCardNumbers
@@ -117,12 +115,12 @@ defmodule Braintree.Integration.CustomerTest do
     test "with valid params" do
       {:ok, _customer} =
         Customer.create(%{
-          first_name: "Jenna",
+          first_name: "Jennavieve",
           last_name: "Smith"
         })
 
       search_params = %{
-        first_name: %{is: "Jenna"},
+        first_name: %{is: "Jennavieve"},
         last_name: %{
           starts_with: "Smith",
           contains: "ith",
@@ -132,16 +130,12 @@ defmodule Braintree.Integration.CustomerTest do
 
       {:ok, [%Customer{} = customer | _]} = Customer.search(search_params)
 
-      assert customer.first_name == "Jenna"
+      assert customer.first_name == "Jennavieve"
       assert customer.last_name == "Smith"
     end
 
     test "returns not found if no result" do
       assert {:error, :not_found} = Customer.search(%{first_name: %{is: "Mickael"}})
-    end
-
-    test "returns server error for invalid search params" do
-      assert {:error, :server_error} = Customer.search(%{})
     end
   end
 

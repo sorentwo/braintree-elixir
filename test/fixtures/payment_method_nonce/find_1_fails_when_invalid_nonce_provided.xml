@@ -1,0 +1,3 @@
+>>> GET payment_method_nonces/bogus
+
+<<< 404
