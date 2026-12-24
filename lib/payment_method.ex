@@ -3,7 +3,8 @@ defmodule Braintree.PaymentMethod do
   Create, update, find and delete payment methods.
 
   Functions return a struct for the type of payment method, such as `Braintree.CreditCard` or
-  `Braintree.PaypalAccount`. See `t:t/0` for all of the possible types.
+  `Braintree.PaypalAccount`. See `t:t/0` for all of the possible types. Types without a dedicated
+  struct are returned as a `Braintree.UnknownPaymentMethod`.
   """
 
   alias Braintree.{
@@ -12,6 +13,7 @@ defmodule Braintree.PaymentMethod do
     CreditCard,
     HTTP,
     PaypalAccount,
+    UnknownPaymentMethod,
     UsBankAccount,
     VenmoAccount
   }
@@ -21,6 +23,7 @@ defmodule Braintree.PaymentMethod do
           | ApplePayCard.t()
           | CreditCard.t()
           | PaypalAccount.t()
+          | UnknownPaymentMethod.t()
           | UsBankAccount.t()
           | VenmoAccount.t()
 
@@ -136,5 +139,14 @@ defmodule Braintree.PaymentMethod do
 
   defp new(%{"venmo_account" => venmo_account}) do
     VenmoAccount.new(venmo_account)
+  end
+
+  # Raising for an unknown type would hide that the request succeeded
+  defp new(payload) when map_size(payload) == 1 do
+    [{type, details}] = Map.to_list(payload)
+
+    details
+    |> Map.merge(%{"type" => type, "details" => details})
+    |> UnknownPaymentMethod.new()
   end
 end
