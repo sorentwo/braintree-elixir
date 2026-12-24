@@ -26,8 +26,8 @@ defmodule Braintree.Integration.CreditCardVerificationTest do
       assert verification.amount == "45.30"
     end
 
-    test "returns not found" do
-      assert {:error, :not_found} = CreditCardVerification.search(%{customer_id: %{is: "Surly"}})
+    test "returns an empty list" do
+      assert {:ok, []} = CreditCardVerification.search(%{customer_id: %{is: "Surly"}})
     end
   end
 end

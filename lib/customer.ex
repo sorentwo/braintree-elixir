@@ -138,7 +138,7 @@ defmodule Braintree.Customer do
   @doc """
   Search for customers using a map of search parameters.
 
-  Returns `{:error, :not_found}` when nothing matches.
+  Returns `{:ok, []}` when nothing matches.
 
   ## Example
 

@@ -21,7 +21,7 @@ defmodule Braintree.AddOn do
           description: String.t() | nil,
           kind: String.t() | nil,
           name: String.t() | nil,
-          never_expires?: boolean(),
+          never_expires: boolean(),
           number_of_billing_cycles: non_neg_integer() | nil,
           quantity: non_neg_integer()
         }
@@ -32,7 +32,7 @@ defmodule Braintree.AddOn do
             description: nil,
             kind: nil,
             name: nil,
-            never_expires?: false,
+            never_expires: false,
             number_of_billing_cycles: 0,
             quantity: 0
 

@@ -34,7 +34,8 @@ defmodule Braintree.Util do
   def hyphenate(value) when is_binary(value), do: String.replace(value, "_", "-")
 
   @doc """
-  Recursively convert a map of string keys into a map with atom keys.
+  Recursively convert a map of string keys into a map with atom keys, including any maps
+  within lists.
 
   This is intended to prepare responses for conversion into structs. Note that it
   converts any string into an atom, whether it existed or not.
@@ -49,14 +50,20 @@ defmodule Braintree.Util do
 
       iex> Braintree.Util.atomize(%{a: 1, b: %{"c" => 2}})
       %{a: 1, b: %{c: 2}}
+
+      iex> Braintree.Util.atomize(%{"a" => [%{"b" => 1}, "c"]})
+      %{a: [%{b: 1}, "c"]}
   """
   @spec atomize(map()) :: map()
   def atomize(map) when is_map(map) do
-    Enum.into(map, %{}, fn
-      {key, val} when is_atom(key) and is_map(val) -> {key, atomize(val)}
-      {key, val} when is_atom(key) -> {key, val}
-      {key, val} when is_map(val) -> {String.to_atom(key), atomize(val)}
-      {key, val} -> {String.to_atom(key), val}
+    Map.new(map, fn
+      {key, value} when is_atom(key) -> {key, atomize_value(value)}
+      {key, value} -> {String.to_atom(key), atomize_value(value)}
     end)
   end
+
+  defp atomize_value(value) when is_struct(value), do: value
+  defp atomize_value(value) when is_map(value), do: atomize(value)
+  defp atomize_value(value) when is_list(value), do: Enum.map(value, &atomize_value/1)
+  defp atomize_value(value), do: value
 end

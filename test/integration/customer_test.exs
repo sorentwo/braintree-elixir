@@ -134,8 +134,8 @@ defmodule Braintree.Integration.CustomerTest do
       assert customer.last_name == "Smith"
     end
 
-    test "returns not found if no result" do
-      assert {:error, :not_found} = Customer.search(%{first_name: %{is: "Mickael"}})
+    test "returns an empty list if no result" do
+      assert {:ok, []} = Customer.search(%{first_name: %{is: "Mickael"}})
     end
   end
 

@@ -7,7 +7,7 @@ defmodule Braintree.AddOnTest do
     [addon] = AddOn.new([%{"id" => "123"}])
 
     assert addon.amount == 0
-    refute addon.never_expires?
+    refute addon.never_expires
     assert addon.number_of_billing_cycles == 0
     assert addon.quantity == 0
   end

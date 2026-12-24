@@ -49,7 +49,7 @@ defmodule Braintree.CreditCardVerification do
   @doc """
   Search for credit card verifications using a map of search parameters.
 
-  Returns `{:error, :not_found}` when nothing matches.
+  Returns `{:ok, []}` when nothing matches.
 
   ## Example
 

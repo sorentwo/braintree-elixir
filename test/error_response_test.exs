@@ -38,7 +38,9 @@ defmodule Braintree.ErrorResponseTest do
     error_response = ErrorResponse.new(response)
 
     assert error_response.message == "CVV is required."
-    refute error_response.errors == %{}
+
+    assert [%{attribute: "cvv", code: "81706"}] =
+             error_response.errors.customer.credit_card.errors
 
     refute error_response.params == %{}
     assert error_response.params[:customer]

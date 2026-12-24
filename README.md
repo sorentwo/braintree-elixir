@@ -19,17 +19,15 @@ def deps do
 end
 ```
 
-Once that is configured you are all set. Braintree is a library, not an
-application, and HTTP requests are made with [Req][req], which is started
-automatically.
+Once that is configured you are all set. Braintree is a library, not an application, and HTTP
+requests are made with [Req][req], which is started automatically.
 
 [req]: https://hexdocs.pm/req
 
-Within your application you will need to configure the merchant id and
-authorization keys. You do *not* want to put this information in your
-`config.exs` file! Either put it in a `{prod,dev,test}.secret.exs` file which is
-sourced by `config.exs`, or read the values in from the environment in
-`runtime.exs`:
+Within your application you will need to configure the merchant id and authorization keys. You do
+*not* want to put this information in your `config.exs` file! Either put it in a
+`{prod,dev,test}.secret.exs` file which is sourced by `config.exs`, or read the values in from the
+environment in `runtime.exs`:
 
 ```elixir
 config :braintree,
@@ -40,16 +38,15 @@ config :braintree,
   private_key: System.fetch_env!("BRAINTREE_PRIVATE_KEY")
 ```
 
-Furthermore, the environment defaults to `:sandbox`, so you'll want to configure
-it with `:production` in `prod.exs`.
+Furthermore, the environment defaults to `:sandbox`, so you'll want to configure it with
+`:production` in `prod.exs`.
 
-Braintree has certificates that will be used for verification during the HTTP
-request. This library includes them and will use them by default, but if you
-need to override them, you may provide the configuration `:cacertfile` and
-`:sandbox_cacertfile`.
+Braintree has certificates that will be used for verification during the HTTP request. This
+library includes them and will use them by default, but if you need to override them, you may
+provide the configuration `:cacertfile` and `:sandbox_cacertfile`.
 
-You may also pass any of these configuration keys as options to functions that
-perform an API call, in which case they take precedence for that call:
+You may also pass any of these configuration keys as options to functions that perform an API
+call, in which case they take precedence for that call:
 
 ```elixir
 Braintree.Customer.find("customer_id", merchant_id: "other_merchant_id")
@@ -65,18 +62,18 @@ config :braintree, http_options: [receive_timeout: 30_000, connect_options: [tim
 Available timeout options:
 
 - `receive_timeout` - Maximum time to wait when receiving data from the server (default: 30,000ms)
-- `connect_options: [timeout: _]` - Maximum time to wait when establishing a connection (default: 10,000ms)
+- `connect_options: [timeout: _]` - Maximum time to wait when establishing a connection (default:
+  10,000ms)
 
-The older `recv_timeout` and `connect_timeout` names are still supported. Requests aren't retried by
-default because repeating a request may repeat a payment.
+The older `recv_timeout` and `connect_timeout` names are still supported. Requests aren't retried
+by default because repeating a request may repeat a payment.
 
 [opts]: https://hexdocs.pm/req/Req.html#new/1
 
 ## Usage
 
-The online [documentation][doc] for Ruby/Java/Python etc. will give you a
-general idea of the modules and available functionality. Where possible the
-namespacing has been preserved.
+The online [documentation][doc] for Ruby/Java/Python etc. will give you a general idea of the
+modules and available functionality. Where possible the namespacing has been preserved.
 
 The CRUD functions for each action module break down like this:
 

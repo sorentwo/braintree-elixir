@@ -56,7 +56,7 @@ defmodule Braintree.PlanTest do
 
     [addon] = second_plan.add_ons
 
-    assert addon["amount"] == "5.99"
-    assert addon["merchant_id"] == "12345"
+    assert addon.amount == "5.99"
+    assert addon.merchant_id == "12345"
   end
 end

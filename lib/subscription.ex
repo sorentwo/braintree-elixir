@@ -170,7 +170,7 @@ defmodule Braintree.Subscription do
   @doc """
   Search for subscriptions using a map of search parameters.
 
-  Returns `{:error, :not_found}` when nothing matches.
+  Returns `{:ok, []}` when nothing matches.
 
   ## Example
 

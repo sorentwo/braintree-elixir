@@ -12,7 +12,7 @@ defmodule Braintree.Search do
   Perform an advanced search on a resource, using the initializer to convert the results
   into structs.
 
-  Returns `{:error, :not_found}` when nothing matches.
+  Returns `{:ok, []}` when nothing matches.
 
   ## Example
 
@@ -28,10 +28,6 @@ defmodule Braintree.Search do
     with {:ok, payload} <- HTTP.post(resource <> "/advanced_search_ids", %{search: params}, opts) do
       fetch_all_records(payload, resource, initializer, opts)
     end
-  end
-
-  defp fetch_all_records(%{"search_results" => %{"ids" => []}}, _resource, _initializer, _opts) do
-    {:error, :not_found}
   end
 
   defp fetch_all_records(

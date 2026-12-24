@@ -12,8 +12,12 @@ defmodule Braintree.DiscountTest do
         })
 
       assert discount.id == "asdf1234"
-      refute discount.never_expires?
+      refute discount.never_expires
       assert discount.number_of_billing_cycles == 0
+    end
+
+    test "retains whether the discount expires" do
+      assert Discount.new(%{"never_expires" => true}).never_expires
     end
   end
 end

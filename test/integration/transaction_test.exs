@@ -237,6 +237,8 @@ defmodule Braintree.Integration.TransactionTest do
 
     assert found_transaction.status == transaction.status
     assert found_transaction.amount == transaction.amount
+    assert Map.has_key?(transaction.subscription, :billing_period_end_date)
+    assert [%{status: "authorized"} | _] = transaction.status_history
   end
 
   defp create_sale(amount, params \\ %{}) do

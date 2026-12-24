@@ -75,8 +75,8 @@ defmodule Braintree.Integration.SubscriptionTest do
   end
 
   describe "search/1" do
-    test "returns not found if no result" do
-      assert {:error, :not_found} = Subscription.search(%{plan_id: %{is: "invalid-starter"}})
+    test "returns an empty list if no result" do
+      assert {:ok, []} = Subscription.search(%{plan_id: %{is: "invalid-starter"}})
     end
   end
 end
