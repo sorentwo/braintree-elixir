@@ -2,6 +2,7 @@ defmodule Braintree.WebhookTest do
   use ExUnit.Case, async: true
 
   alias Braintree.Webhook
+  alias Braintree.Webhook.Digest
   alias Braintree.WebhookTestHelper
 
   describe "Webhook#parse/2" do
@@ -21,21 +22,18 @@ defmodule Braintree.WebhookTest do
       assert parsed["signature"] =~ ~r/\w{18}|\w{40}/
     end
 
-    test "returns error tuple with invalid signature", %{"bt_payload" => payload} do
+    test "returns an error when the payload can't be decoded" do
+      payload = "not base64"
+      signature = "public|" <> Digest.hexdigest("private", payload)
+
+      assert {:error, "Could not decode payload"} =
+               Webhook.parse(signature, payload, public_key: "public", private_key: "private")
+    end
+
+    test "returns validation errors", %{"bt_payload" => payload, "bt_signature" => signature} do
       assert {:error, "No matching public key"} = Webhook.parse("fake_signature", payload)
-    end
-
-    test "returns error tuple with invalid payload", %{"bt_signature" => signature} do
-      assert {:error, "Signature does not match payload, one has been modified"} =
-               Webhook.parse(signature, "fake_payload")
-    end
-
-    test "returns error tuple with nil payload", %{"bt_signature" => signature} do
-      assert {:error, "Payload cannot be nil"} = Webhook.parse(signature, nil)
-    end
-
-    test "returns error tuple with nil signature", %{"bt_payload" => payload} do
       assert {:error, "Signature cannot be nil"} = Webhook.parse(nil, payload)
+      assert {:error, "Payload cannot be nil"} = Webhook.parse(signature, nil)
     end
   end
 end

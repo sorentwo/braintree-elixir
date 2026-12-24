@@ -9,91 +9,51 @@ defmodule Braintree.XML.EncoderTest do
 
   describe "dump/1" do
     test "with content" do
-      assert [xml_tag | nodes] =
-               %{company: "Soren", first_name: "Parker"}
-               |> dump()
-               |> String.split("\n")
-
-      # Order isn't guaranteed when iterating on a map.
-      assert xml_tag == @xml_tag
-      assert ~s|<company>Soren</company>| in nodes
-      assert ~s|<first-name>Parker</first-name>| in nodes
+      assert_xml(%{first_name: "Parker", company: "Soren"}, """
+      <company>Soren</company>
+      <first-name>Parker</first-name>
+      """)
     end
 
-    test "with children" do
-      assert [xml_tag | nodes] =
-               %{company: "Soren", nested: %{name: "Parker"}}
-               |> dump()
-               |> String.split("\n")
-
-      assert xml_tag == @xml_tag
-
-      assert nodes == ~w[<company>Soren</company> <nested> <name>Parker</name> </nested>] or
-               nodes == ~w[<nested> <name>Parker</name> </nested> <company>Soren</company>]
-
-      assert [xml_tag | nodes] =
-               %{company: "Soren", nested: [%{name: "Parker"}, %{name: "Shannon"}]}
-               |> dump()
-               |> String.split("\n")
-
-      assert xml_tag == @xml_tag
-
-      assert nodes in [
-               [
-                 "<company>Soren</company>",
-                 ~s|<nested type="array">|,
-                 "<item>",
-                 "<name>Parker</name>",
-                 "</item>",
-                 "<item>",
-                 "<name>Shannon</name>",
-                 "</item>",
-                 "</nested>"
-               ],
-               [
-                 ~s|<nested type="array">|,
-                 "<item>",
-                 "<name>Parker</name>",
-                 "</item>",
-                 "<item>",
-                 "<name>Shannon</name>",
-                 "</item>",
-                 "</nested>",
-                 "<company>Soren</company>"
-               ]
-             ]
-
-      assert [xml_tag | nodes] =
-               %{company: "Soren", pets: ["cat", "dog"]}
-               |> dump()
-               |> String.split("\n")
-
-      assert xml_tag == @xml_tag
-
-      assert nodes in [
-               [
-                 "<company>Soren</company>",
-                 ~s|<pets type="array">|,
-                 "<item>",
-                 "cat",
-                 "</item>",
-                 "<item>",
-                 "dog",
-                 "</item>",
-                 "</pets>"
-               ],
-               [
-                 ~s|<pets type="array">|,
-                 "<item>",
-                 "cat",
-                 "</item>",
-                 "<item>",
-                 "dog",
-                 "</item>",
-                 "</pets>",
-                 "<company>Soren</company>"
-               ]
-             ]
+    test "with a nested map" do
+      assert_xml(%{company: "Soren", nested: %{name: "Parker"}}, """
+      <company>Soren</company>
+      <nested>
+      <name>Parker</name>
+      </nested>
+      """)
     end
+
+    test "with a list of maps" do
+      assert_xml(%{company: "Soren", nested: [%{name: "Parker"}, %{name: "Shannon"}]}, """
+      <company>Soren</company>
+      <nested type="array">
+      <item>
+      <name>Parker</name>
+      </item>
+      <item>
+      <name>Shannon</name>
+      </item>
+      </nested>
+      """)
+    end
+
+    test "with a list of values" do
+      assert_xml(%{company: "Soren", pets: ["cat", "dog"]}, """
+      <company>Soren</company>
+      <pets type="array">
+      <item>
+      cat
+      </item>
+      <item>
+      dog
+      </item>
+      </pets>
+      """)
+    end
+  end
+
+  defp assert_xml(params, expected) do
+    assert dump(params) == @xml_tag <> "\n" <> String.trim_trailing(expected)
   end
 end

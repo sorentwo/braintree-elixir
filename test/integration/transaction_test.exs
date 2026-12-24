@@ -167,6 +167,7 @@ defmodule Braintree.Integration.TransactionTest do
     {:ok, settled_transaction} = Transaction.submit_for_settlement(transaction.id, %{})
 
     assert settled_transaction.status == "submitted_for_settlement"
+    assert settled_transaction.amount == transaction.amount
   end
 
   test "submit_for_settlement/2 fails if transaction is already settling" do
@@ -180,20 +181,6 @@ defmodule Braintree.Integration.TransactionTest do
     {:error, error} = Transaction.submit_for_settlement(transaction.id, %{})
 
     assert error.message =~ "Cannot submit for settlement unless status is authorized."
-  end
-
-  test "submit_for_settlement/2 by default will settle the amount charged" do
-    amount_charged = "116.00"
-
-    {:ok, transaction} =
-      Transaction.sale(%{
-        amount: amount_charged,
-        payment_method_nonce: Nonces.transactable()
-      })
-
-    {:ok, settled_transaction} = Transaction.submit_for_settlement(transaction.id, %{})
-
-    assert settled_transaction.amount == amount_charged
   end
 
   test "submit_for_settlement/2 can be used for partial settlement" do
