@@ -48,6 +48,7 @@ defmodule Braintree.HTTP do
     403 => :forbidden,
     404 => :not_found,
     406 => :not_acceptable,
+    408 => :request_timeout,
     422 => :unprocessable_entity,
     426 => :upgrade_required,
     429 => :too_many_requests,
@@ -106,7 +107,7 @@ defmodule Braintree.HTTP do
       {:ok, %{status: code, body: body}} when code in 200..299 ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, code)
-        {:ok, decode_body(body)}
+        decode_body(body)
 
       {:ok, %{status: code}} when code in 300..399 ->
         duration = System.monotonic_time() - start_time
@@ -124,7 +125,7 @@ defmodule Braintree.HTTP do
           |> resolve_error_response()
         }
 
-      {:ok, %{status: code}} when code in 400..504 ->
+      {:ok, %{status: code}} ->
         duration = System.monotonic_time() - start_time
         emit_stop(duration, method, path, code)
         {:error, code_to_reason(code)}
@@ -181,15 +182,19 @@ defmodule Braintree.HTTP do
   def encode_body(body), do: Encoder.dump(body)
 
   @doc false
-  @spec decode_body(binary) :: map
+  @spec decode_body(binary) :: {:ok, map} | {:error, :invalid_response}
   def decode_body(body) do
-    body
-    |> :zlib.gunzip()
-    |> String.trim()
-    |> Decoder.load()
-  rescue
-    ErlangError -> Logger.error("unprocessable response")
+    {:ok, body |> decompress() |> String.trim() |> Decoder.load()}
+  catch
+    # The xml parser exits when a document is malformed
+    kind, _reason when kind in [:error, :exit] ->
+      Logger.error("unprocessable response")
+
+      {:error, :invalid_response}
   end
+
+  defp decompress(<<0x1F, 0x8B, _rest::binary>> = body), do: :zlib.gunzip(body)
+  defp decompress(body), do: body
 
   @doc false
   @spec build_headers(Keyword.t()) :: [tuple]
@@ -263,11 +268,13 @@ defmodule Braintree.HTTP do
     def code_to_reason(unquote(code)), do: unquote(status)
   end
 
-  defp resolve_error_response(%{"api_error_response" => api_error_response}) do
+  def code_to_reason(_code), do: :unexpected_status
+
+  defp resolve_error_response({:ok, %{"api_error_response" => api_error_response}}) do
     Error.new(api_error_response)
   end
 
-  defp resolve_error_response(%{"unprocessable_entity" => _}) do
+  defp resolve_error_response(_response) do
     Error.new(%{message: "Unprocessable Entity"})
   end
 

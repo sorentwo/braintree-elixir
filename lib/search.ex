@@ -34,35 +34,33 @@ defmodule Braintree.Search do
          initializer,
          opts
        ) do
-    records =
-      ids
-      |> Enum.chunk_every(page_size)
-      |> Enum.flat_map(fn ids_chunk ->
-        fetch_records_chunk(ids_chunk, resource, initializer, opts)
-      end)
+    ids
+    |> Enum.chunk_every(page_size)
+    |> Enum.reduce_while({:ok, []}, fn ids_chunk, {:ok, pages} ->
+      case fetch_records_chunk(ids_chunk, resource, initializer, opts) do
+        {:ok, records} -> {:cont, {:ok, [records | pages]}}
+        {:error, _reason} = error -> {:halt, error}
+      end
+    end)
+    |> case do
+      {:ok, pages} -> {:ok, pages |> Enum.reverse() |> Enum.concat()}
+      error -> error
+    end
+  end
 
-    {:ok, records}
+  defp fetch_records_chunk(ids, resource, initializer, opts) do
+    search_params = %{search: %{ids: ids}}
+
+    with {:ok, payload} <- HTTP.post(resource <> "/advanced_search", search_params, opts) do
+      {:ok, payload |> Map.fetch!(response_key(resource)) |> initializer.()}
+    end
   end
 
   # Credit card verifications and transactions are an odd case because path to endpoints is
   # different from the object name in the XML.
-  defp fetch_records_chunk(ids, resource, initializer, opts)
-       when is_list(ids) and resource in ~w(verifications transactions) do
-    search_params = %{search: %{ids: ids}}
-    key_name = "credit_card_#{resource}"
-
-    with {:ok, %{^key_name => data}} <-
-           HTTP.post(resource <> "/advanced_search", search_params, opts) do
-      initializer.(data)
-    end
+  defp response_key(resource) when resource in ~w(verifications transactions) do
+    "credit_card_#{resource}"
   end
 
-  defp fetch_records_chunk(ids, resource, initializer, opts) when is_list(ids) do
-    search_params = %{search: %{ids: ids}}
-
-    with {:ok, %{^resource => data}} <-
-           HTTP.post(resource <> "/advanced_search", search_params, opts) do
-      initializer.(data)
-    end
-  end
+  defp response_key(resource), do: resource
 end

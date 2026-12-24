@@ -171,14 +171,14 @@ application's tests, without a sandbox account or a local server. Route requests
 config :braintree, http_options: [plug: {Req.Test, MyApp.Braintree}]
 ```
 
-Then define the response within a test. Braintree responses are gzipped XML, so stubs must be as well:
+Then define the XML response within a test:
 
 ```elixir
 test "finding a customer" do
   Req.Test.stub(MyApp.Braintree, fn conn ->
     xml = "<customer><id>123</id><company>Soren</company></customer>"
 
-    Plug.Conn.send_resp(conn, 200, :zlib.gzip(xml))
+    Plug.Conn.send_resp(conn, 200, xml)
   end)
 
   assert {:ok, %{company: "Soren"}} = Braintree.Customer.find("123")

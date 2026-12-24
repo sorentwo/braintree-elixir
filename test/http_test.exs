@@ -4,7 +4,7 @@ defmodule Braintree.HTTPTest do
   import Braintree.ServerHelper
   import ExUnit.CaptureLog
 
-  alias Braintree.HTTP
+  alias Braintree.{ErrorResponse, HTTP}
 
   defmodule Handler do
     def attach do
@@ -55,12 +55,12 @@ defmodule Braintree.HTTPTest do
     xml =
       compress(~s|<?xml version="1.0" encoding="UTF-8" ?>\n<company><name>Soren</name></company>|)
 
-    assert HTTP.decode_body(xml) == %{"company" => %{"name" => "Soren"}}
+    assert HTTP.decode_body(xml) == {:ok, %{"company" => %{"name" => "Soren"}}}
   end
 
   test "decode_body/1 safely handles empty responses" do
-    assert HTTP.decode_body(compress("")) == %{}
-    assert HTTP.decode_body(compress(" ")) == %{}
+    assert HTTP.decode_body(compress("")) == {:ok, %{}}
+    assert HTTP.decode_body(compress(" ")) == {:ok, %{}}
   end
 
   test "decode_body/1 logs unhandled errors" do
@@ -139,6 +139,54 @@ defmodule Braintree.HTTPTest do
       Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, 401, ""))
 
       assert {:error, :unauthorized} = HTTP.request(:get, "customers")
+    end
+
+    test "returns an error for any unsuccessful status" do
+      for {status, reason} <- [
+            {408, :request_timeout},
+            {418, :unexpected_status},
+            {505, :unexpected_status},
+            {520, :unexpected_status}
+          ] do
+        Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, status, ""))
+
+        assert {:error, reason} == HTTP.request(:post, "transactions")
+      end
+    end
+
+    test "decodes responses that aren't compressed" do
+      Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, 200, "<company><name>Soren</name></company>"))
+
+      assert {:ok, %{"company" => %{"name" => "Soren"}}} = HTTP.request(:get, "company")
+    end
+
+    test "returns an empty map for an empty response" do
+      Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, 200, ""))
+
+      assert {:ok, %{}} == HTTP.request(:delete, "customers/123")
+    end
+
+    test "returns an error for successful responses that can't be decoded" do
+      truncated = binary_part(compress("<company><name>Soren</name></company>"), 0, 20)
+
+      for body <- ["not xml", "<company><name>", compress("not xml"), truncated] do
+        Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, 201, body))
+
+        assert capture_log(fn ->
+                 assert {:error, :invalid_response} == HTTP.request(:post, "transactions")
+               end) =~ "unprocessable response"
+      end
+    end
+
+    test "returns an error response for a 422 that can't be decoded" do
+      for body <- ["", "not xml", compress("<other>value</other>")] do
+        Req.Test.stub(HTTP, &Plug.Conn.send_resp(&1, 422, body))
+
+        capture_log(fn ->
+          assert {:error, %ErrorResponse{message: "Unprocessable Entity"}} =
+                   HTTP.request(:post, "transactions")
+        end)
+      end
     end
   end
 
