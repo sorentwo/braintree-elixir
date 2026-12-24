@@ -1,7 +1,7 @@
 defmodule Braintree.Mixfile do
   use Mix.Project
 
-  @version "0.17.0"
+  @version "1.0.0"
   @source_url "https://github.com/sorentwo/braintree-elixir"
 
   def project do
@@ -78,7 +78,8 @@ defmodule Braintree.Mixfile do
         "guides/testing.md",
         "CHANGELOG.md": [title: "Changelog"]
       ],
-      groups_for_modules: groups_for_modules()
+      groups_for_modules: groups_for_modules(),
+      skip_undefined_reference_warnings_on: ["CHANGELOG.md"]
     ]
   end
 
@@ -97,6 +98,7 @@ defmodule Braintree.Mixfile do
         Braintree.PaymentMethod,
         Braintree.PaymentMethodNonce,
         Braintree.PaypalAccount,
+        Braintree.UnknownPaymentMethod,
         Braintree.UsBankAccount,
         Braintree.VenmoAccount
       ],
