@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.TransactionLineItemTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.Testing.Nonces
   alias Braintree.{Transaction, TransactionLineItem}

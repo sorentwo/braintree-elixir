@@ -1,4 +1,4 @@
-defmodule Braintree.Test.Support.WebhookTestHelper do
+defmodule Braintree.WebhookTestHelper do
   @moduledoc false
 
   alias Braintree.Webhook.Digest

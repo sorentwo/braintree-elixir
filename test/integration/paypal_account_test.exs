@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.PaypalAccountTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.{Customer, PaymentMethod, PaypalAccount}
   alias Braintree.Testing.Nonces

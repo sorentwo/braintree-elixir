@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.TransactionTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.Testing.{CreditCardNumbers, Nonces, TestTransaction}
   alias Braintree.Transaction

@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.DiscountTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.Discount
 

@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.SettlementBatchSummaryTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.SettlementBatchSummary, as: Summary
 

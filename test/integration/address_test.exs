@@ -1,5 +1,5 @@
 defmodule Braintree.Integration.AddressTest do
-  use Braintree.Test.Support.RecordedCase
+  use Braintree.RecordedCase, async: true
 
   alias Braintree.Address
 

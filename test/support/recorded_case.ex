@@ -1,4 +1,4 @@
-defmodule Braintree.Test.Support.RecordedCase do
+defmodule Braintree.RecordedCase do
   @moduledoc false
 
   use ExUnit.CaseTemplate
@@ -11,11 +11,10 @@ defmodule Braintree.Test.Support.RecordedCase do
     Req.Test.verify_on_exit!()
 
     for exchange <- load_exchanges(context) do
-      Req.Test.expect(__MODULE__, &respond(&1, exchange))
+      Req.Test.expect(Braintree.HTTP, &respond(&1, exchange))
     end
 
-    Braintree.put_env(:http_options, plug: {Req.Test, __MODULE__})
-    on_exit(fn -> Application.delete_env(:braintree, :http_options) end)
+    :ok
   end
 
   defp load_exchanges(context) do

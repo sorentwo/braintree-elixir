@@ -1,4 +1,4 @@
-defmodule Braintree.Test.Support.ServerHelper do
+defmodule Braintree.ServerHelper do
   @moduledoc false
 
   @behaviour Plug

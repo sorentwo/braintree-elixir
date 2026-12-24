@@ -165,7 +165,7 @@ defmodule Braintree.HTTP do
     environment = opts |> get_lazy_env(:environment) |> maybe_to_atom()
     merchant_id = get_lazy_env(opts, :merchant_id)
 
-    Keyword.fetch!(endpoints(), environment) <> merchant_id <> "/" <> path
+    Keyword.fetch!(endpoints(opts), environment) <> merchant_id <> "/" <> path
   end
 
   # Ids are interpolated into paths as is, and may contain characters that aren't valid in a url.
@@ -218,8 +218,8 @@ defmodule Braintree.HTTP do
   def build_options(opts) do
     # The hackney names for timeouts are still supported for backward compatibility
     {timeouts, http_options} =
-      :http_options
-      |> Braintree.get_env([])
+      opts
+      |> get_lazy_env(:http_options, [])
       |> Keyword.split([:recv_timeout, :connect_timeout])
 
     {connect_options, http_options} = Keyword.pop(http_options, :connect_options, [])
@@ -271,13 +271,12 @@ defmodule Braintree.HTTP do
     Error.new(%{message: "Unprocessable Entity"})
   end
 
-  defp endpoints do
-    [production: @production_endpoint <> "merchants/", sandbox: sandbox_endpoint()]
+  defp endpoints(opts) do
+    [production: @production_endpoint <> "merchants/", sandbox: sandbox_endpoint(opts)]
   end
 
-  defp sandbox_endpoint do
-    endpoint =
-      Application.get_env(:braintree, :sandbox_endpoint, @sandbox_endpoint <> "merchants/")
+  defp sandbox_endpoint(opts) do
+    endpoint = get_lazy_env(opts, :sandbox_endpoint, @sandbox_endpoint <> "merchants/")
 
     if endpoint =~ "://", do: endpoint, else: "http://" <> endpoint
   end
