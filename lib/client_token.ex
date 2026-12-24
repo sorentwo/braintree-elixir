@@ -27,7 +27,7 @@ defmodule Braintree.ClientToken do
 
       {:ok, token} = Braintree.ClientToken.generate(%{version: 3})
   """
-  @spec generate(map, Keyword.t()) :: {:ok, binary} | HTTP.error()
+  @spec generate(map(), Keyword.t()) :: {:ok, String.t()} | HTTP.error()
   def generate(params \\ %{}, opts \\ []) when is_map(params) do
     params = %{client_token: with_version(params)}
 

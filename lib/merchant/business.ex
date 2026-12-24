@@ -11,10 +11,10 @@ defmodule Braintree.Merchant.Business do
   alias Braintree.Address
 
   @type t :: %__MODULE__{
-          address: Address.t(),
-          legal_name: String.t(),
-          dba_name: String.t(),
-          tax_id: String.t()
+          address: Address.t() | map(),
+          legal_name: String.t() | nil,
+          dba_name: String.t() | nil,
+          tax_id: String.t() | nil
         }
 
   defstruct address: %Address{},

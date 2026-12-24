@@ -13,10 +13,10 @@ defmodule Braintree.ErrorResponse do
   use Braintree.Construction
 
   @type t :: %__MODULE__{
-          errors: map,
+          errors: map(),
           message: String.t(),
-          params: map,
-          transaction: map
+          params: map(),
+          transaction: map()
         }
 
   defstruct errors: %{},

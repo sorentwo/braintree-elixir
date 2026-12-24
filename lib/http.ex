@@ -23,12 +23,9 @@ defmodule Braintree.HTTP do
   alias Braintree.ErrorResponse, as: Error
   alias Braintree.XML.{Decoder, Encoder}
 
-  @type error ::
-          {:error, atom}
-          | {:error, Error.t()}
-          | {:error, binary}
+  @type error :: {:error, atom() | tuple() | Error.t()}
 
-  @type response :: {:ok, map} | error
+  @type response :: {:ok, map() | String.t()} | error()
 
   @production_endpoint "https://api.braintreegateway.com/"
   @cacertfile "/certs/api_braintreegateway_com.ca.crt"
@@ -74,7 +71,7 @@ defmodule Braintree.HTTP do
         end
       end
   """
-  @spec request(atom, binary, binary | map, Keyword.t()) :: response
+  @spec request(atom(), String.t(), String.t() | map(), Keyword.t()) :: response()
   def request(method, path, body \\ %{}, opts \\ []) do
     emit_start(method, path)
 
@@ -138,9 +135,9 @@ defmodule Braintree.HTTP do
   end
 
   for method <- ~w(get delete post put)a do
-    @spec unquote(method)(binary) :: response
-    @spec unquote(method)(binary, map | list) :: response
-    @spec unquote(method)(binary, map, list) :: response
+    @spec unquote(method)(String.t()) :: response()
+    @spec unquote(method)(String.t(), map() | Keyword.t()) :: response()
+    @spec unquote(method)(String.t(), map(), Keyword.t()) :: response()
     def unquote(method)(path) do
       request(unquote(method), path, %{}, [])
     end
@@ -161,7 +158,7 @@ defmodule Braintree.HTTP do
   ## Helper Functions
 
   @doc false
-  @spec build_url(binary, Keyword.t()) :: binary
+  @spec build_url(String.t(), Keyword.t()) :: String.t()
   def build_url(path, opts) do
     environment = opts |> get_lazy_env(:environment) |> maybe_to_atom()
     merchant_id = get_lazy_env(opts, :merchant_id)
@@ -177,12 +174,12 @@ defmodule Braintree.HTTP do
   defp maybe_to_atom(value) when is_atom(value), do: value
 
   @doc false
-  @spec encode_body(binary | map) :: binary
+  @spec encode_body(String.t() | map()) :: String.t()
   def encode_body(body) when body == "" or body == %{}, do: ""
   def encode_body(body), do: Encoder.dump(body)
 
   @doc false
-  @spec decode_body(binary) :: {:ok, map} | {:error, :invalid_response}
+  @spec decode_body(binary()) :: {:ok, map()} | {:error, :invalid_response}
   def decode_body(body) do
     {:ok, body |> decompress() |> String.trim() |> Decoder.load()}
   catch
@@ -197,7 +194,7 @@ defmodule Braintree.HTTP do
   defp decompress(body), do: body
 
   @doc false
-  @spec build_headers(Keyword.t()) :: [tuple]
+  @spec build_headers(Keyword.t()) :: [{String.t(), String.t()}]
   def build_headers(opts) do
     auth_header =
       case get_lazy_env(opts, :access_token, :none) do
@@ -261,7 +258,7 @@ defmodule Braintree.HTTP do
   end
 
   @doc false
-  @spec code_to_reason(integer) :: atom
+  @spec code_to_reason(integer()) :: atom()
   def code_to_reason(integer)
 
   for {code, status} <- @statuses do

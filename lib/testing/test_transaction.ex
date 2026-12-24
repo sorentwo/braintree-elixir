@@ -5,7 +5,6 @@ defmodule Braintree.Testing.TestTransaction do
   Transition to settled, settlement_confirmed, or settlement_declined states.
   """
 
-  alias Braintree.ErrorResponse, as: Error
   alias Braintree.HTTP
   alias Braintree.Transaction
 
@@ -19,7 +18,7 @@ defmodule Braintree.Testing.TestTransaction do
 
       transaction.status # "settled"
   """
-  @spec settle(String.t()) :: {:ok, any} | {:error, Error.t()}
+  @spec settle(String.t()) :: {:ok, Transaction.t()} | HTTP.error()
   def settle(transaction_id) do
     path = "transactions/#{transaction_id}/settle"
 
@@ -36,7 +35,7 @@ defmodule Braintree.Testing.TestTransaction do
 
       transaction.status # "settlement_confirmed"
   """
-  @spec settlement_confirm(String.t()) :: {:ok, any} | {:error, Error.t()}
+  @spec settlement_confirm(String.t()) :: {:ok, Transaction.t()} | HTTP.error()
   def settlement_confirm(transaction_id) do
     path = "transactions/#{transaction_id}/settlement_confirm"
 
@@ -53,7 +52,7 @@ defmodule Braintree.Testing.TestTransaction do
 
       transaction.status # "settlement_declined"
   """
-  @spec settlement_decline(String.t()) :: {:ok, any} | {:error, Error.t()}
+  @spec settlement_decline(String.t()) :: {:ok, Transaction.t()} | HTTP.error()
   def settlement_decline(transaction_id) do
     path = "transactions/#{transaction_id}/settlement_decline"
 

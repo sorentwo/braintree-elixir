@@ -3,7 +3,7 @@ defmodule Braintree.XML.Encoder do
   XML encoding tailored to dumping Braintree compatible params.
   """
 
-  @type xml :: binary
+  @type xml :: binary()
 
   import Braintree.Util, only: [hyphenate: 1]
   import Braintree.XML.Entity, only: [encode: 1]
@@ -21,7 +21,7 @@ defmodule Braintree.XML.Encoder do
       iex> Braintree.XML.Encoder.dump(%{a: %{b: "<tag>"}})
       ~s|<?xml version="1.0" encoding="UTF-8" ?>\n<a>\n<b>&lt;tag&gt;</b>\n</a>|
   """
-  @spec dump(map) :: xml
+  @spec dump(map()) :: xml()
   def dump(map) do
     generated =
       map

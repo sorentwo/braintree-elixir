@@ -9,7 +9,7 @@ defmodule Braintree.Webhook do
   Return a map containing the payload and signature from the braintree webhook event.
   """
   @spec parse(String.t() | nil, String.t() | nil, Keyword.t()) ::
-          {:ok, map} | {:error, String.t()}
+          {:ok, map()} | {:error, String.t()}
   def parse(signature, payload, opts \\ [])
   def parse(nil, _payload, _opts), do: {:error, "Signature cannot be nil"}
   def parse(_sig, nil, _opts), do: {:error, "Payload cannot be nil"}

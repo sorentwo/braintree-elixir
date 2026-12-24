@@ -14,56 +14,56 @@ defmodule Braintree.Transaction do
 
   @type t :: %__MODULE__{
           add_ons: [AddOn.t()],
-          additional_processor_response: String.t(),
+          additional_processor_response: String.t() | nil,
           amount: String.t(),
-          android_pay_card: map,
-          apple_pay: map,
-          avs_error_response_code: String.t(),
-          avs_postal_code_response_code: String.t(),
-          avs_street_address_response_code: String.t(),
-          billing: map,
-          channel: String.t(),
-          coinbase_details: String.t(),
-          created_at: String.t(),
-          credit_card: map,
-          currency_iso_code: String.t(),
-          custom_fields: map,
-          customer: map,
-          cvv_response_code: String.t(),
-          descriptor: map,
-          disbursement_details: map,
-          discounts: [any],
-          disputes: [any],
-          escrow_status: String.t(),
-          gateway_rejection_reason: String.t(),
-          id: String.t(),
-          merchant_account_id: String.t(),
-          order_id: String.t(),
-          payment_instrument_type: String.t(),
-          paypal: map,
-          plan_id: String.t(),
-          processor_authorization_code: String.t(),
-          processor_response_code: String.t(),
-          processor_response_text: String.t(),
-          processor_settlement_response_code: String.t(),
-          processor_settlement_response_text: String.t(),
-          purchase_order_number: String.t(),
-          recurring: String.t(),
-          refund_ids: String.t(),
-          refunded_transaction_id: String.t(),
-          risk_data: String.t(),
-          service_fee_amount: number,
-          settlement_batch_id: String.t(),
-          shipping: map,
-          status: String.t(),
-          status_history: String.t(),
-          subscription_details: map,
-          subscription_id: String.t(),
-          tax_amount: number,
-          tax_exempt: boolean,
-          type: String.t(),
-          updated_at: String.t(),
-          voice_referral_number: String.t()
+          android_pay_card: map() | nil,
+          apple_pay: map() | nil,
+          avs_error_response_code: String.t() | nil,
+          avs_postal_code_response_code: String.t() | nil,
+          avs_street_address_response_code: String.t() | nil,
+          billing: map(),
+          channel: String.t() | nil,
+          coinbase_details: String.t() | nil,
+          created_at: String.t() | nil,
+          credit_card: map(),
+          currency_iso_code: String.t() | nil,
+          custom_fields: map() | String.t(),
+          customer: map(),
+          cvv_response_code: String.t() | nil,
+          descriptor: map(),
+          disbursement_details: map() | nil,
+          discounts: [map()],
+          disputes: [map()],
+          escrow_status: String.t() | nil,
+          gateway_rejection_reason: String.t() | nil,
+          id: String.t() | nil,
+          merchant_account_id: String.t() | nil,
+          order_id: String.t() | nil,
+          payment_instrument_type: String.t() | nil,
+          paypal: map(),
+          plan_id: String.t() | nil,
+          processor_authorization_code: String.t() | nil,
+          processor_response_code: String.t() | nil,
+          processor_response_text: String.t() | nil,
+          processor_settlement_response_code: String.t() | nil,
+          processor_settlement_response_text: String.t() | nil,
+          purchase_order_number: String.t() | nil,
+          recurring: boolean() | nil,
+          refund_ids: [String.t()] | nil,
+          refunded_transaction_id: String.t() | nil,
+          risk_data: map() | nil,
+          service_fee_amount: String.t() | integer() | nil,
+          settlement_batch_id: String.t() | nil,
+          shipping: map(),
+          status: String.t() | nil,
+          status_history: [map()] | nil,
+          subscription_details: map(),
+          subscription_id: String.t() | nil,
+          tax_amount: String.t() | integer() | nil,
+          tax_exempt: boolean(),
+          type: String.t() | nil,
+          updated_at: String.t() | nil,
+          voice_referral_number: String.t() | nil
         }
 
   # credo:disable-for-next-line Credo.Check.Warning.StructFieldAmount
@@ -133,7 +133,7 @@ defmodule Braintree.Transaction do
 
       transaction.status # "settling"
   """
-  @spec sale(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec sale(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def sale(params, opts \\ []) do
     sale_params = Map.merge(params, %{type: "sale"})
 
@@ -151,7 +151,7 @@ defmodule Braintree.Transaction do
       {:ok, transaction} = Transaction.submit_for_settlement("123", %{amount: "100"})
       transaction.status # "settling"
   """
-  @spec submit_for_settlement(String.t(), map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec submit_for_settlement(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def submit_for_settlement(transaction_id, params, opts \\ []) do
     path = "transactions/#{transaction_id}/submit_for_settlement"
 
@@ -170,7 +170,7 @@ defmodule Braintree.Transaction do
 
       transaction.status # "refunded"
   """
-  @spec refund(String.t(), map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec refund(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def refund(transaction_id, params, opts \\ []) do
     path = "transactions/#{transaction_id}/refund"
 
@@ -188,7 +188,7 @@ defmodule Braintree.Transaction do
 
       transaction.status # "voided"
   """
-  @spec void(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec void(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def void(transaction_id, opts \\ []) do
     path = "transactions/#{transaction_id}/void"
 
@@ -204,7 +204,7 @@ defmodule Braintree.Transaction do
 
       {:ok, transaction} = Transaction.find("123")
   """
-  @spec find(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(transaction_id, opts \\ []) do
     path = "transactions/#{transaction_id}"
 
@@ -226,6 +226,8 @@ defmodule Braintree.Transaction do
       "status" => "submitted_for_settlement"
     })
   """
+  @spec new([map()]) :: [t()]
+  @spec new(map()) :: t()
   def new(%{"transaction" => map}) do
     new(map)
   end

@@ -15,15 +15,15 @@ defmodule Braintree.AddOn do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          id: String.t(),
-          amount: String.t(),
-          current_billing_cycle: integer,
-          description: String.t(),
-          kind: String.t(),
-          name: String.t(),
-          never_expires?: boolean,
-          number_of_billing_cycles: integer,
-          quantity: integer
+          id: String.t() | nil,
+          amount: String.t() | integer(),
+          current_billing_cycle: non_neg_integer() | nil,
+          description: String.t() | nil,
+          kind: String.t() | nil,
+          name: String.t() | nil,
+          never_expires?: boolean(),
+          number_of_billing_cycles: non_neg_integer() | nil,
+          quantity: non_neg_integer()
         }
 
   defstruct id: nil,
@@ -43,7 +43,7 @@ defmodule Braintree.AddOn do
 
       {:ok, addons} = Braintree.AddOns.all()
   """
-  @spec all(Keyword.t()) :: {:ok, [t]} | HTTP.error()
+  @spec all(Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def all(opts \\ []) do
     with {:ok, %{"add_ons" => add_ons}} <- HTTP.get("add_ons", opts) do
       {:ok, new(add_ons)}

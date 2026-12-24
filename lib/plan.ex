@@ -12,22 +12,22 @@ defmodule Braintree.Plan do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          id: String.t(),
-          add_ons: [any],
-          balance: String.t(),
-          billing_day_of_month: String.t(),
-          billing_frequency: String.t(),
-          created_at: String.t(),
-          currency_iso_code: String.t(),
-          description: String.t(),
-          discounts: [any],
-          name: String.t(),
-          number_of_billing_cycles: String.t(),
-          price: String.t(),
-          trial_duration: String.t(),
-          trial_duration_unit: String.t(),
-          trial_period: String.t(),
-          updated_at: String.t()
+          id: String.t() | nil,
+          add_ons: [map()],
+          balance: String.t() | nil,
+          billing_day_of_month: integer() | nil,
+          billing_frequency: integer() | nil,
+          created_at: String.t() | nil,
+          currency_iso_code: String.t() | nil,
+          description: String.t() | nil,
+          discounts: [map()],
+          name: String.t() | nil,
+          number_of_billing_cycles: integer() | nil,
+          price: String.t() | nil,
+          trial_duration: integer() | nil,
+          trial_duration_unit: String.t() | nil,
+          trial_period: boolean() | nil,
+          updated_at: String.t() | nil
         }
 
   defstruct id: nil,
@@ -55,7 +55,7 @@ defmodule Braintree.Plan do
 
       {:ok, plans} = Braintree.Plan.all()
   """
-  @spec all(Keyword.t()) :: {:ok, [t]} | HTTP.error()
+  @spec all(Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def all(opts \\ []) do
     with {:ok, %{"plans" => plans}} <- HTTP.get("plans", opts) do
       {:ok, new(plans)}
@@ -74,7 +74,7 @@ defmodule Braintree.Plan do
         price: "10.00"
       })
   """
-  @spec create(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params, opts \\ []) do
     with {:ok, %{"plan" => plan}} <- HTTP.post("plans", %{plan: params}, opts) do
       {:ok, new(plan)}
@@ -91,7 +91,7 @@ defmodule Braintree.Plan do
 
       {:error, :not_found} = Braintree.Plan.find("non-existing plan_id")
   """
-  @spec find(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
     with {:ok, %{"plan" => plan}} <- HTTP.get("plans/#{id}", opts) do
       {:ok, new(plan)}
@@ -108,7 +108,7 @@ defmodule Braintree.Plan do
 
       {:error, :not_found} = Braintree.Plan.find("non-existing plan_id")
   """
-  @spec update(String.t(), map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) and is_map(params) do
     with {:ok, %{"plan" => plan}} <- HTTP.put("plans/#{id}", %{plan: params}, opts) do
       {:ok, new(plan)}

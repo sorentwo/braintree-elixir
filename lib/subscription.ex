@@ -11,36 +11,36 @@ defmodule Braintree.Subscription do
   alias Braintree.{AddOn, HTTP, Search, Transaction}
 
   @type t :: %__MODULE__{
-          id: String.t(),
-          plan_id: String.t(),
-          balance: String.t(),
-          billing_day_of_month: String.t(),
-          billing_period_end_date: String.t(),
-          billing_period_start_date: String.t(),
-          created_at: String.t(),
-          current_billing_cycle: String.t(),
-          days_past_due: String.t(),
-          descriptor: String.t(),
-          failure_count: String.t(),
-          first_billing_date: String.t(),
-          merchant_account_id: String.t(),
-          never_expires: String.t(),
-          next_bill_amount: String.t(),
-          next_billing_date: String.t(),
-          next_billing_period_amount: String.t(),
-          number_of_billing_cycles: String.t(),
-          paid_through_date: String.t(),
-          payment_method_token: String.t(),
-          price: String.t(),
-          status: String.t(),
-          trial_duration: String.t(),
-          trial_duration_unit: String.t(),
-          trial_period: String.t(),
-          updated_at: String.t(),
+          id: String.t() | nil,
+          plan_id: String.t() | nil,
+          balance: String.t() | nil,
+          billing_day_of_month: integer() | nil,
+          billing_period_end_date: String.t() | nil,
+          billing_period_start_date: String.t() | nil,
+          created_at: String.t() | nil,
+          current_billing_cycle: integer() | nil,
+          days_past_due: integer() | nil,
+          descriptor: map() | nil,
+          failure_count: integer() | nil,
+          first_billing_date: String.t() | nil,
+          merchant_account_id: String.t() | nil,
+          never_expires: boolean() | nil,
+          next_bill_amount: String.t() | nil,
+          next_billing_date: String.t() | nil,
+          next_billing_period_amount: String.t() | nil,
+          number_of_billing_cycles: integer() | nil,
+          paid_through_date: String.t() | nil,
+          payment_method_token: String.t() | nil,
+          price: String.t() | nil,
+          status: String.t() | nil,
+          trial_duration: integer() | nil,
+          trial_duration_unit: String.t() | nil,
+          trial_period: boolean() | nil,
+          updated_at: String.t() | nil,
           add_ons: [AddOn.t()],
-          discounts: [any],
+          discounts: [map()],
           transactions: [Transaction.t()],
-          status_history: [any]
+          status_history: [map()]
         }
 
   defstruct id: nil,
@@ -85,7 +85,7 @@ defmodule Braintree.Subscription do
         plan_id: "starter"
       })
   """
-  @spec create(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
     with {:ok, payload} <- HTTP.post("subscriptions", %{subscription: params}, opts) do
       {:ok, new(payload)}
@@ -99,7 +99,7 @@ defmodule Braintree.Subscription do
 
       {:ok, subscription} = Subscription.find("123")
   """
-  @spec find(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(subscription_id, opts \\ []) do
     with {:ok, payload} <- HTTP.get("subscriptions/#{subscription_id}", opts) do
       {:ok, new(payload)}
@@ -114,7 +114,7 @@ defmodule Braintree.Subscription do
 
       {:ok, subscription} = Subscription.cancel("123")
   """
-  @spec cancel(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec cancel(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def cancel(subscription_id, opts \\ []) do
     with {:ok, payload} <- HTTP.put("subscriptions/#{subscription_id}/cancel", opts) do
       {:ok, new(payload)}
@@ -137,7 +137,6 @@ defmodule Braintree.Subscription do
       {:ok, transaction} = Braintree.Subscription.retry_charge(sub_id)
       {:ok, transaction} = Braintree.Subscription.retry_charge(sub_id, "24.00")
   """
-  @spec retry_charge(String.t()) :: {:ok, Transaction.t()}
   @spec retry_charge(String.t(), String.t() | nil, Keyword.t()) ::
           {:ok, Transaction.t()} | HTTP.error()
   def retry_charge(subscription_id, amount \\ nil, opts \\ []) do
@@ -156,7 +155,7 @@ defmodule Braintree.Subscription do
       })
       subscription.plan_id # "new_plan_id"
   """
-  @spec update(binary, map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) and is_map(params) do
     with {:ok, payload} <- HTTP.put("subscriptions/" <> id, %{subscription: params}, opts) do
       {:ok, new(payload)}
@@ -170,7 +169,7 @@ defmodule Braintree.Subscription do
 
       {:ok, subscriptions} = Braintree.Subscription.search(%{plan_id: %{is: "starter"}})
   """
-  @spec search(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec search(map(), Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def search(params, opts \\ []) when is_map(params) do
     Search.perform(params, "subscriptions", &new/1, opts)
   end
@@ -184,6 +183,8 @@ defmodule Braintree.Subscription do
       subscripton = Braintree.Subscription.new(%{"plan_id" => "business",
                                                  "status" => "Active"})
   """
+  @spec new([map()]) :: [t()]
+  @spec new(map()) :: t()
   def new(%{"subscription" => map}) do
     new(map)
   end

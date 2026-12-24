@@ -10,19 +10,19 @@ defmodule Braintree.TransactionLineItem do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          commodity_code: String.t(),
-          description: String.t(),
-          discount_amount: String.t(),
-          kind: String.t(),
-          name: String.t(),
-          product_code: String.t(),
-          quantity: String.t(),
-          tax_amount: String.t(),
-          total_amount: String.t(),
-          unit_amount: String.t(),
-          unit_of_measure: String.t(),
-          unit_tax_amount: String.t(),
-          url: String.t()
+          commodity_code: String.t() | nil,
+          description: String.t() | nil,
+          discount_amount: String.t() | nil,
+          kind: String.t() | nil,
+          name: String.t() | nil,
+          product_code: String.t() | nil,
+          quantity: String.t() | nil,
+          tax_amount: String.t() | nil,
+          total_amount: String.t() | nil,
+          unit_amount: String.t() | nil,
+          unit_of_measure: String.t() | nil,
+          unit_tax_amount: String.t() | nil,
+          url: String.t() | nil
         }
 
   defstruct commodity_code: nil,
@@ -46,7 +46,7 @@ defmodule Braintree.TransactionLineItem do
 
       {:ok, transaction_line_items} = TransactionLineItem.find("123")
   """
-  @spec find_all(String.t(), Keyword.t()) :: {:ok, [t]} | HTTP.error()
+  @spec find_all(String.t(), Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def find_all(transaction_id, opts \\ []) do
     path = "transactions/#{transaction_id}/line_items"
 
@@ -66,7 +66,7 @@ defmodule Braintree.TransactionLineItem do
       "total_amount" => "100.00"
   })
   """
-  @spec new(%{required(line_items :: String.t()) => [map]}) :: [t]
+  @spec new(%{String.t() => [map()]}) :: [t()]
   def new(%{"line_items" => line_item_maps}) do
     Enum.map(line_item_maps, &super/1)
   end

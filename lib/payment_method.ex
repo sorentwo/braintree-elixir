@@ -14,6 +14,14 @@ defmodule Braintree.PaymentMethod do
     VenmoAccount
   }
 
+  @type t ::
+          AndroidPayCard.t()
+          | ApplePayCard.t()
+          | CreditCard.t()
+          | PaypalAccount.t()
+          | UsBankAccount.t()
+          | VenmoAccount.t()
+
   @doc """
   Create a payment method record, or return an error response with after failed
   validation.
@@ -32,12 +40,7 @@ defmodule Braintree.PaymentMethod do
 
       credit_card.type # "Visa"
   """
-  @spec create(map, Keyword.t()) ::
-          {:ok, CreditCard.t()}
-          | {:ok, PaypalAccount.t()}
-          | {:ok, UsBankAccount.t()}
-          | {:ok, VenmoAccount.t()}
-          | HTTP.error()
+  @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
     with {:ok, payload} <- HTTP.post("payment_methods", %{payment_method: params}, opts) do
       {:ok, new(payload)}
@@ -68,8 +71,7 @@ defmodule Braintree.PaymentMethod do
 
       payment_method.cardholder_name # "NEW"
   """
-  @spec update(String.t(), map, Keyword.t()) ::
-          {:ok, CreditCard.t()} | {:ok, PaypalAccount.t()} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(token, params \\ %{}, opts \\ []) do
     path = "payment_methods/any/" <> token
 
@@ -83,7 +85,7 @@ defmodule Braintree.PaymentMethod do
 
   ## Example
 
-      {:ok, "Success"} = Braintree.PaymentMethod.delete(token)
+      :ok = Braintree.PaymentMethod.delete(token)
   """
   @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(token, opts \\ []) do
@@ -103,11 +105,7 @@ defmodule Braintree.PaymentMethod do
 
       payment_method.type # CreditCard
   """
-  @spec find(String.t(), Keyword.t()) ::
-          {:ok, CreditCard.t()}
-          | {:ok, PaypalAccount.t()}
-          | {:ok, UsBankAccount.t()}
-          | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(token, opts \\ []) do
     path = "payment_methods/any/" <> token
 
@@ -116,12 +114,6 @@ defmodule Braintree.PaymentMethod do
     end
   end
 
-  @spec new(map) ::
-          AndroidPayCard.t()
-          | ApplePayCard.t()
-          | CreditCard.t()
-          | PaypalAccount.t()
-          | UsBankAccount.t()
   defp new(%{"android_pay_card" => android_pay_card}) do
     AndroidPayCard.new(android_pay_card)
   end

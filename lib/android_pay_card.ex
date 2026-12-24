@@ -9,23 +9,24 @@ defmodule Braintree.AndroidPayCard do
   use Braintree.Construction
 
   @type t :: %__MODULE__{
-          bin: String.t(),
-          created_at: String.t(),
-          customer_id: String.t(),
-          default: boolean,
-          expiration_month: String.t(),
-          expiration_year: String.t(),
-          google_transaction_id: String.t(),
-          image_url: String.t(),
-          is_network_tokenized: boolean,
-          source_card_last_4: String.t(),
-          source_card_type: String.t(),
-          source_description: String.t(),
-          subscriptions: [any],
-          token: String.t(),
-          updated_at: String.t(),
-          virtual_card_last_4: String.t(),
-          virtual_card_type: String.t()
+          bin: String.t() | nil,
+          billing_address: map() | nil,
+          created_at: String.t() | nil,
+          customer_id: String.t() | nil,
+          default: boolean(),
+          expiration_month: String.t() | nil,
+          expiration_year: String.t() | nil,
+          google_transaction_id: String.t() | nil,
+          image_url: String.t() | nil,
+          is_network_tokenized: boolean(),
+          source_card_last_4: String.t() | nil,
+          source_card_type: String.t() | nil,
+          source_description: String.t() | nil,
+          subscriptions: [map()],
+          token: String.t() | nil,
+          updated_at: String.t() | nil,
+          virtual_card_last_4: String.t() | nil,
+          virtual_card_type: String.t() | nil
         }
 
   defstruct bin: nil,

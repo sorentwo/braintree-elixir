@@ -14,7 +14,7 @@ defmodule Braintree.Util do
       iex> Braintree.Util.underscorize(:"brain-tree")
       "brain_tree"
   """
-  @spec underscorize(String.t() | atom) :: String.t()
+  @spec underscorize(String.t() | atom()) :: String.t()
   def underscorize(value) when is_atom(value), do: underscorize(Atom.to_string(value))
 
   def underscorize(value) when is_binary(value), do: String.replace(value, "-", "_")
@@ -30,7 +30,7 @@ defmodule Braintree.Util do
       iex> Braintree.Util.hyphenate(:brain_tree)
       "brain-tree"
   """
-  @spec hyphenate(String.t() | atom) :: String.t()
+  @spec hyphenate(String.t() | atom()) :: String.t()
   def hyphenate(value) when is_atom(value), do: value |> to_string() |> hyphenate()
 
   def hyphenate(value) when is_binary(value), do: String.replace(value, "_", "-")
@@ -51,7 +51,7 @@ defmodule Braintree.Util do
       iex> Braintree.Util.atomize(%{a: 1, b: %{"c" => 2}})
       %{a: 1, b: %{c: 2}}
   """
-  @spec atomize(map) :: map
+  @spec atomize(map()) :: map()
   def atomize(map) when is_map(map) do
     Enum.into(map, %{}, fn
       {key, val} when is_atom(key) and is_map(val) -> {key, atomize(val)}

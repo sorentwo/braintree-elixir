@@ -20,23 +20,23 @@ defmodule Braintree.Customer do
   }
 
   @type t :: %__MODULE__{
-          id: String.t(),
-          company: String.t(),
-          email: String.t(),
-          fax: String.t(),
-          first_name: String.t(),
-          last_name: String.t(),
-          phone: String.t(),
-          website: String.t(),
-          created_at: String.t(),
-          updated_at: String.t(),
-          custom_fields: map,
-          addresses: [map],
+          id: String.t() | nil,
+          company: String.t() | nil,
+          email: String.t() | nil,
+          fax: String.t() | nil,
+          first_name: String.t() | nil,
+          last_name: String.t() | nil,
+          phone: String.t() | nil,
+          website: String.t() | nil,
+          created_at: String.t() | nil,
+          updated_at: String.t() | nil,
+          custom_fields: map() | String.t(),
+          addresses: [map()],
           android_pay_cards: [AndroidPayCard.t()],
           apple_pay_cards: [ApplePayCard.t()],
           credit_cards: [CreditCard.t()],
           paypal_accounts: [PaypalAccount.t()],
-          coinbase_accounts: [map],
+          coinbase_accounts: [map()],
           us_bank_accounts: [UsBankAccount.t()]
         }
 
@@ -77,7 +77,7 @@ defmodule Braintree.Customer do
 
       customer.company # Braintree
   """
-  @spec create(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
     with {:ok, payload} <- HTTP.post("customers", %{customer: params}, opts) do
       {:ok, new(payload)}
@@ -93,7 +93,7 @@ defmodule Braintree.Customer do
 
       :ok = Braintree.Customer.delete("customer_id")
   """
-  @spec delete(binary, Keyword.t()) :: :ok | HTTP.error()
+  @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(id, opts \\ []) when is_binary(id) do
     with {:ok, _response} <- HTTP.delete("customers/" <> id, opts) do
       :ok
@@ -107,7 +107,7 @@ defmodule Braintree.Customer do
 
       customer = Braintree.Customer.find("customer_id")
   """
-  @spec find(binary, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
     with {:ok, payload} <- HTTP.get("customers/" <> id, opts) do
       {:ok, new(payload)}
@@ -127,7 +127,7 @@ defmodule Braintree.Customer do
 
       customer.company # "New Company Name"
   """
-  @spec update(binary, map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) and is_map(params) do
     with {:ok, payload} <- HTTP.put("customers/" <> id, %{customer: params}, opts) do
       {:ok, new(payload)}
@@ -142,7 +142,7 @@ defmodule Braintree.Customer do
 
       {:ok, customers} = Braintree.Customer.search(%{first_name: %{is: "Jenna"}})
   """
-  @spec search(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec search(map(), Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def search(params, opts \\ []) when is_map(params) do
     Search.perform(params, "customers", &new/1, opts)
   end
@@ -156,6 +156,8 @@ defmodule Braintree.Customer do
       customer = Braintree.Customer.new(%{"company" => "Soren",
                                           "email" => "parker@example.com"})
   """
+  @spec new([map()]) :: [t()]
+  @spec new(map()) :: t()
   def new(%{"customer" => map}) do
     new(map)
   end

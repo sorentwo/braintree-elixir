@@ -7,17 +7,17 @@ defmodule Braintree.VenmoAccount do
   use Braintree.Construction
 
   @type t :: %__MODULE__{
-          created_at: String.t(),
-          customer_global_id: String.t(),
-          customer_id: String.t(),
-          default: String.t(),
-          global_id: String.t(),
-          image_url: String.t(),
-          source_description: String.t(),
-          token: String.t(),
-          updated_at: String.t(),
-          username: String.t(),
-          venmo_user_id: String.t()
+          created_at: String.t() | nil,
+          customer_global_id: String.t() | nil,
+          customer_id: String.t() | nil,
+          default: boolean() | nil,
+          global_id: String.t() | nil,
+          image_url: String.t() | nil,
+          source_description: String.t() | nil,
+          token: String.t() | nil,
+          updated_at: String.t() | nil,
+          username: String.t() | nil,
+          venmo_user_id: String.t() | nil
         }
 
   defstruct customer_global_id: nil,

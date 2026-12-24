@@ -15,15 +15,15 @@ defmodule Braintree.Discount do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          id: String.t(),
-          amount: String.t(),
-          current_billing_cycle: pos_integer,
-          description: String.t(),
-          kind: String.t(),
-          name: String.t(),
-          never_expires?: boolean,
-          number_of_billing_cycles: pos_integer,
-          quantity: pos_integer
+          id: String.t() | nil,
+          amount: String.t() | nil,
+          current_billing_cycle: non_neg_integer() | nil,
+          description: String.t() | nil,
+          kind: String.t() | nil,
+          name: String.t() | nil,
+          never_expires?: boolean(),
+          number_of_billing_cycles: non_neg_integer() | nil,
+          quantity: non_neg_integer() | nil
         }
 
   defstruct id: nil,
@@ -43,7 +43,7 @@ defmodule Braintree.Discount do
 
       {:ok, discounts} = Braintree.Discount.all()
   """
-  @spec all(Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec all(Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def all(opts \\ []) do
     with {:ok, payload} <- HTTP.get("discounts", opts) do
       %{"discounts" => discounts} = payload

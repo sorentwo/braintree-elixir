@@ -12,14 +12,14 @@ defmodule Braintree.Merchant.Account do
   alias Braintree.Merchant.{Business, Funding, Individual}
 
   @type t :: %__MODULE__{
-          individual: Individual.t(),
-          business: Business.t(),
-          funding: Funding.t(),
-          id: String.t(),
-          master_merchant_account: String.t(),
-          status: String.t(),
-          currency_iso_code: String.t(),
-          default: boolean
+          individual: Individual.t() | map(),
+          business: Business.t() | map(),
+          funding: Funding.t() | map(),
+          id: String.t() | nil,
+          master_merchant_account: String.t() | nil,
+          status: String.t() | nil,
+          currency_iso_code: String.t() | nil,
+          default: boolean()
         }
 
   defstruct individual: %Individual{},
@@ -40,7 +40,7 @@ defmodule Braintree.Merchant.Account do
         tos_accepted: true,
       })
   """
-  @spec create(map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec create(map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(params \\ %{}, opts \\ []) do
     with {:ok, payload} <-
            HTTP.post("merchant_accounts/create_via_api", %{merchant_account: params}, opts) do
@@ -61,7 +61,7 @@ defmodule Braintree.Merchant.Account do
 
       merchant.funding_details.account_number # "1234567890"
   """
-  @spec update(binary, map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(id, params, opts \\ []) when is_binary(id) do
     with {:ok, payload} <-
            HTTP.put("merchant_accounts/#{id}/update_via_api", %{merchant_account: params}, opts) do
@@ -76,7 +76,7 @@ defmodule Braintree.Merchant.Account do
 
     merchant = Braintree.Merchant.find("merchant_id")
   """
-  @spec find(binary, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(id, opts \\ []) when is_binary(id) do
     with {:ok, payload} <- HTTP.get("merchant_accounts/" <> id, opts) do
       {:ok, new(payload)}
@@ -86,5 +86,6 @@ defmodule Braintree.Merchant.Account do
   @doc """
   Convert a map into a `Braintree.Merchant.Account` struct.
   """
+  @spec new(map()) :: t()
   def new(%{"merchant_account" => map}), do: super(map)
 end

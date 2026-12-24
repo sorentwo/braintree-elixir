@@ -5,26 +5,25 @@ defmodule Braintree.ApplePayCard do
   """
 
   use Braintree.Construction
-  alias Braintree.Address
 
   @type t :: %__MODULE__{
-          billing_address: Address.t(),
-          bin: String.t(),
-          card_type: String.t(),
-          cardholder_name: String.t(),
-          created_at: String.t(),
-          customer_id: String.t(),
-          default: String.t(),
-          expiration_month: String.t(),
-          expiration_year: String.t(),
-          expired: String.t(),
-          image_url: String.t(),
-          last_4: String.t(),
-          payment_instrument_name: String.t(),
-          source_description: String.t(),
-          subscriptions: [any],
-          token: String.t(),
-          updated_at: String.t()
+          billing_address: map() | nil,
+          bin: String.t() | nil,
+          card_type: String.t() | nil,
+          cardholder_name: String.t() | nil,
+          created_at: String.t() | nil,
+          customer_id: String.t() | nil,
+          default: boolean(),
+          expiration_month: String.t() | nil,
+          expiration_year: String.t() | nil,
+          expired: boolean() | nil,
+          image_url: String.t() | nil,
+          last_4: String.t() | nil,
+          payment_instrument_name: String.t() | nil,
+          source_description: String.t() | nil,
+          subscriptions: [map()],
+          token: String.t() | nil,
+          updated_at: String.t() | nil
         }
 
   defstruct billing_address: nil,

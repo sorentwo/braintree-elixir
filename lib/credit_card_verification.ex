@@ -8,26 +8,25 @@ defmodule Braintree.CreditCardVerification do
 
   use Braintree.Construction
 
-  alias Braintree.{Address, CreditCard, Search}
-  alias Braintree.ErrorResponse, as: Error
+  alias Braintree.{Address, CreditCard, HTTP, Search}
 
   @type t :: %__MODULE__{
-          amount: String.t(),
-          avs_error_response_code: String.t(),
-          avs_postal_code_response_code: String.t(),
-          avs_street_address_response_code: String.t(),
-          billing: Address.t(),
-          created_at: String.t(),
-          credit_card: CreditCard.t(),
-          currency_iso_code: String.t(),
-          cvv_response_code: String.t(),
-          gateway_rejection_reason: String.t(),
-          id: String.t(),
-          merchant_account_id: String.t(),
-          processor_response_code: String.t(),
-          processor_response_text: String.t(),
-          risk_data: map,
-          status: String.t()
+          amount: String.t() | nil,
+          avs_error_response_code: String.t() | nil,
+          avs_postal_code_response_code: String.t() | nil,
+          avs_street_address_response_code: String.t() | nil,
+          billing: Address.t() | map(),
+          created_at: String.t() | nil,
+          credit_card: CreditCard.t() | map(),
+          currency_iso_code: String.t() | nil,
+          cvv_response_code: String.t() | nil,
+          gateway_rejection_reason: String.t() | nil,
+          id: String.t() | nil,
+          merchant_account_id: String.t() | nil,
+          processor_response_code: String.t() | nil,
+          processor_response_text: String.t() | nil,
+          risk_data: map(),
+          status: String.t() | nil
         }
 
   defstruct amount: nil,
@@ -57,7 +56,7 @@ defmodule Braintree.CreditCardVerification do
 
       {:ok, verifications} = Braintree.CreditCardVerification.search(search_params)
   """
-  @spec search(map, Keyword.t()) :: {:ok, t} | {:error, Error.t()}
+  @spec search(map(), Keyword.t()) :: {:ok, [t()]} | HTTP.error()
   def search(params, opts \\ []) when is_map(params) do
     Search.perform(params, "verifications", &new/1, opts)
   end
@@ -69,6 +68,8 @@ defmodule Braintree.CreditCardVerification do
 
       verification = Braintree.CreditCardVerification.new(%{"credit_card_card_type" => "Visa"})
   """
+  @spec new([map()]) :: [t()]
+  @spec new(map()) :: t()
   def new(%{"credit_card_verification" => map}) do
     new(map)
   end

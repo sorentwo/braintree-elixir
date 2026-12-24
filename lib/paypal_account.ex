@@ -8,17 +8,17 @@ defmodule Braintree.PaypalAccount do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          billing_agreement_id: String.t(),
-          created_at: String.t(),
-          customer_id: String.t(),
-          email: String.t(),
-          image_url: String.t(),
-          payer_info: String.t(),
-          token: String.t(),
-          updated_at: String.t(),
-          default: boolean,
-          is_channel_initated: boolean,
-          subscriptions: [any]
+          billing_agreement_id: String.t() | nil,
+          created_at: String.t() | nil,
+          customer_id: String.t() | nil,
+          email: String.t() | nil,
+          image_url: String.t() | nil,
+          payer_info: map() | nil,
+          token: String.t() | nil,
+          updated_at: String.t() | nil,
+          default: boolean(),
+          is_channel_initated: boolean(),
+          subscriptions: [map()]
         }
 
   defstruct billing_agreement_id: nil,
@@ -41,7 +41,7 @@ defmodule Braintree.PaypalAccount do
 
       {:ok, paypal_account} = Braintree.PaypalAccount.find(token)
   """
-  @spec find(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(token, opts \\ []) do
     path = "payment_methods/paypal_account/" <> token
 
@@ -61,7 +61,7 @@ defmodule Braintree.PaypalAccount do
         %{options: %{make_default: true}
       )
   """
-  @spec update(String.t(), map, Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec update(String.t(), map(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def update(token, params, opts \\ []) do
     path = "payment_methods/paypal_account/" <> token
 
@@ -76,9 +76,9 @@ defmodule Braintree.PaypalAccount do
 
   ## Example
 
-      {:ok, paypal_account} = Braintree.PaypalAccount.delete(token)
+      :ok = Braintree.PaypalAccount.delete(token)
   """
-  @spec delete(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec delete(String.t(), Keyword.t()) :: :ok | HTTP.error()
   def delete(token, opts \\ []) do
     path = "payment_methods/paypal_account/" <> token
 

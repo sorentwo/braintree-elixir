@@ -5,36 +5,35 @@ defmodule Braintree.CreditCard do
   """
 
   use Braintree.Construction
-  alias Braintree.Address
 
   @type t :: %__MODULE__{
-          bin: String.t(),
-          billing_address: Address.t(),
-          card_type: String.t(),
-          cardholder_name: String.t(),
+          bin: String.t() | nil,
+          billing_address: map() | nil,
+          card_type: String.t() | nil,
+          cardholder_name: String.t() | nil,
           commercial: String.t(),
           country_of_issuance: String.t(),
-          customer_id: String.t(),
-          customer_location: String.t(),
+          customer_id: String.t() | nil,
+          customer_location: String.t() | nil,
           debit: String.t(),
-          default: String.t(),
+          default: boolean(),
           durbin_regulated: String.t(),
-          expiration_month: String.t(),
-          expiration_year: String.t(),
-          expired: String.t(),
+          expiration_month: String.t() | nil,
+          expiration_year: String.t() | nil,
+          expired: boolean() | nil,
           healthcare: String.t(),
-          image_url: String.t(),
+          image_url: String.t() | nil,
           issuing_bank: String.t(),
-          last_4: String.t(),
+          last_4: String.t() | nil,
           payroll: String.t(),
           prepaid: String.t(),
-          token: String.t(),
-          unique_number_identifier: String.t(),
-          created_at: String.t(),
-          updated_at: String.t(),
-          venmo_sdk: boolean,
-          subscriptions: [any],
-          verifications: [any]
+          token: String.t() | nil,
+          unique_number_identifier: String.t() | nil,
+          created_at: String.t() | nil,
+          updated_at: String.t() | nil,
+          venmo_sdk: boolean() | String.t(),
+          subscriptions: [map()],
+          verifications: [map()]
         }
 
   defstruct bin: nil,

@@ -19,11 +19,11 @@ defmodule Braintree.SettlementBatchSummary do
     """
 
     @type t :: %__MODULE__{
-            card_type: String.t(),
-            count: String.t(),
-            merchant_account_id: String.t(),
-            kind: String.t(),
-            amount_settled: String.t()
+            card_type: String.t() | nil,
+            count: non_neg_integer() | String.t(),
+            merchant_account_id: String.t() | nil,
+            kind: String.t() | nil,
+            amount_settled: String.t() | nil
           }
 
     defstruct card_type: nil,
@@ -36,6 +36,8 @@ defmodule Braintree.SettlementBatchSummary do
     Convert a list of records into structs, including any custom fields that
     were used as the grouping value.
     """
+    @spec new([map()]) :: [t()]
+    @spec new(map()) :: t()
     def new(params) when is_map(params) do
       atomized = atomize(params)
       summary = Construction.new(__MODULE__, params)
@@ -64,7 +66,7 @@ defmodule Braintree.SettlementBatchSummary do
 
       Braintree.SettlementBatchSummary("2016-9-5", "custom_field_1")
   """
-  @spec generate(binary, binary | nil, Keyword.t()) :: {:ok, [t]} | HTTP.error()
+  @spec generate(String.t(), String.t() | nil, Keyword.t()) :: {:ok, t()} | HTTP.error()
   def generate(settlement_date, custom_field \\ nil, opts \\ []) do
     criteria = build_criteria(settlement_date, custom_field)
     params = %{settlement_batch_summary: criteria}
@@ -76,7 +78,6 @@ defmodule Braintree.SettlementBatchSummary do
     end
   end
 
-  @spec build_criteria(binary, binary | nil) :: map
   defp build_criteria(settlement_date, nil) do
     %{settlement_date: settlement_date}
   end
@@ -89,6 +90,7 @@ defmodule Braintree.SettlementBatchSummary do
   Convert a map including records into a summary struct with a list
   of record structs.
   """
+  @spec new(map()) :: t()
   def new(%{"records" => records}) do
     struct(__MODULE__, records: Record.new(records))
   end

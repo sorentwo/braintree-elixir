@@ -21,7 +21,8 @@ defmodule Braintree.Construction do
   @doc """
   Convert a response into one or more typed structs.
   """
-  @spec new(module(), map() | [map()]) :: struct() | [struct()]
+  @spec new(module(), [map()]) :: [struct()]
+  @spec new(module(), map()) :: struct()
   def new(module, params) when is_list(params) do
     Enum.map(params, &new(module, &1))
   end

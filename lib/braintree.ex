@@ -51,7 +51,7 @@ defmodule Braintree do
       ...> value
       "not-random"
   """
-  @spec get_env(atom, any) :: any
+  @spec get_env(atom(), term()) :: term()
   def get_env(key, default \\ nil) do
     case Application.fetch_env(:braintree, key) do
       {:ok, {:system, var}} when is_binary(var) ->
@@ -75,7 +75,7 @@ defmodule Braintree do
       ...> Braintree.get_env(:thingy)
       "thing"
   """
-  @spec put_env(atom, any) :: :ok
+  @spec put_env(atom(), term()) :: :ok
   def put_env(key, value) do
     Application.put_env(:braintree, key, value)
   end

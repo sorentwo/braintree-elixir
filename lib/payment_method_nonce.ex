@@ -8,15 +8,15 @@ defmodule Braintree.PaymentMethodNonce do
   alias Braintree.HTTP
 
   @type t :: %__MODULE__{
-          default: String.t(),
-          description: String.t(),
-          nonce: String.t(),
-          three_d_secure_info: String.t(),
-          type: String.t(),
-          details: map,
-          is_locked: boolean,
-          consumed: boolean,
-          security_questions: [any]
+          default: boolean() | nil,
+          description: String.t() | nil,
+          nonce: String.t() | nil,
+          three_d_secure_info: String.t() | nil,
+          type: String.t() | nil,
+          details: map() | nil,
+          is_locked: boolean(),
+          consumed: boolean(),
+          security_questions: [map()] | nil
         }
 
   defstruct default: nil,
@@ -38,7 +38,7 @@ defmodule Braintree.PaymentMethodNonce do
 
       payment_method_nonce.nonce
   """
-  @spec create(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec create(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def create(payment_method_token, opts \\ []) do
     path = "payment_methods/#{payment_method_token}/nonces"
 
@@ -56,7 +56,7 @@ defmodule Braintree.PaymentMethodNonce do
 
       payment_method.type #CreditCard
   """
-  @spec find(String.t(), Keyword.t()) :: {:ok, t} | HTTP.error()
+  @spec find(String.t(), Keyword.t()) :: {:ok, t()} | HTTP.error()
   def find(nonce, opts \\ []) do
     path = "payment_method_nonces/" <> nonce
 
@@ -66,6 +66,7 @@ defmodule Braintree.PaymentMethodNonce do
   end
 
   @doc false
+  @spec new(map()) :: t()
   def new(%{"payment_method_nonce" => map}) do
     super(map)
   end
