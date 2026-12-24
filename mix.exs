@@ -66,6 +66,8 @@ defmodule Braintree.Mixfile do
   defp docs do
     [
       main: "readme",
+      api_reference: false,
+      extra_section: "Guides",
       source_ref: "v#{@version}",
       source_url: @source_url,
       formatters: ["html", "markdown"],
@@ -74,11 +76,7 @@ defmodule Braintree.Mixfile do
         "guides/searching.md",
         "guides/telemetry.md",
         "guides/testing.md",
-        "CHANGELOG.md",
-        "LICENSE.txt"
-      ],
-      groups_for_extras: [
-        Guides: ~r/^guides\//
+        "CHANGELOG.md": [title: "Changelog"]
       ],
       groups_for_modules: groups_for_modules()
     ]

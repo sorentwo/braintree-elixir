@@ -120,4 +120,4 @@ responses in order:
 
 ## License
 
-MIT License, see [LICENSE.txt](LICENSE.txt) for details.
+MIT License, see [LICENSE.txt](https://github.com/sorentwo/braintree-elixir/blob/main/LICENSE.txt) for details.
